@@ -49,7 +49,7 @@ const BRIEF={
 };
 ```
 
-To deploy, upload index.html, the css and js folders, and the three .webp files in photos/ to the repository root. The page asks for the .webp photos first, so upload them together with index.html.
+To deploy, upload index.html, the css and js folders, the three .webp files in photos/ and favicons/site.webmanifest to the repository root. The page asks for the .webp photos first, so upload them together with index.html. The updated site.webmanifest points the home screen icons at the favicons folder, where they live.
 
 ## Recorded sounds (optional)
 
