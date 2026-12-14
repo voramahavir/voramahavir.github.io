@@ -14,7 +14,7 @@ document.getElementById('mgrid').innerHTML=MS.map((m,i)=>`<button class="mcard${
  const fill=i=>{cur=(i+MS.length)%MS.length;const [n,a,b,p]=MS[cur],br=BRIEF[n],d=dur(a,b);
   const rows=br?[['Challenge',br.challenge],['Team',br.team],['Approach',br.approach],['Outcome',br.outcome],['Tech stack',br.stack]].filter(r=>r[1]):[];
   document.getElementById('mfb').innerHTML=`<div class="hd">Project ${String(cur+1).padStart(2,'0')} of ${MS.length} · ${PH[p][1]}</div><h3 id="mft">${esc(n)}</h3><div class="meta"><span>${fd(a)} to ${fd(b)}</span>${d?`<span>${d}</span>`:''}<b>${b?'Complete':'Active'}</b></div>${rows.length?`<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'<p class="pend">Project details are coming soon.</p>'}`};
- const open=(i,src)=>{opener=src||null;fill(i);if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','');try{chime(587)}catch(e){}};
+ const open=(i,src)=>{opener=src||null;fill(i);if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','');sfx('blip')};
  const close=()=>{if(typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open')};
  dlg.addEventListener('close',()=>{if(opener&&opener.focus)opener.focus()});
  dlg.addEventListener('click',e=>{if(e.target===dlg)close()});

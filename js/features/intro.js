@@ -10,13 +10,14 @@
  else if(!x)intro.remove();else{
   try{sessionStorage.setItem('intro','1')}catch(e){}
   document.body.classList.add('intro');
+  const outside=[...document.body.children].filter(el=>el!==intro&&el.tagName!=='SCRIPT');outside.forEach(el=>el.inert=true);
   const btns=document.getElementById('ibtns'),sub=document.getElementById('isub'),ibox=intro.querySelector('.ibox'),skip=document.getElementById('skip'),ringSvg=document.getElementById('ring');
   const SH=[356,356,356,356,356,356],RS='#ff5a64',IG=210,TONES=[523,587,659,784,880,988],TD=4700,RV=2600;
-  let stopTheme=()=>{},stars=[];for(let j=0;j<420;j++)stars.push({x:(Math.random()*2-1)*1.4,y:(Math.random()*2-1)*1.4,z:.05+Math.random(),pz:0});
+  let stopTheme=()=>{},stars=[];const small=innerWidth<700;for(let j=0;j<(small?220:420);j++)stars.push({x:(Math.random()*2-1)*1.4,y:(Math.random()*2-1)*1.4,z:.05+Math.random(),pz:0});
   let W=0,H=0,P=[],raf=0,phase=0,tP=0,done=false,spin=0,auto=0;
   const fit=()=>{const dp=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*dp;cv.height=H*dp;x.setTransform(dp,0,0,dp,0,0)};fit();addEventListener('resize',fit);
   const geo=()=>{const r=ringSvg.getBoundingClientRect();if(r.width>40&&r.top>-r.height*.2&&r.bottom<H+r.height*.2)return{cx:r.left+r.width/2,cy:r.top+r.height/2,R:r.width*.35};return{cx:W/2,cy:H*.42,R:Math.min(W,H)*.24}};
-  const finish=()=>{if(done)return;done=true;if(phase<1)stopTheme();cancelAnimationFrame(raf);clearTimeout(auto);removeEventListener('resize',fit);document.body.classList.remove('intro');intro.remove()};
+  const finish=()=>{if(done)return;done=true;if(phase<1)stopTheme();cancelAnimationFrame(raf);clearTimeout(auto);removeEventListener('resize',fit);document.body.classList.remove('intro');outside.forEach(el=>el.inert=false);const hadFocus=intro.contains(document.activeElement);intro.remove();if(hadFocus){const m=document.getElementById('main');if(m)m.focus({preventScroll:true})}};
   const begin=ws=>{if(phase)return;clearTimeout(auto);if(ws!==undefined){snd=ws;try{localStorage.setItem('snd',snd?'1':'0')}catch(e){}lab()}if(snd)try{ac()}catch(e){}
    phase=.5;tP=performance.now();btns.hidden=true;intro.classList.add('ttl');stopTheme=typeof themeScore==='function'?themeScore():()=>{};setTimeout(()=>whoosh(2.2),250)};
   const portal=now=>{phase=1;tP=now;intro.classList.add('low');
@@ -26,9 +27,10 @@
   skip.addEventListener('click',finish);
   addEventListener('keydown',e=>{if(done)return;if(e.key==='Escape'||(phase&&!['Tab','Shift','Control','Alt','Meta'].includes(e.key)))finish()});
   auto=setTimeout(()=>begin(),7000);
+  try{document.getElementById('ienter').focus({preventScroll:true})}catch(e){}
   const A=k=>(k*60-90)*Math.PI/180;
   const segOf=a=>Math.floor((((a*180/Math.PI)+90)%360+360)%360/60)%6;
-  const emit=(cx,cy,R,a,n,sp,hu)=>{for(let j=0;j<n;j++){const aa=a===null?Math.random()*6.283:a+(Math.random()-.5)*.22,v=sp*(.5+Math.random());P.push({x:cx+R*Math.cos(aa),y:cy+R*Math.sin(aa),vx:-Math.sin(aa)*v+Math.cos(aa)*(Math.random()-.2)*1.6,vy:Math.cos(aa)*v+Math.sin(aa)*(Math.random()-.2)*1.6,l:1,w:.8+Math.random()*1.7,h:(hu===undefined?SH[segOf(aa)]:hu)+Math.random()*18-9})}if(P.length>2400)P.splice(0,P.length-2400)};
+  const emit=(cx,cy,R,a,n,sp,hu)=>{for(let j=0;j<n;j++){const aa=a===null?Math.random()*6.283:a+(Math.random()-.5)*.22,v=sp*(.5+Math.random());P.push({x:cx+R*Math.cos(aa),y:cy+R*Math.sin(aa),vx:-Math.sin(aa)*v+Math.cos(aa)*(Math.random()-.2)*1.6,vy:Math.cos(aa)*v+Math.sin(aa)*(Math.random()-.2)*1.6,l:1,w:.8+Math.random()*1.7,h:(hu===undefined?SH[segOf(aa)]:hu)+Math.random()*18-9})}const cap=small?1200:2400;if(P.length>cap)P.splice(0,P.length-cap)};
   const gem=(px,py,s,c,a,glow)=>{x.save();x.translate(px,py);x.scale(s,s);x.globalAlpha=a*.2;x.fillStyle=c;x.beginPath();x.arc(0,0,30,0,6.283);x.fill();x.globalAlpha=a;x.shadowColor=c;x.shadowBlur=glow;x.beginPath();x.moveTo(0,-24);x.lineTo(18,-6);x.lineTo(12,20);x.lineTo(-12,20);x.lineTo(-18,-6);x.closePath();x.fill();x.shadowBlur=0;x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.moveTo(0,-24);x.lineTo(18,-6);x.lineTo(0,0);x.closePath();x.fill();x.restore()};
   // Stars rushing toward the viewer, drawn as streaks.
   const starfield=(sp,al=1)=>{const cx=W/2,cy=H*.45,f=Math.min(W,H)*.7;x.save();x.globalCompositeOperation='lighter';x.lineCap='round';

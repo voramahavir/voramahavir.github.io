@@ -1,6 +1,7 @@
 // ---- The realm journey: one WebGL canvas behind the page, a 3D stone core in the hero,
 // ---- six realms that blend as you scroll. Falls back to the flat page if WebGL is missing.
 const REALM=(()=>{
+ try{if(navigator.connection&&navigator.connection.saveData)return null}catch(e){}
  const cv=document.createElement('canvas');cv.id='realm';cv.setAttribute('aria-hidden','true');
  let gl=null;try{gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'low-power'})||cv.getContext('experimental-webgl')}catch(e){}
  if(!gl)return null;
@@ -80,19 +81,22 @@ void main(){vec2 fc=gl_FragCoord.xy;vec2 p=(fc-.5*R)/R.y;
  const size=()=>{W=Math.max(2,Math.round(innerWidth*sc));H=Math.max(2,Math.round(innerHeight*sc));cv.width=W;cv.height=H;gl.viewport(0,0,W,H)};
  let Sv=0,Sn=0,snapV=0,mx=0,my=0,tx=0,ty=0;const G=[0,0,0,0,0,0];
  addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true});
- let raf=0,lost=false,last=0,acc=0,cnt=0;
+ let raf=0,lost=false,last=0,acc=0,cnt=0,lastDraw=0,still1=false;
  const draw=now=>{
-  Sn=target();Sv=RM?Sn:Sv+(Sn-Sv)*.09;if(Math.abs(Sn-Sv)<.0005)Sv=Sn;
+  Sn=target();Sv=still()?Sn:Sv+(Sn-Sv)*.09;if(Math.abs(Sn-Sv)<.0005)Sv=Sn;
   mx+=(tx-mx)*.05;my+=(ty-my)*.05;
-  snapV+=((document.body.classList.contains('snapped')?1:0)-snapV)*(RM?1:.04);
-  for(let i=0;i<6;i++)G[i]+=((FOUND.has(i)?1:0)-G[i])*(RM?1:.05);
+  snapV+=((document.body.classList.contains('snapped')?1:0)-snapV)*(still()?1:.04);
+  for(let i=0;i<6;i++)G[i]+=((FOUND.has(i)?1:0)-G[i])*(still()?1:.05);
   let ca=0,cx=0,cy=0,cz=1;
   if(ca>0&&ring){const r=ring.getBoundingClientRect();if(r.bottom<0||r.width<2)ca=0;else{cx=(r.left+r.width/2)*sc;cy=(innerHeight-(r.top+r.height/2))*sc;cz=r.width*.486*sc}}
-  gl.uniform2f(U.R,W,H);gl.uniform1f(U.T,RM?12:(now/1000)%900);gl.uniform1f(U.S,Sv);gl.uniform1f(U.SNAP,snapV);gl.uniform1f(U.CA,ca);
+  gl.uniform2f(U.R,W,H);gl.uniform1f(U.T,still()?12:(now/1000)%900);gl.uniform1f(U.S,Sv);gl.uniform1f(U.SNAP,snapV);gl.uniform1f(U.CA,ca);
   gl.uniform2f(U.M,mx,-my);gl.uniform3f(U.C,cx,cy,cz);gl.uniform3f(U.G1,G[0],G[1],G[2]);gl.uniform3f(U.G2,G[3],G[4],G[5]);
   gl.drawArrays(gl.TRIANGLES,0,3)};
  const loop=now=>{raf=0;if(lost)return;if(!document.hidden){
-   if(last){acc+=now-last;cnt++;if(cnt===90){if(acc/cnt>26&&sc>.26){sc=Math.max(.26,sc*.8);size()}acc=cnt=0}}last=now;draw(now)}else last=0;
+   if(last){acc+=now-last;cnt++;if(cnt===90){if(acc/cnt>26&&sc>.26){sc=Math.max(.26,sc*.8);size()}acc=cnt=0}}last=now;
+   const cover=!!document.getElementById('intro');
+   if(!cover&&(now-lastDraw>=30||still()||!lastDraw)){lastDraw=now;draw(now)}
+   if(still()&&!cover){still1=true;return}}else last=0;
   if(!RM)raf=requestAnimationFrame(loop)};
  const kick=()=>{if(!raf&&!lost)raf=requestAnimationFrame(loop)};
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;document.documentElement.classList.remove('gl')});
@@ -100,6 +104,8 @@ void main(){vec2 fc=gl_FragCoord.xy;vec2 p=(fc-.5*R)/R.y;
  let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{measure();size();kick()},120)});
  if(RM){addEventListener('scroll',kick,{passive:true});document.addEventListener('click',()=>setTimeout(kick,60))}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+ addEventListener('calmchange',kick);
+ if(!RM){addEventListener('scroll',()=>{if(CALM)kick()},{passive:true});document.addEventListener('click',()=>{if(CALM)setTimeout(kick,60)})}
  setInterval(()=>{if(document.documentElement.scrollHeight!==docH){measure();kick()}},1500);
  addEventListener('load',()=>{measure();kick()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();kick()});
  measure();size();kick();

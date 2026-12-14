@@ -1,6 +1,14 @@
 // Shared by every script: motion setting, stone colors, found stones, sound effects and canvas sparks.
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease=t=>1-(1-t)**3;
+// Visitors can pause ambient motion with the Motion button; the choice is remembered. RM is the system setting.
+let CALM=false;try{CALM=localStorage.getItem('calm')==='1'}catch(e){}
+const still=()=>RM||CALM;
+{const h=document.documentElement;h.classList.toggle('calm',CALM);
+ addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('mot');if(!b)return;
+  const lab=()=>{b.setAttribute('aria-pressed',String(!still()));b.textContent=still()?'Motion off':'Motion on'};lab();
+  if(RM){b.disabled=true;b.title='Motion is reduced by your system setting'}
+  b.addEventListener('click',()=>{CALM=!CALM;try{localStorage.setItem('calm',CALM?'1':'0')}catch(e){}h.classList.toggle('calm',CALM);lab();dispatchEvent(new Event('calmchange'))})})}
 const SC=['#ffd23f','#b48cff','#3ee08a','#5cb8ff','#ff5a64','#ff9a3c'],SN=['Mind','Power','Time','Space','Reality','Soul'],FOUND=new Set();
 try{(sessionStorage.getItem('found')||'').split('').forEach(c=>{if(/[0-5]/.test(c))FOUND.add(+c)})}catch(e){}
 const hsB=(j,pos)=>{const f=FOUND.has(j);return `<button class="hs hs-abs${f?' found':''}" type="button" data-hs="${j}" style="--k:${SC[j]};${pos}" aria-label="${f?SN[j]+' stone found':'Hidden '+SN[j]+' stone'}"${f?' disabled':''}></button>`};
@@ -16,11 +24,6 @@ const whoosh=(d=1.6)=>{if(!snd)return;try{const a=ac(),t=a.currentTime+.02;
  const o=a.createOscillator(),og=a.createGain();o.type='sine';o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(140,t+d);env(a,og,t,.55,d*.4,d);o.connect(og);og.connect(MG);o.start(t);o.stop(t+d+.05);
  const s2=a.createOscillator(),sg=a.createGain();s2.type='triangle';s2.frequency.setValueAtTime(660,t);s2.frequency.exponentialRampToValueAtTime(1320,t+d);env(a,sg,t,.06,d*.5,d);s2.connect(sg);sg.connect(MG);s2.start(t);s2.stop(t+d+.05)}catch(e){}};
 const chime=(f0=660)=>{if(!snd)return;try{const a=ac(),t=a.currentTime+.01;[[1,'triangle',.28],[2,'sine',.12],[3.01,'sine',.06]].forEach(([m,ty,pk])=>{const o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=f0*m;env(a,g,t,pk,.008,1.4);o.connect(g);g.connect(MG);o.start(t);o.stop(t+1.5)})}catch(e){}};
-const crackle=()=>{if(!snd)return;try{const a=ac(),t=a.currentTime+.02,d=2.4,len=Math.floor(a.sampleRate*d),b=a.createBuffer(1,len,a.sampleRate),ch=b.getChannelData(0);for(let j=0;j<len;j++){const k=j/len;ch[j]=(Math.random()*2-1)*(Math.random()<.04*(1-k)+.004?1:.18)}
- const n=a.createBufferSource();n.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(9000,t);f.frequency.exponentialRampToValueAtTime(300,t+d);const g=a.createGain();env(a,g,t,1.1,.03,d);n.connect(f);f.connect(g);g.connect(MG);n.start(t);
- const o=a.createOscillator(),og=a.createGain();o.type='sine';o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(38,t+.9);env(a,og,t,.7,.02,1);o.connect(og);og.connect(MG);o.start(t);o.stop(t+1.1)}catch(e){}};
-const rise=()=>{if(!snd)return;try{const a=ac(),t=a.currentTime+.02,d=1.8;const n=a.createBufferSource();n.buffer=noise(a);const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=2.5;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(5200,t+d);const g=a.createGain();env(a,g,t,.6,d*.8,d+.2);n.connect(f);f.connect(g);g.connect(MG);n.start(t);n.stop(t+d+.3);
- [1,1.5,2].forEach((m,j)=>{const o=a.createOscillator(),og=a.createGain();o.type='triangle';o.frequency.setValueAtTime(220*m,t);o.frequency.exponentialRampToValueAtTime(440*m,t+d);env(a,og,t,.16/(j+1),d*.75,d+.6);o.connect(og);og.connect(MG);o.start(t);o.stop(t+d+.7)})}catch(e){}};
 const boom=()=>{if(!snd)return;try{const a=ac(),t=a.currentTime+.02;const o=a.createOscillator(),og=a.createGain();o.type='sine';o.frequency.setValueAtTime(64,t);o.frequency.exponentialRampToValueAtTime(34,t+1.6);env(a,og,t,1,.02,1.8);o.connect(og);og.connect(MG);o.start(t);o.stop(t+1.9);
  const n=a.createBufferSource();n.buffer=noise(a);const f=a.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(120,t+1.2);const g=a.createGain();env(a,g,t,.8,.01,1.3);n.connect(f);f.connect(g);g.connect(MG);n.start(t);n.stop(t+1.4)}catch(e){}};
 const sb=document.getElementById('snd');const lab=()=>{sb.setAttribute('aria-pressed',snd);sb.textContent=snd?'Sound on':'Sound off'};lab();

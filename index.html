@@ -47,6 +47,7 @@
 <meta name="theme-color" content="#06070c">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/sections.css">
@@ -55,11 +56,13 @@
 <link rel="stylesheet" href="css/sketches.css">
 </head>
 <body>
-<div id="intro" role="dialog" aria-label="Intro"><canvas id="ic" aria-hidden="true"></canvas><div class="ibox"><p class="ikick" aria-hidden="true"><i style="background:#ffd23f"></i><i style="background:#b48cff"></i><i style="background:#3ee08a"></i><i style="background:#5cb8ff"></i><i style="background:#ff5a64"></i><i style="background:#ff9a3c"></i></p><p class="iname">Mahavir Vora</p><p class="isub" id="isub">Solutions Architect · Frontend · AI-assisted engineering</p><div class="ibtns" id="ibtns"><button id="ienter" type="button">Enter with sound</button><button id="iquiet" type="button">Enter quietly</button></div></div><button id="skip" type="button">Skip intro</button></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="intro" role="dialog" aria-modal="true" aria-label="Intro"><canvas id="ic" aria-hidden="true"></canvas><div class="ibox"><p class="ikick" aria-hidden="true"><i style="background:#ffd23f"></i><i style="background:#b48cff"></i><i style="background:#3ee08a"></i><i style="background:#5cb8ff"></i><i style="background:#ff5a64"></i><i style="background:#ff9a3c"></i></p><p class="iname">Mahavir Vora</p><p class="isub" id="isub">Solutions Architect · Frontend · AI-assisted engineering</p><div class="ibtns" id="ibtns"><button id="ienter" type="button">Enter with sound</button><button id="iquiet" type="button">Enter quietly</button></div></div><button id="skip" type="button">Skip intro</button></div>
 <nav aria-label="Sections">
   <div class="in">
     <b><i class="nc" id="nc" aria-hidden="true"></i>Mahavir Vora</b>
     <div class="links" id="links"></div>
+    <button class="snd" id="mot" type="button" aria-pressed="true">Motion on</button>
     <button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button>
   </div>
 </nav>
@@ -115,7 +118,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="band" data-s="mind" id="mind">
   <div class="in">
     <span class="tag"><i></i>About</span>
@@ -127,7 +130,7 @@
         <p class="lead">Outside the editor I write technical articles and play competitive chess.</p>
       </div>
       <div>
-        <figure class="me"><img src="/photos/mahavirvora.png" alt="Mahavir Vora" loading="lazy" width="320" height="320"></figure>
+        <figure class="me"><picture><source srcset="/photos/mahavirvora.webp" type="image/webp"><img src="/photos/mahavirvora.png" alt="Mahavir Vora" loading="lazy" decoding="async" width="320" height="320"></picture></figure>
         <p class="ethos">Empower teams. Enforce quality. Ship with confidence.<button class="hs" type="button" data-hs="0" style="--k:var(--mind)" aria-label="Hidden Mind stone"></button></p>
         <dl class="facts">
           <div><dt>Based in</dt><dd>Ahmedabad, India · remote ready</dd></div>
@@ -201,8 +204,8 @@
       <div><h3>Back-to-back chess champion</h3><p class="note" style="margin-top:4px">Winner of the Encora internal chess tournament in 2025 and 2026.</p></div>
     </div>
     <div class="cphotos">
-      <figure><img src="/photos/chess1.jpg" alt="Mahavir Vora playing chess at Encora Tournament 2025" loading="lazy"><figcaption>Deep in concentration during the tournament</figcaption></figure>
-      <figure><img src="/photos/chess2.jpg" alt="Mahavir Vora receiving chess trophy at Encora" loading="lazy"><figcaption>Back-to-back champion · Encora, Ahmedabad</figcaption></figure>
+      <figure><picture><source srcset="/photos/chess1.webp" type="image/webp"><img src="/photos/chess1.jpg" alt="Mahavir Vora playing chess at Encora Tournament 2025" loading="lazy" decoding="async" width="720" height="1080"></picture><figcaption>Deep in concentration during the tournament</figcaption></figure>
+      <figure><picture><source srcset="/photos/chess2.webp" type="image/webp"><img src="/photos/chess2.jpg" alt="Mahavir Vora receiving chess trophy at Encora" loading="lazy" decoding="async" width="720" height="1080"></picture><figcaption>Back-to-back champion · Encora, Ahmedabad</figcaption></figure>
     </div>
   </div>
 </section>
@@ -257,6 +260,7 @@
 <script defer src="js/data/missions.js"></script>
 <script defer src="js/data/projects.js"></script>
 <script defer src="js/core.js"></script>
+<script defer src="js/features/sfx.js"></script>
 <script defer src="js/features/theme.js"></script>
 <script defer src="js/features/intro.js"></script>
 <script defer src="js/features/stones.js"></script>

@@ -23,14 +23,15 @@ const seen=(el,cb,th=.25)=>{if(!el)return;if(!('IntersectionObserver' in window)
  <text><textPath href="#hudb" startOffset="50%" text-anchor="middle">ACCESSIBILITY · AI ENGINEERING</textPath></text>
  <g stroke="${G}" stroke-width="1.5" fill="none"><path d="M-150 -40v-14h14M150 -40v-14h-14M-150 40v14h14M150 40v14h-14"/></g></g>`));
  const col=me.parentElement;if(col&&getComputedStyle(col).position==='static')col.style.position='relative';
+ seen(document.getElementById('mind'),()=>setTimeout(()=>sfx('hud'),300),.3);
  ['tl','tr','bl','br'].forEach(c=>{const b=document.createElement('i');b.className='motif brk '+c;b.setAttribute('aria-hidden','true');col.appendChild(b)});
 }}
 
 // ---- Skills: lightning arcs that strike a panel on hover and when the section comes into view
 {const panels=[...document.querySelectorAll('#skills .panel')];
  const bolt=(x0,y0,x1,y1,dis,out)=>{if(dis<3){out.push([x0,y0,x1,y1]);return}const mx=(x0+x1)/2+(Math.random()-.5)*dis,my=(y0+y1)/2+(Math.random()-.5)*dis;bolt(x0,y0,mx,my,dis/2,out);bolt(mx,my,x1,y1,dis/2,out)};
- const strike=p=>{const cv=p.querySelector('.bolt');if(!cv||RM||cv._busy)return;const x=cv.getContext&&cv.getContext('2d');if(!x)return;
-  const dp=Math.min(2,devicePixelRatio||1),w=p.clientWidth,h=p.clientHeight;if(!w||!h)return;cv.width=w*dp;cv.height=h*dp;x.setTransform(dp,0,0,dp,0,0);cv._busy=1;p.classList.add('zap');
+ const strike=p=>{const cv=p.querySelector('.bolt');if(!cv||RM||cv._busy)return false;const x=cv.getContext&&cv.getContext('2d');if(!x)return false;
+  const dp=Math.min(2,devicePixelRatio||1),w=p.clientWidth,h=p.clientHeight;if(!w||!h)return false;cv.width=w*dp;cv.height=h*dp;x.setTransform(dp,0,0,dp,0,0);cv._busy=1;p.classList.add('zap');
   const meter=p.querySelector('.meter');const ty=meter?meter.offsetTop+3:h*.6;const segs=[];
   for(let k=0;k<2;k++){const sx=w*(.15+Math.random()*.7),ex=w*(.1+Math.random()*.8);bolt(sx,0,ex,ty,Math.max(40,ty*.45),segs);
    for(let b=0;b<3;b++){const s=segs[Math.floor(Math.random()*segs.length)];bolt(s[2],s[3],s[2]+(Math.random()-.5)*90,s[3]+20+Math.random()*50,26,segs)}}
@@ -38,13 +39,13 @@ const seen=(el,cb,th=.25)=>{if(!el)return;if(!('IntersectionObserver' in window)
   const draw=now=>{const k=(now-t0)/D;x.clearRect(0,0,w,h);if(k>=1){cv._busy=0;p.classList.remove('zap');return}
    const fl=(Math.random()<.25?.35:1)*(1-k);x.lineCap='round';
    [[7,'rgba(180,140,255,'+(.25*fl)+')'],[3,'rgba(205,180,255,'+(.7*fl)+')'],[1.2,'rgba(255,255,255,'+fl+')']].forEach(([lw,c])=>{x.lineWidth=lw;x.strokeStyle=c;x.beginPath();for(const s of segs){x.moveTo(s[0],s[1]);x.lineTo(s[2],s[3])}x.stroke()});
-   requestAnimationFrame(draw)};requestAnimationFrame(draw)};
+   requestAnimationFrame(draw)};requestAnimationFrame(draw);return true};
  panels.forEach((p,i)=>{const cv=document.createElement('canvas');cv.className='motif bolt';cv.setAttribute('aria-hidden','true');p.prepend(cv);
-  p.addEventListener('mouseenter',()=>strike(p));p.addEventListener('focusin',()=>strike(p))});
+  p.addEventListener('mouseenter',()=>{if(strike(p))sfx('zap')});p.addEventListener('focusin',()=>{if(strike(p))sfx('zap')})});
  const sec=document.getElementById('power');let vis=false;
- seen(sec,()=>panels.forEach((p,i)=>setTimeout(()=>strike(p),300+i*160)));
+ seen(sec,()=>{panels.forEach((p,i)=>setTimeout(()=>strike(p),300+i*160));if(!RM)setTimeout(()=>sfx('thunder'),300)});
  if(sec&&'IntersectionObserver' in window){new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(sec)}
- if(!RM)setInterval(()=>{if(vis&&!document.hidden&&panels.length&&Math.random()<.5)strike(panels[Math.floor(Math.random()*panels.length)])},4200);
+ if(!RM)setInterval(()=>{if(vis&&!CALM&&!document.hidden&&panels.length&&Math.random()<.5)strike(panels[Math.floor(Math.random()*panels.length)])},4200);
 }
 
 // ---- Experience: glowing spell rings behind the heading and at each career stage
@@ -71,7 +72,7 @@ const seen=(el,cb,th=.25)=>{if(!el)return;if(!('IntersectionObserver' in window)
    const hx=W-10,hy=8,R=Math.min(170,W*.3);let hub='';for(let k=0;k<9;k++){const a=Math.PI/2+k/8*Math.PI/2;hub+=`M${f2(hx)} ${f2(hy)}L${f2(hx+R*Math.cos(a)*-1)} ${f2(hy+R*Math.sin(a))}`}
    for(let r=R*.2;r<=R;r+=R*.16){let d='';for(let k=0;k<9;k++){const a=Math.PI/2+k/8*Math.PI/2;d+=(k?'L':'M')+f2(hx-r*Math.cos(a))+' '+f2(hy+r*Math.sin(a))}hub+=d}
    web.innerHTML=`<g class="hub"><path d="${hub}"/></g>`+h;if(built)web.classList.add('spun')};
-  const go=()=>{build();built=true;requestAnimationFrame(()=>requestAnimationFrame(()=>web.classList.add('spun')))};
+  const go=()=>{build();built=true;sfx('zip');requestAnimationFrame(()=>requestAnimationFrame(()=>web.classList.add('spun')))};
   seen(log,go,.15);let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(built)build()},200)});
   const hot=m=>{web.classList.toggle('focus',m!==null);const st=m===null?-1:MS[m][3];web.querySelectorAll('.thread').forEach(p=>{const a=+p.dataset.a,b=+p.dataset.b;p.classList.toggle('hot',m!==null&&(a===m||b===m||(MS[a][3]===st&&MS[b][3]===st)))})};
   grid.addEventListener('mouseover',e=>{const c=e.target.closest('.mcard');if(c)hot(+c.dataset.m)});grid.addEventListener('mouseleave',()=>hot(null));
@@ -84,7 +85,7 @@ const seen=(el,cb,th=.25)=>{if(!el)return;if(!('IntersectionObserver' in window)
   <circle r="190" fill="var(--reality)"/><circle r="152" fill="#e9edf5"/><circle r="114" fill="var(--reality)"/><circle r="76" fill="var(--space)"/><circle r="40" fill="#e9edf5" opacity=".8"/>
   <g clip-path="url(#rgc)"><rect class="sheen" x="-80" y="-200" width="70" height="400" fill="url(#rgs)" transform="rotate(20)"/></g>
   <circle r="190" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>`));
- const lis=[...sec.querySelectorAll('.list li')];seen(sec.querySelector('.cols'),()=>lis.forEach((li,i)=>setTimeout(()=>{li.classList.add('ping');setTimeout(()=>li.classList.remove('ping'),1200)},i*140)),.3);
+ const lis=[...sec.querySelectorAll('.list li')];seen(sec.querySelector('.cols'),()=>{sfx('shield');lis.forEach((li,i)=>setTimeout(()=>{li.classList.add('ping');setTimeout(()=>li.classList.remove('ping'),1200)},i*140))},.3);
 }}
 
 // ---- Contact: a woven pattern with energy running through it

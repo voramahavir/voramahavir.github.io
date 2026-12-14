@@ -23,3 +23,10 @@ section[data-s] .in{position:relative}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:4px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:#11131d;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:4px;background:#eef0f7;color:#06070c;font-weight:600;text-decoration:none}
+.skip-link:focus{top:12px}
+main:focus{outline:none}
+/* Motion paused by the visitor, or a section far off screen: looping animations hold still */
+.calm *,.calm *::before,.calm *::after,.off *,.off *::before,.off *::after{animation-play-state:paused!important}

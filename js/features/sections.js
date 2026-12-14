@@ -17,9 +17,9 @@ const show=(i,quiet)=>{const [k,t,d,p,w,big]=files[i];
  stage.style.setProperty('--w',w);
  stage.innerHTML=`<div><div class="hd">Project ${i+1} of 7 · ${k}</div><h3>${t}</h3><p>${d}</p>${big?`<div class="big">${big.map(([n,l])=>`<div>${n}<small>${l}</small></div>`).join('')}</div>`:''}<div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="gate">${gate(w)}<canvas class="gsp" aria-hidden="true"></canvas>${i===0?hsB(3,'left:calc(50% - 14px);top:calc(50% - 14px)'):''}</div>`;
  doors.querySelectorAll('.door').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
- if(!quiet&&!RM){sparks(stage.querySelector('.gsp'),(q,cw)=>(q<.55?ease(q/.55):1)*cw*.21,hue(w),900);whoosh(.9)}};
+ if(!quiet&&!RM){sparks(stage.querySelector('.gsp'),(q,cw)=>(q<.55?ease(q/.55):1)*cw*.21,hue(w),900);sfx('portal')}};
 doors.addEventListener('click',e=>{const b=e.target.closest('.door');if(b)show(+b.id.slice(4))});
-doors.addEventListener('keydown',e=>{const c=+document.activeElement.id.slice(4);if(isNaN(c))return;let n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(c+1)%7;if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(c+6)%7;if(n!==null){e.preventDefault();show(n);document.getElementById('door'+n).focus()}});
+doors.addEventListener('keydown',e=>{const c=+document.activeElement.id.slice(4);if(isNaN(c))return;let n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(c+1)%7;if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(c+6)%7;if(e.key==='Home')n=0;if(e.key==='End')n=6;if(n!==null){e.preventDefault();show(n);document.getElementById('door'+n).focus()}});
 show(0,true);
 
 const li=a=>a.map(([t,s])=>`<li><i></i><div>${t.replace(/&/g,'&amp;')}${s?`<small>${s}</small>`:''}</div></li>`).join('');
@@ -52,3 +52,6 @@ document.getElementById('f').addEventListener('submit',async e=>{
  }catch(err){note.textContent='Failed to send the message. Please email voramahavir@gmail.com directly.'}
  finally{btn.disabled=false;btn.textContent='Send message'}
 });
+
+// Pause looping animations in sections that are far off screen, so the page does less work while you read.
+if('IntersectionObserver' in window){const oio=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('off',!e.isIntersecting)},{rootMargin:'300px 0px'});document.querySelectorAll('header.hero,section.band,footer').forEach(el=>oio.observe(el))}
