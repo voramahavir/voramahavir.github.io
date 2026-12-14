@@ -1,34 +1,79 @@
 # [Mahavir Vora](https://voramahavir.github.io) — Solutions Architect
 
-Personal portfolio showcasing 10+ years of experience in full-stack development, engineering leadership, and solutions architecture.
+Personal portfolio showcasing 11+ years of experience in full-stack development, engineering leadership, and solutions architecture.
 
 ## Sections
 
 - **Hero** — Overview, stats, and call-to-action
 - **About** — Background, philosophy, and tech focus
 - **Skills** — Frontend, backend, databases, DevOps, AI
-- **Experience** — Career timeline from SE to Solutions Architect
-- **Projects** — Retail, modernization, AI, and testing initiatives
-- **Achievements** — Awards and recognition
-- **Certifications** — Microsoft, AI, MongoDB
-- **Blog** — Technical writing
-- **Chess** — Beyond-the-code story
-- **Contact** — Form and direct links
+- **Experience** — Four career stages on the green timeline (Early career, Growth, Leadership, Architecture), each with its roles and client projects
+- **Projects** — Seven projects, each opening as its own colored portal, plus a project history of all fifteen client projects
+- **Recognition** — Awards, certifications and the chess championships
+- **Writing and contact** — Blog posts, form and direct links
+
+## Theme
+
+A dark, cinematic theme inspired by the Avengers films, with Avengers: Doomsday as the main mood reference. Each section takes one of the six stone colors: About (Mind, yellow), Skills (Power, purple), Experience (Time, green), Projects (Space, blue), Recognition (Reality, red), Contact (Soul, orange). It is an original fan homage: no studio logos, characters or film artwork.
 
 ## Built With
 
 - HTML, CSS, vanilla JavaScript
-- Google Fonts, IntersectionObserver for scroll-reveal
+- Google Fonts (Chakra Petch, Inter), IntersectionObserver for the active-section nav and glow, CSS scroll-driven animations where supported
 - Google Analytics, Google Forms (contact)
-- Fully responsive, no framework
+- Fully responsive, no framework and no build step
+
+## Project structure
+
+```
+index.html            page markup, head tags, analytics
+css/base.css          stone colors, fonts, layout and type
+css/sections.css      nav, hero, sections, saga, mission log, contact
+css/effects.css       portal intro, stone hunt, snap, realm, 4D shape
+css/motifs.css        hero-inspired section art
+css/sketches.css      comic-ink career panels and section screentone
+js/data/profile.js    skills, roles, career span, awards, certifications
+js/data/missions.js   the 15 client projects, their briefs and the four career stages
+js/data/projects.js   the seven project portals
+js/core.js            shared settings, found stones, sound effects
+js/features/*.js      intro, theme (title music), stones, sections, saga, motifs, sketches, realm, hyper (4D), score
+```
+
+The scripts are plain files loaded with `defer` in a fixed order and share one scope, so there is no build step. Opening index.html straight from disk works.
+
+To add a project brief, edit `js/data/missions.js` and add an entry to `BRIEF`, for example:
+
+```js
+const BRIEF={
+  "KOA": {challenge:"...", team:"...", approach:"...", outcome:"...", stack:"Angular, .NET 8"},
+};
+```
+
+To deploy, upload index.html and the css and js folders to the repository root.
 
 ## Features
 
-- Scroll-reveal animations
+- Project briefs: each of the fifteen projects opens a brief with its dates, length and status, and its challenge, team, approach, outcome and tech stack once added to BRIEF in js/data/missions.js
+- Profile summary in the hero, with the numbers counting in once the intro ends
+- Hero-inspired section art, all original: a tech-suit display around the portrait (About), lightning arcs on the skill panels (Skills), turning spell rings at each career stage (Experience), web lines linking the project history (Projects), concentric shield rings with a pulse on each award (Recognition) and a woven pattern with energy running through it behind the contact form (Contact)
+- Plain professional wording in all headings and labels; the hidden stone game keeps its playful lines
+- 4D hero: a 24-cell, a shape that only exists in four dimensions, turns through the fourth dimension in the hero. Its 24 corners come in six sets of four, one per stone, and each set lies in one of the six planes a 4D shape can turn in; finding a stone sets its plane turning. Visitors can drag it to turn it through the fourth dimension
+- 3D realm journey: one WebGL canvas behind the page flies through six realms as you scroll: golden thought threads (Mind), purple plasma (Power), turning green clock rings (Time), a warping starfield (Space), red flowing ink (Reality) and a dusk sea (Soul). The Snap drains the color from the world until Snap back. No libraries; it adapts its resolution to the device, pauses in background tabs, draws still frames under reduced motion and falls back to the flat page without WebGL
+- Original stone score: a soft pad follows the realm you are in, each stone has its own short melody, and finding all six plays the full theme once (only with sound on)
+- Portal intro: the visitor enters with sound or quietly, the six stones ignite one by one around the hero ring, and a Reality-stone red portal opens onto the page with each stone landing in its place (once per visit, skippable, replayable from the post-credits scene)
+- Optional sound effects made with the Web Audio API, no audio files; choosing "Enter with sound" turns them on
+- Stone hunt: six stones are hidden across the page (About, Skills, the current role on the timeline, the first project portal, the accessibility shield and the footer). Each one flies into the nav when found; the hero ring tracks progress
+- Find all six to unlock a Snap button that turns half the page to dust, which stays until the visitor presses Snap back
+- Small connected details: section title flares, a chess line, a console message for developers (type assemble() in the console) and a post-credits scene with a Doomsday countdown
+- Glowing power core in the nav that brightens as you scroll
+- Skills shown as a team roster of original hero silhouettes
+- Accessibility shield badge for the WCAG 2.2 AA work
+- Experience on a green Time stone timeline
+- Project portals with keyboard support (arrow keys)
+- Page glow follows the current section's stone color
+- All motion switches off under prefers-reduced-motion
 - Lazy-loaded images
-- Dark hero with gradient + dot pattern
-- Auto-hiding navigation bar
-- Mobile hamburger menu
+- Sticky navigation that scrolls sideways on small screens
 - Contact form with best-effort delivery
 
 ## Links
