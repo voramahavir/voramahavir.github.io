@@ -86,15 +86,6 @@ Any moment without a file keeps its browser-made sound. The files load only afte
 - Sticky navigation that scrolls sideways on small screens
 - Contact form with best-effort delivery
 
-
-## Speed and accessibility
-
-- Code is about 48 KB zipped in total, with no build step and no libraries.
-- The background effect runs at about 30 frames a second, waits behind the intro, and is skipped when the visitor has data saver on.
-- Looping animations pause in sections that are off screen, and when the visitor switches Motion off in the top bar. The system's reduced-motion setting is honored too.
-- Photos have WebP copies in photos/ (about 80% lighter), with the original files as fallback for old browsers.
-- Keyboard: a Skip to content link, focus kept inside the intro while it shows, arrow, Home and End keys in the project tabs, and the project brief dialog returns focus when it closes.
-
 ## Links
 
 - Live: https://voramahavir.github.io
