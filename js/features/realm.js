@@ -1,9 +1,14 @@
 // ---- The realm journey: one WebGL canvas behind the page (the hero's room is vault.js),
-// ---- six realms that blend as you scroll. Falls back to the flat page if WebGL is missing.
+// ---- six realms that blend as you scroll, set up after load. Falls back to the flat page if WebGL is missing.
 const REALM=(()=>{
  try{if(navigator.connection&&navigator.connection.saveData)return null}catch(e){}
  const cv=document.createElement('canvas');cv.id='realm';cv.setAttribute('aria-hidden','true');
- let gl=null;try{gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'low-power'})||cv.getContext('experimental-webgl')}catch(e){}
+ // WebGL is set up after the page has loaded: creating the context alone can stall a slow phone for a few
+ // hundred ms. Until then the page shows its CSS sky, which the intro usually covers anyway.
+ let gl=null,api=null;
+ const start=()=>{
+ try{gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'low-power'})||cv.getContext('experimental-webgl')}catch(e){}
+ if(!gl)return null;
  if(!gl)return null;
  try{const d=gl.getExtension('WEBGL_debug_renderer_info'),r=String(d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r))return null}catch(e){} // no GPU: keep the flat page
  const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -92,5 +97,7 @@ void main(){vec2 fc=gl_FragCoord.xy;vec2 p=(fc-.5*R)/R.y;
  setInterval(()=>{if(document.documentElement.scrollHeight!==docH){measure();kick()}},1500);
  addEventListener('load',()=>{measure();kick()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();kick()});
  measure();size();kick();
- return{realm:()=>Math.round(Math.max(0,Math.min(6,Sv)))};
+ return{realm:()=>Math.round(Math.max(0,Math.min(6,Sv)))}};
+ const go=()=>setTimeout(()=>{api=start()},0);if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});
+ return{realm:()=>api?api.realm():0};
 })();
