@@ -5,6 +5,8 @@
 /* Base: stone colors, fonts, layout and type */
 
 :root{color-scheme:dark;--bg:#06070c;--bg2:#0c0e17;--ink:#eef0f7;--mute:#a7adc2;--line:#232838;
+/* surfaces from deepest to raised, a stronger line, and three corner radii */
+--s1:#0b0d16;--s2:#11131d;--s3:#161a28;--line2:#2c3350;--r1:4px;--r2:8px;--r3:12px;
 --mind:#ffd23f;--power:#b48cff;--time:#3ee08a;--space:#5cb8ff;--reality:#ff5a64;--soul:#ff9a3c;--c:var(--space)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -25,12 +27,12 @@ section[data-s]::before{content:"";position:absolute;inset:0;background:radial-g
 section[data-s] .in{position:relative}
 [data-s=mind]{--c:var(--mind)}[data-s=power]{--c:var(--power)}[data-s=time]{--c:var(--time)}
 [data-s=space]{--c:var(--space)}[data-s=reality]{--c:var(--reality)}[data-s=soul]{--c:var(--soul)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:4px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:#11131d;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:var(--r1);font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--s2);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
 
 /* Skip link: hidden until focused with the keyboard */
-.skip-link{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:4px;background:#eef0f7;color:#06070c;font-weight:600;text-decoration:none}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:var(--r1);background:#eef0f7;color:#06070c;font-weight:600;text-decoration:none}
 .skip-link:focus{top:12px}
 main:focus{outline:none}
 /* Motion paused by the visitor, or a section far off screen: looping animations hold still */

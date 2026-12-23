@@ -47,7 +47,7 @@ S.forEach(([id])=>lio.observe(document.getElementById(id)));
 
 document.getElementById('f').addEventListener('submit',async e=>{
  e.preventDefault();
- const v=id=>document.getElementById(id).value.trim(),note=document.getElementById('fn'),btn=document.getElementById('sb');
+ const v=id=>document.getElementById(id).value.trim(),note=document.getElementById('fn'),btn=document.getElementById('sb');note.className='note';
  if(!v('n')||!v('e')||!v('m')){note.textContent='Please fill in your name, email and message.';return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('e'))){note.textContent='Please enter a valid email address.';document.getElementById('e').focus();return}
  btn.disabled=true;btn.textContent='Sending...';
@@ -55,9 +55,9 @@ document.getElementById('f').addEventListener('submit',async e=>{
  fd.append('entry.465740589',v('n'));fd.append('entry.1122199151',v('e'));fd.append('entry.1683567598',v('s'));fd.append('entry.563925830',v('m'));
  try{
   await fetch('https://docs.google.com/forms/d/e/1FAIpQLScUuigQBOJAXu1qIsMYfnr-evAyJ3TUgaYUzDCq1zdFJmP1Ow/formResponse',{method:'POST',mode:'no-cors',body:fd});
-  note.textContent='Message submitted (best effort). If you do not hear back soon, email voramahavir@gmail.com directly.';
+  note.className='note ok';note.textContent='Thanks, your message is on its way. If you do not hear back, email voramahavir@gmail.com directly.';
   e.target.reset();
- }catch(err){note.textContent='Failed to send the message. Please email voramahavir@gmail.com directly.'}
+ }catch(err){note.className='note err';note.textContent='Failed to send the message. Please email voramahavir@gmail.com directly.'}
  finally{btn.disabled=false;btn.textContent='Send message'}
 });
 

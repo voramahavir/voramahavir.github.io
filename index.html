@@ -64,8 +64,7 @@
   <div class="in">
     <b><i class="nc" id="nc" aria-hidden="true"></i>Mahavir Vora</b>
     <div class="links" id="links"></div>
-    <button class="snd" id="mot" type="button" aria-pressed="true">Motion on</button>
-    <button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button>
+    <span class="tgl"><button class="snd" id="mot" type="button" aria-pressed="true" aria-label="Motion" title="Motion on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c2.5-5 5.5-5 8 0s5.5 5 8 0"/><path d="M4 17c2.5-5 5.5-5 8 0s5.5 5 8 0" opacity=".45"/><path class="x" d="M3 21 21 3"/></svg></button><button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M3 21 21 3"/></svg></button></span>
   </div>
 </nav>
 
@@ -80,7 +79,7 @@
       <div class="cta">
         <a class="btn p" href="#space">View my work</a>
         <a class="btn" href="#soul">Get in touch</a>
-        <a class="btn" href="docs/Mahavir_Vora_CV.pdf">Download CV</a>
+        <a class="tlink" href="docs/Mahavir_Vora_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
       </div>
       <div class="dossier">
         <div class="dh"><span>Profile summary</span><span>Solutions Architect · Coforge</span></div>
@@ -217,8 +216,8 @@
     <span class="tag"><i></i>Writing and contact</span>
     <h2>What I've written</h2>
     <div class="posts">
-      <a class="post" href="blog/ai-coding-agents-frontend-standards.html"><small>AI-first engineering case study</small><h3>How I made AI coding agents follow our frontend standards</h3></a>
-      <a class="post" href="https://www.encora.com/insights/a-developers-guide-to-package.json-best-practices-from-basics-to-mastery"><small>Encora Insights</small><h3>A developer's guide to package.json</h3></a>
+      <a class="post" href="blog/ai-coding-agents-frontend-standards.html"><small>AI-first engineering case study</small><h3>How I made AI coding agents follow our frontend standards</h3><span class="pm">Dec 2026 · 7 min read<b aria-hidden="true">→</b></span></a>
+      <a class="post" href="https://www.encora.com/insights/a-developers-guide-to-package.json-best-practices-from-basics-to-mastery"><small>Encora Insights</small><h3>A developer's guide to package.json</h3><span class="pm">On encora.com<b aria-hidden="true">↗</b></span></a>
     </div>
     <div class="contact">
       <div>
@@ -245,6 +244,7 @@
 
 <footer>
   <span>© 2026 Mahavir Vora · Last updated Dec 2026</span>
+  <span class="fl"><a href="mailto:voramahavir@gmail.com">Email</a><a href="https://www.linkedin.com/in/mahavir-vora">LinkedIn</a><a href="docs/Mahavir_Vora_CV.pdf">CV</a><a href="#top">Back to top ↑</a></span>
   <span class="stones"><i style="background:var(--mind)"></i><i style="background:var(--power)"></i><i style="background:var(--time)"></i><i style="background:var(--space)"></i><i style="background:var(--reality)"></i><button class="hs hs-f" type="button" data-hs="5" style="--k:var(--soul)" aria-label="Hidden Soul stone"></button></span>
   <span>Design inspired by superhero films. Not affiliated with any film studio.</span>
 </footer>
