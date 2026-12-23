@@ -80,9 +80,9 @@ const find=(j,src)=>{if(FOUND.has(j))return;FOUND.add(j);try{sessionStorage.setI
  fly(src,j);sfx('crystal',[523,587,659,784,880,988][j]*2);setTimeout(()=>mark(j),src&&!RM?900:0);
  say(FOUND.size<6?`${SN[j]} stone found. ${FOUND.size} of 6.`:`${SN[j]} stone found. All six are yours. Press Snap when you're ready.`);upd();if(FOUND.size===6)setTimeout(()=>{try{THEME()}catch(e){chime(1046)}},900)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(b){e.preventDefault();find(+b.dataset.hs,b)}});
-g.querySelectorAll('a').forEach((a,j)=>{a.setAttribute('href','#'+S[j][0]);a.removeAttribute('role');a.setAttribute('aria-label',`${SN[j]} stone, go to ${SL[j]}`);
+[g,document.getElementById('vstones')].forEach(box=>box&&box.querySelectorAll('a').forEach((a,j)=>{a.setAttribute('href','#'+S[j][0]);a.removeAttribute('role');a.setAttribute('aria-label',`${SN[j]} stone, go to ${SL[j]}`);
  a.addEventListener('mouseenter',()=>chime([523,587,659,784,880,988][j]));
- a.addEventListener('click',()=>say(FOUND.has(j)?`${SN[j]} stone already found.`:`The ${SN[j]} stone is hidden ${SPOT[j]}.`))});
+ a.addEventListener('click',()=>say(FOUND.has(j)?`${SN[j]} stone already found.`:`The ${SN[j]} stone is hidden ${SPOT[j]}.`))}));
 gaunt.addEventListener('click',()=>{if(snapping||FOUND.size<6)return;gaunt.hidden=true;snap()});
 FOUND.forEach(mark);upd();
 window.assemble=()=>{for(let j=0;j<6;j++)find(j,null);return 'All six stones found. Press Snap.'};
