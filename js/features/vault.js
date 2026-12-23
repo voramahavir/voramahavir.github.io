@@ -1,12 +1,16 @@
 // ---- The vault: the hero's 3D room. Six stones float over a plinth and light the room in their
 // ---- colours. One shader draws it all. The stones line up with the hero ring, so the 4D shape
-// ---- floats at their centre. Without WebGL, or with Data Saver on, the flat ring stays instead.
+// ---- floats at their centre. Without WebGL the flat ring sits in a still photo of the room
+// ---- (html.novault, photos/vault-still.webp, made by lab/still.html); with Data Saver on, just the ring.
 const VAULT=(()=>{
  try{if(navigator.connection&&navigator.connection.saveData)return null}catch(e){}
  const top=document.getElementById('top'),ring=document.getElementById('ring');if(!top||!ring)return null;
  const cv=document.createElement('canvas');cv.id='vault';cv.setAttribute('aria-hidden','true');
  let gl=null;try{gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance'})}catch(e){}
- if(!gl)return null;
+ const none=()=>{document.documentElement.classList.add('novault');return null};
+ if(!gl)return none();
+ // A software renderer (no GPU) would draw this on the CPU and stall the page: use the still instead.
+ try{const d=gl.getExtension('WEBGL_debug_renderer_info'),r=String(d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r))return none()}catch(e){}
 
  // Scene constants shared by the shader and by the maths that places the stone links.
  const RING_R=.78,RING_Y=1.95,TILT=.38,SPIN=.1,CAM_Z=6.6,CAM_Y=1.6,TA_Y=1.3,FL=1.75,PX=.15,PY=.08;
@@ -125,23 +129,30 @@ void main(){
  col+=(h21(gl_FragCoord.xy+fract(T))-.5)/255.;
  gl_FragColor=vec4(col,1.);}`;
 
- const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null};
- const vs=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'),fs=sh(gl.FRAGMENT_SHADER,FS);
- if(!vs||!fs)return null;
- const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;
+ // One link per stone, laid over the drawn stone, so the vault works by keyboard and screen reader.
+ // stones.js gives them the same chime and hunt hints as the ring's gems, so they exist from the start;
+ // CSS hides them until the vault is drawing.
+ const IDS=['mind','power','time','space','reality','soul'],LBL=['About','Skills','Experience','Projects','Recognition','Contact'];
+ const box=document.createElement('div');box.id='vstones';
+ box.innerHTML=IDS.map((id,i)=>`<a class="vst" href="#${id}" style="--k:${SC[i]}" aria-label="${SN[i]} stone, go to ${LBL[i]}"><span>${SN[i]} · ${LBL[i]}</span></a>`).join('');
+ top.appendChild(box);
+ const links=[...box.children];
+ // Compile once the page has loaded, off the main thread where the browser can, so the shader never
+ // holds up the first paint. Until it is ready the hero keeps the flat ring.
+ const par=gl.getExtension('KHR_parallel_shader_compile');let api=null;
+ const begin=()=>{
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+  const wait=()=>{if(par&&!gl.getProgramParameter(pr,par.COMPLETION_STATUS_KHR)){setTimeout(wait,40);return}
+   if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return none();api=boot(pr)};
+  wait()};
+ const boot=pr=>{
  gl.useProgram(pr);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
  const U={};['R','T','SNAP','CI','Z','SI','HC','M','OFF','LC','TN','LI','PL','FD'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
  gl.uniform3fv(U.LC,LC);
  top.prepend(cv);document.documentElement.classList.add('vault');
 
- // One link per stone, laid over the drawn stone, so the vault works by keyboard and screen reader.
- // stones.js gives them the same chime and hunt hints as the ring's gems.
- const IDS=['mind','power','time','space','reality','soul'],LBL=['About','Skills','Experience','Projects','Recognition','Contact'];
- const box=document.createElement('div');box.id='vstones';
- box.innerHTML=IDS.map((id,i)=>`<a class="vst" href="#${id}" style="--k:${SC[i]}" aria-label="${SN[i]} stone, go to ${LBL[i]}"><span>${SN[i]} · ${LBL[i]}</span></a>`).join('');
- top.appendChild(box);
- const links=[...box.children];
  let hover=-1;
  links.forEach((a,i)=>{const on=()=>{hover=i;kick()},off=()=>{if(hover===i)hover=-1;kick()};
   a.addEventListener('pointerenter',on);a.addEventListener('pointerleave',off);a.addEventListener('focus',on);a.addEventListener('blur',off);
@@ -201,8 +212,10 @@ void main(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
  addEventListener('calmchange',kick);addEventListener('scroll',()=>{if(still())kick()},{passive:true});
  document.addEventListener('click',()=>setTimeout(kick,60));
- cv.addEventListener('webglcontextlost',e=>{e.preventDefault();on=false;document.documentElement.classList.remove('vault')});
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();on=false;document.documentElement.classList.remove('vault');none()});
  size();kick();
  // realm.js skips its own frame while the vault fills the screen
- return{covers:()=>{if(!on)return false;const r=cv.getBoundingClientRect();return r.top<=64&&r.bottom>=innerHeight}};
+ return()=>{if(!on)return false;const r=cv.getBoundingClientRect();return r.top<=64&&r.bottom>=innerHeight}};
+ if(document.readyState==='complete')setTimeout(begin,0);else addEventListener('load',()=>setTimeout(begin,0),{once:true});
+ return{covers:()=>!!api&&api()};
 })();

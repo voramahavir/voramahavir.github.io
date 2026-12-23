@@ -5,6 +5,7 @@ const REALM=(()=>{
  const cv=document.createElement('canvas');cv.id='realm';cv.setAttribute('aria-hidden','true');
  let gl=null;try{gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'low-power'})||cv.getContext('experimental-webgl')}catch(e){}
  if(!gl)return null;
+ try{const d=gl.getExtension('WEBGL_debug_renderer_info'),r=String(d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r))return null}catch(e){} // no GPU: keep the flat page
  const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
