@@ -154,3 +154,10 @@ html.vault .sky,html.vault .beam,html.vault #ring .dash,html.vault #gems{display
 .vst:focus-visible{box-shadow:0 0 0 2px var(--k),0 0 18px var(--k)}
 .vst span{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font:600 11px/1 'Chakra Petch',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--k);opacity:0;transition:opacity .25s;pointer-events:none;text-shadow:0 0 10px #000,0 0 3px #000}
 .vst:hover span,.vst:focus-visible span{opacity:1}
+
+/* scroll light (js/features/light.js): a lit edge and a soft inner glow on the side facing the light */
+.lit{box-shadow:inset calc(var(--ldx,0)*-26px) calc(var(--ldy,-1)*-26px) 50px -26px color-mix(in srgb,var(--c) calc(var(--li,0)*85%),transparent),inset calc(var(--ldx,0)*-1.5px) calc(var(--ldy,-1)*-1.5px) 0 0 color-mix(in srgb,var(--c) calc(var(--li,0)*100%),transparent)}
+.lith{text-shadow:0 0 calc(var(--li,0)*26px) color-mix(in srgb,var(--c) calc(var(--li,0)*45%),transparent)}
+body.snapped .lit{box-shadow:none}body.snapped .lith{text-shadow:none}
+/* the hunt hints sit over the vault's plinth: keep them readable */
+html.vault .hint,html.vault .hint4{position:relative;z-index:3;text-shadow:0 0 10px #000,0 0 3px #000}
