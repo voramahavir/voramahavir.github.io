@@ -17,8 +17,7 @@ const jobs=[
  ["Jun 2018 – Oct 2019","Software Engineer","Encora Inc., Ahmedabad",["Shipped full-stack features with Angular, .NET and PHP."]],
  ["Sep 2015 – May 2018","Software Engineer","BrillBrains Technolabs, Ahmedabad",["Built web apps with CodeIgniter, Core PHP, Angular and RESTful services across the full lifecycle."]]];
 
-// Months spent in each role, oldest last, for the career span bar.
-const months=[32,17,6,24,38,10,8];
+// The career span bar is worked out from the dates in jobs, so it never needs updating by hand.
 
 const awards=[["Shine Award","Won twice"],["Team Excellence Award",""],["5 Years of Achievement",""],["Zero critical incidents","On the retail suite"],["AI Innovation Leader",""]];
 const certs=[["AWS Generative AI Developer","AIP-C01"],["AI for Leaders","Assessment"],["AI Performance Management",""],["Programming in HTML5 with JavaScript & CSS3","Microsoft Exam 480"],["Generative AI for Everyone","DeepLearning.AI / Coursera"],["MongoDB SI Associate","MongoDB University"]];

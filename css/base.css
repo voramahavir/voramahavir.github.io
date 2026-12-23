@@ -2,7 +2,6 @@
 
 :root{color-scheme:dark;--bg:#06070c;--bg2:#0c0e17;--ink:#eef0f7;--mute:#a7adc2;--line:#232838;
 --mind:#ffd23f;--power:#b48cff;--time:#3ee08a;--space:#5cb8ff;--reality:#ff5a64;--soul:#ff9a3c;--c:var(--space)}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -12,6 +11,8 @@ h2{font-size:clamp(32px,5vw,52px);font-weight:700}
 h3{font-size:20px;font-weight:600}
 p{margin:0}
 .band{position:relative;padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+/* Section art (spell rings, shield rings, HUD) may hang past the edge; clip it sideways so phones never pan */
+section.band{overflow-x:clip}
 .in{max-width:1240px;margin:0 auto}
 .lead{color:var(--mute);max-width:62ch;font-size:17px;margin-top:14px}
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--c)}

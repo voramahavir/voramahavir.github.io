@@ -2,12 +2,18 @@
 /* nav */
 nav{position:sticky;top:0;z-index:5;background:rgba(6,7,12,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .in{display:flex;align-items:center;gap:16px;min-height:60px;padding-inline:max(5vw,16px);max-width:none}
-nav b{font-family:"Chakra Petch";font-size:18px;margin-right:auto;white-space:nowrap}
-.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.links a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;text-decoration:none;color:var(--mute);font-size:14px;border-radius:4px}
+nav b{flex:none;font-family:"Chakra Petch";font-size:18px;margin-right:auto;white-space:nowrap}
+.links{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;scroll-behavior:smooth}
+.links::-webkit-scrollbar{display:none}
+/* Fade the edge that has more links beyond it (classes set by sections.js) */
+.links.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.links.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+.links.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.links a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 9px;text-decoration:none;color:var(--mute);font-size:14px;border-radius:4px}
 .links a i{width:9px;height:9px;transform:rotate(45deg);background:var(--k);opacity:.55;transition:opacity .3s,box-shadow .3s}
 .links a.on{color:var(--ink)}.links a.on i{opacity:1;box-shadow:0 0 12px var(--k)}
-@media(max-width:760px){.links a span{display:none}.links a{padding:0 12px}}
+/* Small screens: name and toggles on the first row, the section links scroll on a full-width second row */
+@media(max-width:760px){nav .in{flex-wrap:wrap;gap:0 8px;padding-block:4px}.links{order:3;flex:1 0 100%;margin-inline:-8px}html{scroll-padding-top:120px}}
 
 /* hero */
 .hero{min-height:calc(100svh - 61px);padding-block:clamp(40px,6vw,80px);display:grid;align-items:center;background:
@@ -118,7 +124,6 @@ button{font:600 16px Inter;cursor:pointer;color:var(--bg);background:var(--soul)
 @media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .stones{display:flex;gap:6px}.stones i{width:9px;height:9px;transform:rotate(45deg)}
-.sample{font-size:13px;color:var(--mute);margin-top:10px}
 
 .me{margin:0 0 24px;width:min(100%,260px);aspect-ratio:1;border-radius:50%;padding:5px;background:conic-gradient(var(--mind),var(--power),var(--time),var(--space),var(--reality),var(--soul),var(--mind))}
 .me img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;background:#0c0e17}
@@ -128,7 +133,6 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 .cphotos figcaption{padding:12px 14px;font-size:14px;color:var(--mute)}
 .dossier{margin-top:30px;border:1px solid var(--line);border-radius:8px;padding:14px 18px 18px;background:linear-gradient(160deg,rgba(16,18,28,.72),rgba(8,9,14,.72))}
 .dh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font:700 12px "Chakra Petch",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-#clear{color:var(--mind)}#clear.full{color:var(--soul)}
 .dossier .stats{margin-top:12px;border-top:0;padding-top:0}
 .phase{position:relative;margin:4px 0 28px;padding:18px 20px;border:1px solid color-mix(in srgb,var(--time) 40%,#0b0d16);border-radius:8px;background:linear-gradient(120deg,color-mix(in srgb,var(--time) 12%,#090b12),#07080d 70%)}
 .phase::before{content:"";position:absolute;left:-31px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--time);box-shadow:0 0 0 4px #06070c,0 0 18px var(--time)}

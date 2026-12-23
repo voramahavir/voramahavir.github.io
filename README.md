@@ -49,7 +49,7 @@ const BRIEF={
 };
 ```
 
-To deploy, upload index.html, the css and js folders, the three .webp files in photos/ and favicons/site.webmanifest to the repository root. The page asks for the .webp photos first, so upload them together with index.html. The updated site.webmanifest points the home screen icons at the favicons folder, where they live.
+To deploy, push the repository root: index.html, the css, js, blog, docs and favicons folders, and photos/. The page shows the .webp photos; photos/mahavirvora.jpg is only the link-preview image for LinkedIn and X (og:image). Keep every file in favicons/: index.html and site.webmanifest both point at them.
 
 ## Recorded sounds (optional)
 
@@ -74,7 +74,7 @@ Any moment without a file keeps its browser-made sound. The files load only afte
 - Optional sound, off until the visitor turns it on ("Enter with sound" or the Sound button). The browser makes every sound with the Web Audio API, so there are no audio files to download unless you add recorded ones (see below)
 - Stone hunt: six stones are hidden across the page (About, Skills, the current role on the timeline, the first project portal, the accessibility shield and the footer). Each one flies into the nav when found; the hero ring tracks progress
 - Find all six to unlock a Snap button that turns half the page to dust, which stays until the visitor presses Snap back
-- Small connected details: section title flares, a chess line, a console message for developers (type assemble() in the console) and a post-credits scene with a Doomsday countdown
+- Small connected details: section title flares, a chess line, a console message for developers (type assemble() in the console) and a closing post-credits scene
 - Glowing power core in the nav that brightens as you scroll
 - Skills shown as a team roster of original hero silhouettes
 - Accessibility shield badge for the WCAG 2.2 AA work
@@ -83,7 +83,7 @@ Any moment without a file keeps its browser-made sound. The files load only afte
 - Page glow follows the current section's stone color
 - All motion switches off under prefers-reduced-motion
 - Lazy-loaded images
-- Sticky navigation that scrolls sideways on small screens
+- Sticky navigation: on small screens the section links move to their own row and scroll sideways, with a fade at the edge that has more links
 - Contact form with best-effort delivery
 
 ## Links

@@ -1,6 +1,10 @@
 // Builds skills, the career span bar, project portals, recognition, nav highlights, credits and the contact form.
-document.getElementById('skills').innerHTML=skills.map(([t,v,p],i)=>`<div class="panel" style="--c:${HC[i]}">${i===1?hsB(1,'top:10px;right:10px'):''}<div class="ph">${hero(i)}<div><h3>${t}</h3><span class="role">${RN[i]}</span></div></div><div class="meter"><b></b></div><p class="note" style="margin:-8px 0 14px">${p.length} tools and practices</p><div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+document.getElementById('skills').innerHTML=skills.map(([t,v,p],i)=>`<div class="panel" style="--c:${HC[i]}">${i===1?hsB(1,'top:10px;right:10px'):''}<div class="ph">${hero(i)}<div><h3>${t}</h3><span class="srole">${RN[i]}</span></div></div><div class="meter" role="img" aria-label="Proficiency ${v} of 100"><b style="width:${v}%"></b></div><p class="note" style="margin:-8px 0 14px">${p.length} tools and practices</p><div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
+// Months in each role, oldest first, from dates like "May 2026 – present" (both months counted).
+const MO={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const ym=t=>{if(/present/i.test(t)){const d=new Date();return d.getFullYear()*12+d.getMonth()}const [m,y]=t.trim().split(/\s+/);return +y*12+MO[m]};
+const months=jobs.map(([w])=>{const [a,b]=w.split(/\s+[–-]\s+/);return Math.max(1,ym(b)-ym(a)+1)}).reverse();
 const tot=months.reduce((a,b)=>a+b,0);
 document.getElementById('span').innerHTML=months.map((m,i)=>`<i style="width:${m/tot*100}%;opacity:${(.35+i*.1).toFixed(2)}"></i>`).join('');
 
@@ -28,12 +32,15 @@ document.getElementById('certs').innerHTML=li(certs);
 
 const links=[...nav.querySelectorAll('a')];
 const col=Object.fromEntries(S.map(([id,,c])=>[id,c]));
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id));document.body.style.setProperty('--glow',col[e.target.id])}},{rootMargin:'-45% 0px -50% 0px'});
+// When the links don't all fit, fade the edge that hides more of them and keep the current one in view.
+const navEdges=()=>{const m=nav.scrollWidth-nav.clientWidth;nav.classList.toggle('more-l',m>1&&nav.scrollLeft>1);nav.classList.toggle('more-r',m>1&&nav.scrollLeft<m-1)};
+nav.addEventListener('scroll',navEdges,{passive:true});addEventListener('resize',navEdges);navEdges();
+const navShow=a=>{if(nav.scrollWidth<=nav.clientWidth)return;const l=a.offsetLeft,r=l+a.offsetWidth;if(l<nav.scrollLeft+24||r>nav.scrollLeft+nav.clientWidth-24)nav.scrollTo({left:l-(nav.clientWidth-a.offsetWidth)/2,behavior:RM?'auto':'smooth'})};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>{const on=a.dataset.id===e.target.id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');navShow(a)}else a.removeAttribute('aria-current')});document.body.style.setProperty('--glow',col[e.target.id])}},{rootMargin:'-45% 0px -50% 0px'});
 S.forEach(([id])=>io.observe(document.getElementById(id)));
 const lio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('lit');lio.unobserve(e.target)}},{threshold:.25});
 S.forEach(([id])=>lio.observe(document.getElementById(id)));
 {const cr=document.getElementById('credits'),cd=document.getElementById('cdown');
- const days=Math.ceil((new Date(2026,11,18)-new Date(new Date().toDateString()))/864e5);
  cd.textContent='Open to conversations about frontend architecture, accessibility and AI-assisted engineering.';
  let ct=0;const cio=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){ct=setTimeout(()=>{cr.classList.add('roll');cio.disconnect()},RM?0:1100)}else clearTimeout(ct)}},{threshold:.4});cio.observe(cr);
  document.getElementById('replay').addEventListener('click',()=>{try{sessionStorage.removeItem('intro')}catch(e){}scrollTo(0,0);location.reload()})}
@@ -42,6 +49,7 @@ document.getElementById('f').addEventListener('submit',async e=>{
  e.preventDefault();
  const v=id=>document.getElementById(id).value.trim(),note=document.getElementById('fn'),btn=document.getElementById('sb');
  if(!v('n')||!v('e')||!v('m')){note.textContent='Please fill in your name, email and message.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('e'))){note.textContent='Please enter a valid email address.';document.getElementById('e').focus();return}
  btn.disabled=true;btn.textContent='Sending...';
  const fd=new FormData();
  fd.append('entry.465740589',v('n'));fd.append('entry.1122199151',v('e'));fd.append('entry.1683567598',v('s'));fd.append('entry.563925830',v('m'));

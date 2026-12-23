@@ -63,11 +63,11 @@ body.snapped .motif{filter:grayscale(1);opacity:.25!important;transition:opacity
 
 /* Contact: woven pattern */
 .contact{position:relative;isolation:isolate}
-.weave{position:absolute;inset:-1px -1px -1px 40%;width:auto;height:calc(100% + 2px);opacity:.22;z-index:-1;transition:opacity .6s;
+.weave{position:absolute;inset:-1px -1px -1px 40%;width:calc(60% + 1px);height:calc(100% + 2px);opacity:.22;z-index:-1;transition:opacity .6s;
  -webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
 .contact:focus-within .weave{opacity:.38}
 .weave .flow{stroke-dasharray:60 540;animation:flow 6s linear infinite}
 .weave .flow:nth-of-type(2){animation-duration:8s;animation-delay:-3s}
 .weave .flow:nth-of-type(3){animation-duration:7s;animation-delay:-5s}
 @keyframes flow{to{stroke-dashoffset:-600}}
-@media(max-width:760px){.weave{inset:-1px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 50%);mask-image:linear-gradient(180deg,transparent,#000 50%)}}
+@media(max-width:760px){.weave{inset:-1px;width:calc(100% + 2px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 50%);mask-image:linear-gradient(180deg,transparent,#000 50%)}}

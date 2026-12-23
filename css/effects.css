@@ -30,7 +30,7 @@ body.intro .orbit,body.intro .dash{animation-play-state:paused}
 .nc{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:8px;background:radial-gradient(circle,#fff 0 18%,#5cb8ff 42%,rgba(92,184,255,0) 70%);opacity:calc(.4 + var(--p,0)*.6);box-shadow:0 0 calc(var(--p,0)*16px) rgba(92,184,255,.8)}
 .ph{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
 .ph svg{width:58px;height:80px;flex:none}
-.role{display:block;color:var(--c);font-size:14px;font-weight:600;margin-top:4px}
+.srole{display:block;color:var(--c);font-size:14px;font-weight:600;margin-top:4px}
 .shield{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;margin-top:36px;padding:clamp(18px,3vw,28px);border-radius:8px;border:1px solid #4a1d25;background:radial-gradient(80% 140% at 0% 50%,#3a0f17,#0d0b12 70%)}
 .shield svg{width:clamp(110px,16vw,150px);height:auto}
 .shield .big div{color:var(--reality)}
@@ -63,7 +63,6 @@ section.lit .tag i{animation:flare 1.3s ease-out}
 section.lit .tag::after{animation:sweep 1.6s ease-out}
 @keyframes flare{0%{transform:rotate(45deg) scale(.3)}40%{transform:rotate(225deg) scale(1.7);box-shadow:0 0 34px var(--c)}100%{transform:rotate(405deg) scale(1)}}
 @keyframes sweep{0%{width:0;opacity:1}100%{width:min(80vw,900px);opacity:0}}
-.quote{font-style:italic;color:#c9cede;margin-top:6px}
 .credits{position:relative;min-height:72vh;display:grid;place-items:center;text-align:center;padding:96px max(5vw,16px);background:radial-gradient(50% 40% at 50% 50%,#120f2b,#000 75%)}
 .credits>div{max-width:640px;opacity:0;transform:translateY(18px);transition:opacity 1.8s ease,transform 1.8s ease}
 .credits.roll>div{opacity:1;transform:none}
