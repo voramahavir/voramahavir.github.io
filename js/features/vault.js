@@ -6,11 +6,8 @@ const VAULT=(()=>{
  try{if(navigator.connection&&navigator.connection.saveData)return null}catch(e){}
  const top=document.getElementById('top'),ring=document.getElementById('ring');if(!top||!ring)return null;
  const cv=document.createElement('canvas');cv.id='vault';cv.setAttribute('aria-hidden','true');
- let gl=null;try{gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance'})}catch(e){}
+ let gl=null,par=null;
  const none=()=>{document.documentElement.classList.add('novault');return null};
- if(!gl)return none();
- // A software renderer (no GPU) would draw this on the CPU and stall the page: use the still instead.
- try{const d=gl.getExtension('WEBGL_debug_renderer_info'),r=String(d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r))return none()}catch(e){}
 
  // Scene constants shared by the shader and by the maths that places the stone links.
  const RING_R=.78,RING_Y=1.95,TILT=.38,SPIN=.1,CAM_Z=6.6,CAM_Y=1.6,TA_Y=1.3,FL=1.75,PX=.15,PY=.08;
@@ -137,10 +134,17 @@ void main(){
  box.innerHTML=IDS.map((id,i)=>`<a class="vst" href="#${id}" style="--k:${SC[i]}" aria-label="${SN[i]} stone, go to ${LBL[i]}"><span>${SN[i]} · ${LBL[i]}</span></a>`).join('');
  top.appendChild(box);
  const links=[...box.children];
- // Compile once the page has loaded, off the main thread where the browser can, so the shader never
+ // Set up WebGL once the page has loaded, compiling off the main thread where the browser can, so the shader never
  // holds up the first paint. Until it is ready the hero keeps the flat ring.
- const par=gl.getExtension('KHR_parallel_shader_compile');let api=null;
+ // Even creating the context can take a few hundred ms on a slow phone, so that waits for load too.
+ let api=null;
  const begin=()=>{
+  try{gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance'})}catch(e){}
+  if(!gl)return none();
+  // A software renderer (no GPU) would draw this on the CPU and stall the page: use the still instead.
+  try{const d=gl.getExtension('WEBGL_debug_renderer_info'),r=String(d?gl.getParameter(d.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r)){none();return}}catch(e){}
+  if(document.documentElement.classList.contains('novault'))return;
+  par=gl.getExtension('KHR_parallel_shader_compile');
   const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
   const wait=()=>{if(par&&!gl.getProgramParameter(pr,par.COMPLETION_STATUS_KHR)){setTimeout(wait,40);return}

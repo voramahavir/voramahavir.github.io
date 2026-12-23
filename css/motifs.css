@@ -11,7 +11,7 @@ body.snapped .motif{filter:grayscale(1);opacity:.25!important;transition:opacity
 .hud .r2{transform-origin:center;transform-box:view-box;animation:hudspin 24s linear infinite reverse}
 .hud .r3{transform-origin:center;transform-box:view-box;animation:hudspin 60s linear infinite}
 .hud .sweep{transform-origin:center;transform-box:view-box;animation:hudspin 6s linear infinite}
-.hud text{font:600 7.4px "Chakra Petch",sans-serif;letter-spacing:.32em;fill:var(--mind)}
+.hud text{font:600 7.4px "Chakra Petch","Chakra Fallback",sans-serif;letter-spacing:.32em;fill:var(--mind)}
 .hud .lock{opacity:0;transition:opacity .6s .4s}
 #mind.lit .hud .lock{opacity:1}
 @keyframes hudspin{to{transform:rotate(360deg)}}

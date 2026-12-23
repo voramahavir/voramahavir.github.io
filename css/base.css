@@ -1,12 +1,16 @@
+/* Arial sized to match Inter and Chakra Petch, so text keeps its place when the web fonts arrive */
+@font-face{font-family:"Inter Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:100 500;size-adjust:106.56%;ascent-override:91%;descent-override:22.5%;line-gap-override:0%}
+@font-face{font-family:"Inter Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:600 900;size-adjust:100.94%;ascent-override:96.1%;descent-override:23.8%;line-gap-override:0%}
+@font-face{font-family:"Chakra Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:99.12%;ascent-override:99.9%;descent-override:31.3%;line-gap-override:0%}
 /* Base: stone colors, fonts, layout and type */
 
 :root{color-scheme:dark;--bg:#06070c;--bg2:#0c0e17;--ink:#eef0f7;--mute:#a7adc2;--line:#232838;
 --mind:#ffd23f;--power:#b48cff;--time:#3ee08a;--space:#5cb8ff;--reality:#ff5a64;--soul:#ff9a3c;--c:var(--space)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Inter Fallback",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;margin:0}
+h1,h2,h3{font-family:"Chakra Petch","Chakra Fallback",Inter,"Inter Fallback",sans-serif;line-height:1.05;margin:0}
 h2{font-size:clamp(32px,5vw,52px);font-weight:700}
 h3{font-size:20px;font-weight:600}
 p{margin:0}
