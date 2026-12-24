@@ -119,9 +119,14 @@ void main(){
  vec2 dq=p*26.+vec2(sin(T*.13)*2.,-T*.18);vec2 di=floor(dq),df=fract(dq)-.5;float dh=h21(di);
  float mote=step(.9,dh)*smoothstep(.08,0.,length(df-(vec2(dh,h21(di+3.1))-.5)*.6))*(.5+.5*sin(T*1.7+dh*40.));
  col+=SCOL*SI*(vol*.028+mote*min(vol,1.)*.4);
+ // film lens: a thin horizontal anamorphic streak through each lit stone, cooled toward blue
+ for(int i=0;i<7;i++){vec3 P,c;float I;light(i,P,c,I);vec3 d=P-ro;float z=dot(d,cw);if(z<.1||I<.02)continue;
+  vec2 dp=p-vec2(dot(d,cu),dot(d,cv))/z*${FL};col+=mix(c,vec3(.35,.6,1.),.45)*min(I,1.25)*exp(-abs(dp.y)*140.)*exp(-abs(dp.x)*2.6)*.11;}
  float g=dot(col,vec3(.299,.587,.114));col=mix(col,vec3(g)*.6,SNAP*.9);
  col=1.-exp(-col*1.1);
  col=pow(col,vec3(.4545));
+ // film grade: crushed blacks, teal shadows, warm highlights
+ {float l=dot(col,vec3(.299,.587,.114));col=max(col-.018,0.)*1.04;col*=mix(vec3(.88,1.,1.07),vec3(1.07,1.,.9),smoothstep(.08,.7,l));}
  vec2 u=gl_FragCoord.xy/R;col*=.55+.45*pow(16.*u.x*u.y*(1.-u.x)*(1.-u.y),.2);
  col+=(h21(gl_FragCoord.xy+fract(T))-.5)/255.;
  gl_FragColor=vec4(col,1.);}`;

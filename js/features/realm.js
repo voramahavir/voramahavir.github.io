@@ -52,6 +52,7 @@ void main(){vec2 fc=gl_FragCoord.xy;vec2 p=(fc-.5*R)/R.y;
  col*=mix(1.,.68,clamp(s,0.,1.));
  float g=dot(col,vec3(.299,.587,.114));col=mix(col,vec3(g)*.5,SNAP*.85);
  col*=smoothstep(1.3,.25,length(p*vec2(.75,1.)));
+ {float l=dot(col,vec3(.299,.587,.114));col=max(col-.012,0.)*1.03;col*=mix(vec3(.86,1.,1.08),vec3(1.08,1.,.9),smoothstep(.06,.6,l));}
  gl_FragColor=vec4(col,1.);}`;
  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null};
  const vs=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'),fs=sh(gl.FRAGMENT_SHADER,FS);

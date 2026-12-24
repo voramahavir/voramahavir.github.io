@@ -170,3 +170,23 @@ html.novault .ring{isolation:isolate}
 html.novault .ring::before{content:"";position:absolute;left:-40%;top:-22%;width:180%;aspect-ratio:1;z-index:-1;pointer-events:none;background:url(../photos/vault-still.webp) center/cover;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
 html.novault #ring>circle.flat:first-of-type{display:none}
 html:not(.vault) #vstones{display:none}
+/* ---- film finish: a static vignette over the page and a fine moving grain (still when motion is off) */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 58%,rgba(0,0,0,.38) 100%)}
+html::after{content:"";position:fixed;inset:-120px;z-index:61;pointer-events:none;opacity:.045;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(5) infinite;will-change:transform}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-37px,22px)}40%{transform:translate(24px,-41px)}60%{transform:translate(-18px,-12px)}80%{transform:translate(41px,30px)}100%{transform:translate(0,0)}}
+html.calm::after{animation:none}
+/* ---- cinematic type: a brushed-metal title with a bevel, rim light, slight lens fringing and one light sweep */
+.hero h1{background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%) 100% 0/260% 100% no-repeat,linear-gradient(180deg,#fff 0%,#e4e7f1 36%,#9097ae 50%,#6c7390 54%,#c3c8d9 66%,#f3f5fb 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 -1px 0 rgba(255,255,255,.28)) drop-shadow(0 2px 0 rgba(0,0,0,.7)) drop-shadow(-1px 0 0 rgba(255,70,100,.28)) drop-shadow(1px 0 0 rgba(70,170,255,.3)) drop-shadow(0 0 22px color-mix(in srgb,var(--space) 30%,transparent));animation:metal 2.6s .5s cubic-bezier(.3,.6,.2,1) both}
+.hero h1:hover{animation:metal 1.6s cubic-bezier(.3,.6,.2,1)}
+@keyframes metal{from{background-position:100% 0,0 0}to{background-position:0 0,0 0}}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.hero h1{color:var(--ink);background:none}}
+/* credit-style caps for the small labels */
+.tag{text-transform:uppercase;letter-spacing:.2em;font-size:12.5px}
+.hero .tag{letter-spacing:.06em;font-size:12px}
+/* chapter title cards: "CHAPTER II · POWER" ahead of each section's label */
+main{counter-reset:ch}
+section[data-s]{counter-increment:ch}
+section[data-s=mind]{--sn:"Mind"}section[data-s=power]{--sn:"Power"}section[data-s=time]{--sn:"Time"}section[data-s=space]{--sn:"Space"}section[data-s=reality]{--sn:"Reality"}section[data-s=soul]{--sn:"Soul"}
+section[data-s]>.in>.tag i{order:-1}
+section[data-s]>.in>.tag::before{content:"Chapter " counter(ch,upper-roman) " \00b7  " var(--sn);content:"Chapter " counter(ch,upper-roman) " \00b7  " var(--sn)/"";color:var(--mute);padding-right:12px;margin-right:4px;border-right:1px solid var(--line2);white-space:nowrap}
