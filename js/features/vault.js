@@ -39,7 +39,7 @@ float mapS(vec3 p){
  return d;}
 // the six stones and the glass core (hidden when the 4D shape is drawn there instead)
 float mapG(vec3 p,out float id){id=-1.;float bnd=length(p-CORE)-RR-.3;if(bnd>.25)return bnd;float d=1e5;
- for(int i=0;i<6;i++){vec3 q=p-SPs[i];q.xz=rot(T*.6+float(i))*q.xz;q.xy=rot(.5)*q.xy;q.y*=.8;float g=sdOct(q,.13);if(g<d){d=g;id=float(i);}}
+ for(int i=0;i<6;i++){vec3 q=p-SPs[i];q.xz=rot(T*.6+float(i))*q.xz;q.xy=rot(.22)*q.xy;float g=sdOct(q*vec3(1.,.68,1.),.05)*.68-.003;if(g<d){d=g;id=float(i);}}
  if(HC<.5){float c=length(p-CORE)-.15;if(c<d){d=c;id=6.;}}
  return d;}
 float matS(vec3 p,float s){return p.y<=s+.002?1.:(p.z+1.9<=s+.002?2.:3.);}
@@ -76,7 +76,7 @@ void main(){
   }else if(m>=10.){ // a stone: bright heart, brighter rim, a glint from the spotlight
    vec3 n=nrmG(pos),P,c;float I;int k=int(m-10.+.5);light(k,P,c,I);float f=0.;for(int j=0;j<6;j++){if(j==k)f=FD[j];}
    float fr=pow(1.-max(dot(n,v),0.),2.5),heart=pow(max(dot(n,v),0.),2.);
-   float Iv=min(I,1.25);col=c*Iv*(.6+1.2*heart+2.2*fr)+SCOL*pow(max(dot(reflect(rd,n),normalize(SPOS-pos)),0.),30.)*SI*1.4
+   float Iv=min(I,1.25);col=c*Iv*(.2+2.*pow(heart,4.)+1.5*fr)+SCOL*pow(max(dot(reflect(rd,n),normalize(SPOS-pos)),0.),30.)*SI*1.4
     +vec3(1.)*pow(h21(floor(n.xz*3.)+floor(T*2.+m)),30.-18.*f)*I*(.5+.5*f);
   }else{
    vec3 n=nrmS(pos,.0006*t);float alb,sp,gl,e=0.;
@@ -111,7 +111,7 @@ void main(){
  if(sid>=0.&&!(hit&&m>=10.)&&st<tm){float pix=1.3*Z/(R.y*${FL});float cov=1.-smoothstep(0.,pix,sm);
   if(cov>0.){vec3 P,c;float I;light(int(sid+.5),P,c,I);vec3 ec=sid>5.5?mix(TN,vec3(1.),.5)*CI:c*min(I,1.25)*2.4;col=mix(col,ec,cov*.8);}}
  // light in the air: haze and halos around each stone
- for(int i=0;i<7;i++){vec3 P,c;float I;light(i,P,c,I);col+=c*I*(scatter(ro,rd,P,tm)*.0012+halo(ro,rd,P,tm)*.5);}
+ for(int i=0;i<7;i++){vec3 P,c;float I;light(i,P,c,I);col+=c*I*(scatter(ro,rd,P,tm)*.0012+halo(ro,rd,P,tm)*.4);}
  // the spotlight's beam and the dust drifting through it
  float vol=0.,tv=min(tm,12.),j=h21(gl_FragCoord.xy+fract(T*7.));
  for(int i=0;i<12;i++){vec3 q=ro+rd*((float(i)+j)/12.*tv);vol+=cone(q)*smoothstep(0.,1.2,q.y);}

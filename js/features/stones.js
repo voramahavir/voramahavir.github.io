@@ -50,7 +50,7 @@ const dustLoop=()=>{dRaf=0;if(!dx)return;const now=performance.now();dx.clearRec
  dx.globalAlpha=1;dx.globalCompositeOperation='source-over';if(DP.length)dRaf=requestAnimationFrame(dustLoop)};
 const runDust=()=>{if(!dRaf&&dx)dRaf=requestAnimationFrame(dustLoop)};
 const snap=()=>{snapping=true;document.body.classList.add('snapped');sfx('snap');hint.textContent='Snap.';
- const sel='h1,h2,h3,p:not(#hint),.mcard,.mchip,.chips span,.stats>div,.btn,.pills span,.tag,.door,.gate,.list li,.scrollcue,.facts>div,.me,.cphotos figure,.job li,.shield svg,.ph svg,.big>div';
+ const sel='h1,h2,h3,p:not(#hint),.mchip,.chips span,.stats>div,.btn,.pills span,.tag,.door,.gate,.list li,.scrollcue,.facts>div,.me,.cphotos figure,.job li,.shield svg,.ph svg,.big>div';
  const vis=[...document.querySelectorAll(sel)].filter(el=>el.getClientRects().length&&!el.closest('nav,.ring,.toast,.gaunt,.whisper,#intro'));
  dustEls=vis.filter(()=>Math.random()<.5);ensureCv();
  dustEls.forEach(el=>{const r=el.getBoundingClientRect(),onScreen=r.bottom>0&&r.top<innerHeight;if(!onScreen){el.classList.add('dusted');return}const d=Math.max(0,Math.min(1,r.left/innerWidth))*1600+Math.random()*600;

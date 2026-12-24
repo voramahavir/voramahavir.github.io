@@ -41,7 +41,7 @@ S.forEach(([id])=>io.observe(document.getElementById(id)));
 const lio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('lit');lio.unobserve(e.target)}},{threshold:.25});
 S.forEach(([id])=>lio.observe(document.getElementById(id)));
 {const cr=document.getElementById('credits'),cd=document.getElementById('cdown');
- cd.textContent='Open to conversations about frontend architecture, accessibility and AI-assisted engineering.';
+ cd.textContent='Designed, written and built by Mahavir Vora.';
  let ct=0;const cio=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){ct=setTimeout(()=>{cr.classList.add('roll');cio.disconnect()},RM?0:1100)}else clearTimeout(ct)}},{threshold:.4});cio.observe(cr);
  document.getElementById('replay').addEventListener('click',()=>{try{sessionStorage.removeItem('intro')}catch(e){}scrollTo(0,0);location.reload()})}
 

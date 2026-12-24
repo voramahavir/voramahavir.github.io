@@ -1,12 +1,11 @@
-// The career timeline, the project history, project briefs and the hero profile summary.
+// The career timeline with every project, project briefs and the hero profile summary.
 const jobH=([w,r,o,b,now])=>`<div class="job${now?' now':''}">${now?hsB(2,'left:-38px;top:-2px'):''}<div class="when">${w}</div><h3>${r}</h3><div class="org">${o}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fd=v=>{if(!v)return 'present';const [y,mo]=v.split('-');return mo?`${MN[+mo-1]} ${y}`:y};
 const dur=(a,b)=>{if(!a.includes('-')||(b&&!b.includes('-')))return '';const [y1,m1]=a.split('-').map(Number),e=b?b.split('-').map(Number):[new Date().getFullYear(),new Date().getMonth()+1];const n=(e[0]-y1)*12+(e[1]-m1)||1;const y=Math.floor(n/12),m=n%12;return [y?`${y} year${y>1?'s':''}`:'',m?`${m} month${m>1?'s':''}`:''].filter(Boolean).join(' ')};
 const PW=['One','Two','Three','Four'];
-const mchip=i=>`<button class="mchip" type="button" data-m="${i}">${MS[i][0]}<small>${fd(MS[i][1])}</small></button>`;
+const mchip=i=>`<button class="mchip${MS[i][2]?'':' live'}" type="button" data-m="${i}">${MS[i][0]}<small>${fd(MS[i][1])} – ${fd(MS[i][2])}</small></button>`;
 document.getElementById('jobs').innerHTML=[3,2,1,0].map(p=>{const [k,t,w,d,js]=PH[p];return `<div class="phase"><div class="pk">${k} · ${w}</div><h3>${t}</h3><p>${d}</p><div class="mchips">${MS.map((m,i)=>m[3]===p?mchip(i):'').join('')}</div></div>`+js.map(j=>jobH(jobs[j])).join('')}).join('');
-document.getElementById('mgrid').innerHTML=MS.map((m,i)=>`<button class="mcard${m[2]?'':' live'}" type="button" data-m="${i}"><span class="no">${String(i+1).padStart(2,'0')} · ${PH[m[3]][1]}</span><b>${m[0]}</b><span>${fd(m[1])} to ${fd(m[2])}</span></button>`).join('');
 {const dlg=document.createElement('dialog');dlg.id='mfile';dlg.setAttribute('aria-labelledby','mft');
  dlg.innerHTML='<div class="mf"><button class="mx" type="button" aria-label="Close project brief">&times;</button><div id="mfb"></div><div class="mnav"><button type="button" id="mprev">Previous project</button><button type="button" id="mnext">Next project</button></div></div>';
  document.body.appendChild(dlg);let cur=0,opener=null;

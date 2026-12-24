@@ -143,15 +143,6 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 .mchip{all:unset;box-sizing:border-box;cursor:pointer;font:600 14px Inter,"Inter Fallback",sans-serif;padding:6px 12px;min-height:40px;border-radius:var(--r1);border:1px solid color-mix(in srgb,var(--time) 45%,#1a1f2e);background:#0a0f13;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
 .mchip small{color:var(--mute);font-weight:500}
 .mchip:hover,.mchip:focus-visible{border-color:var(--time);box-shadow:0 0 12px color-mix(in srgb,var(--time) 40%,transparent)}
-.mlog{margin-top:48px}
-.mlog h3{font-size:clamp(22px,3vw,28px)}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin-top:16px}
-.mcard{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:16px;border-radius:var(--r2);border:1px solid #1f2a3d;background:linear-gradient(160deg,#0c1220,#08090f);position:relative;overflow:hidden;min-height:44px}
-.mcard .no{font:700 12px "Chakra Petch","Chakra Fallback",sans-serif;letter-spacing:.16em;color:var(--space)}
-.mcard b{display:block;font:600 18px "Chakra Petch","Chakra Fallback",sans-serif;margin-top:6px;color:var(--ink)}
-.mcard span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
-.mcard:hover,.mcard:focus-visible{border-color:var(--space);box-shadow:0 0 18px color-mix(in srgb,var(--space) 30%,transparent)}
-.mcard.live::after{content:"Active";position:absolute;top:12px;right:12px;font:700 11px "Chakra Petch","Chakra Fallback",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#06070c;background:var(--time);padding:2px 6px;border-radius:var(--r1)}
 #mfile{width:min(640px,calc(100% - 24px));max-height:calc(100dvh - 40px);padding:0;border:1px solid #2a3a52;border-radius:var(--r3);background:#090b12;color:var(--ink)}
 #mfile::backdrop{background:rgba(3,4,8,.78);backdrop-filter:blur(4px)}
 .mf{padding:clamp(22px,4vw,34px);position:relative;animation:mfin .45s ease-out}
@@ -187,10 +178,12 @@ input:focus,textarea:focus{outline:0;border-color:var(--soul);box-shadow:0 0 0 3
 .fl{display:flex;flex-wrap:wrap;gap:4px 18px}
 .fl a{text-decoration:none;color:var(--mute);min-height:24px}
 .fl a:hover{color:var(--ink)}
-.panel,.mcard,.door{transition:border-color .25s,box-shadow .25s,transform .25s}
-@media(hover:hover){.post:hover,.mcard:hover,.door:hover,.panel:hover{transform:translateY(-2px)}}
-.calm .post,.calm .mcard,.calm .door,.calm .panel{transform:none!important}
-@media(prefers-reduced-motion:reduce){.post,.mcard,.door,.panel,.pm b{transition:none;transform:none!important}}
+.panel,.door{transition:border-color .25s,box-shadow .25s,transform .25s}
+@media(hover:hover){.post:hover,.door:hover,.panel:hover{transform:translateY(-2px)}}
+.calm .post,.calm .door,.calm .panel{transform:none!important}
+@media(prefers-reduced-motion:reduce){.post,.door,.panel,.pm b{transition:none;transform:none!important}}
 .note.ok,.note.err{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r1);color:var(--ink);border:1px solid color-mix(in srgb,var(--soul) 50%,transparent);background:color-mix(in srgb,var(--soul) 10%,transparent)}
 .note.ok::before{content:"✓";color:var(--soul);font-weight:700}
 .note.err{border-color:color-mix(in srgb,var(--reality) 55%,transparent);background:color-mix(in srgb,var(--reality) 10%,transparent)}.note.err::before{content:"!";color:var(--reality);font-weight:700}
+.mchip.live{border-color:var(--time)}.mchip.live small{color:var(--time)}
+.lead a.il{color:var(--space);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.lead a.il:hover{color:var(--ink)}

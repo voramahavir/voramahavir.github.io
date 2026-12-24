@@ -21,7 +21,7 @@ body{margin:0;background:#000;color:#fff;font:14px system-ui}
 const SC=['#ffd23f','#b48cff','#3ee08a','#5cb8ff','#ff5a64','#ff9a3c'],SN=['Mind','Power','Time','Space','Reality','Soul'],FOUND=new Set(),still=()=>true;
 const HYPER=true;
 const gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){return gc.call(this,t,Object.assign({},o,{preserveDrawingBuffer:true}))};
-const ss=WebGLRenderingContext.prototype.shaderSource;WebGLRenderingContext.prototype.shaderSource=function(s,src){return ss.call(this,s,src.replace('float g=sdOct(q,.13);','float g=1e5;').replace('halo(ro,rd,P,tm)*.5','0.'))};
+const ss=WebGLRenderingContext.prototype.shaderSource;WebGLRenderingContext.prototype.shaderSource=function(s,src){return ss.call(this,s,src.replace('float g=sdOct(q*vec3(1.,.68,1.),.05)*.68-.003;','float g=1e5;').replace('halo(ro,rd,P,tm)*.4','0.'))};
 </script>
 <script src="../js/features/vault.js"></script>
 <script>

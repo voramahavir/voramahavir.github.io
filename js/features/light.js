@@ -4,7 +4,7 @@
 // ---- section's colour, so they brighten and turn as they scroll past. The look is in effects.css.
 // Runs once every script has built its cards (the timeline and project cards come from later scripts).
 addEventListener('DOMContentLoaded',()=>{
- const els=[...document.querySelectorAll('section[data-s] :is(.panel,.phase,.mcard,.post,.chess,.door,.reach a,.reach span,.btn)')];
+ const els=[...document.querySelectorAll('section[data-s] :is(.panel,.phase,.post,.chess,.door,.reach a,.reach span,.btn)')];
  const hs=[...document.querySelectorAll('section[data-s] h2')];
  if(!els.length||!('IntersectionObserver' in window))return;
  els.forEach(e=>e.classList.add('lit'));hs.forEach(e=>e.classList.add('lith'));

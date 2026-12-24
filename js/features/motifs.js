@@ -60,25 +60,6 @@ const seen=(el,cb,th=.25)=>{if(!el)return;if(!('IntersectionObserver' in window)
  document.querySelectorAll('#jobs .phase').forEach(ph=>{const s=svgEl('pring','-200 -200 400 400',`<g>${spell(false)}</g>`);ph.prepend(s);seen(ph,()=>ph.classList.add('on'),.4)});
 }
 
-// ---- Projects: web lines between the project cards, lit along the stage of the card in focus
-{const log=document.querySelector('.mlog'),grid=document.getElementById('mgrid');
- if(log&&grid){const web=svgEl('web','0 0 10 10','');log.prepend(web);let built=false;
-  const build=()=>{const lb=log.getBoundingClientRect(),W=lb.width,H=lb.height;if(!W||!H)return;web.setAttribute('viewBox',`0 0 ${f2(W)} ${f2(H)}`);
-   const cards=[...grid.querySelectorAll('.mcard')],C=cards.map(c=>{const b=c.getBoundingClientRect();return [b.left-lb.left+b.width/2,b.top-lb.top+b.height/2,+c.dataset.m]});
-   let h='';
-   for(let i=0;i+1<C.length;i++){const [x0,y0]=C[i],[x1,y1]=C[i+1],mx=(x0+x1)/2,my=(y0+y1)/2+Math.min(40,Math.hypot(x1-x0,y1-y0)*.12);
-    h+=`<path class="thread" pathLength="1" data-a="${C[i][2]}" data-b="${C[i+1][2]}" d="M${f2(x0)} ${f2(y0)}Q${f2(mx)} ${f2(my)} ${f2(x1)} ${f2(y1)}"/>`}
-   for(let i=0;i+3<C.length;i+=3){const [x0,y0]=C[i],[x1,y1]=C[i+3];h+=`<path class="thread" pathLength="1" data-a="${C[i][2]}" data-b="${C[i+3][2]}" d="M${f2(x0)} ${f2(y0)}Q${f2((x0+x1)/2+18)} ${f2((y0+y1)/2)} ${f2(x1)} ${f2(y1)}"/>`}
-   const hx=W-10,hy=8,R=Math.min(170,W*.3);let hub='';for(let k=0;k<9;k++){const a=Math.PI/2+k/8*Math.PI/2;hub+=`M${f2(hx)} ${f2(hy)}L${f2(hx+R*Math.cos(a)*-1)} ${f2(hy+R*Math.sin(a))}`}
-   for(let r=R*.2;r<=R;r+=R*.16){let d='';for(let k=0;k<9;k++){const a=Math.PI/2+k/8*Math.PI/2;d+=(k?'L':'M')+f2(hx-r*Math.cos(a))+' '+f2(hy+r*Math.sin(a))}hub+=d}
-   web.innerHTML=`<g class="hub"><path d="${hub}"/></g>`+h;if(built)web.classList.add('spun')};
-  const go=()=>{build();built=true;sfx('zip');requestAnimationFrame(()=>requestAnimationFrame(()=>web.classList.add('spun')))};
-  seen(log,go,.15);let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(built)build()},200)});
-  const hot=m=>{web.classList.toggle('focus',m!==null);const st=m===null?-1:MS[m][3];web.querySelectorAll('.thread').forEach(p=>{const a=+p.dataset.a,b=+p.dataset.b;p.classList.toggle('hot',m!==null&&(a===m||b===m||(MS[a][3]===st&&MS[b][3]===st)))})};
-  grid.addEventListener('mouseover',e=>{const c=e.target.closest('.mcard');if(c)hot(+c.dataset.m)});grid.addEventListener('mouseleave',()=>hot(null));
-  grid.addEventListener('focusin',e=>{const c=e.target.closest('.mcard');if(c)hot(+c.dataset.m)});grid.addEventListener('focusout',()=>hot(null));
- }}
-
 // ---- Recognition: concentric shield rings, and a ring pulse on each award as it appears
 {const sec=document.querySelector('#reality .in');if(sec){
  sec.prepend(svgEl('rings','-200 -200 400 400',`<defs><clipPath id="rgc"><circle r="190"/></clipPath><linearGradient id="rgs" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>

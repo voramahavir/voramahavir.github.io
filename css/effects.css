@@ -190,3 +190,4 @@ section[data-s]{counter-increment:ch}
 section[data-s=mind]{--sn:"Mind"}section[data-s=power]{--sn:"Power"}section[data-s=time]{--sn:"Time"}section[data-s=space]{--sn:"Space"}section[data-s=reality]{--sn:"Reality"}section[data-s=soul]{--sn:"Soul"}
 section[data-s]>.in>.tag i{order:-1}
 section[data-s]>.in>.tag::before{content:"Chapter " counter(ch,upper-roman) " \00b7  " var(--sn);content:"Chapter " counter(ch,upper-roman) " \00b7  " var(--sn)/"";color:var(--mute);padding-right:12px;margin-right:4px;border-right:1px solid var(--line2);white-space:nowrap}
+@media(max-width:420px){.tag{letter-spacing:.12em;font-size:12px}section[data-s]>.in>.tag::before{padding-right:8px}}
