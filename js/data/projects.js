@@ -6,4 +6,4 @@ const files=[
  ["R&D","AI-powered POC exploration","Proofs of concept bringing GenAI into product workflows.",["GenAI","LLMs","Node.js","REST APIs"],"#b48cff"],
  ["Modernization",".NET 8 transition program","Moved legacy .NET systems onto .NET 8.",[".NET 8","ASP.NET Core","WPF","SQL Server"],"#7b8cff"],
  ["Build","Full-stack PHP platform","A backend platform built from scratch.",["PHP","CodeIgniter","MySQL","REST API"],"#ffd23f"],
- ["Quality","Test coverage initiative","Playwright end-to-end testing across Angular and React apps.",["Angular","Jasmine","Karma","Playwright"],"#3ee08a"]];
+ ["Quality","Test coverage initiative","100% unit test coverage kept with Jasmine and Karma, and end-to-end tests written in Playwright for more than 100 user flows.",["Angular","Jasmine","Karma","Playwright"],"#3ee08a",[["100%","unit test coverage maintained"],["100+","end-to-end flows in Playwright"]]]];
