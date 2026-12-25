@@ -1,6 +1,6 @@
 // ---- Wizard sounds, all made by the browser (no recordings): a harp, a page turning and a soft shimmer.
 // ---- Sound is off until the visitor turns it on (the intro's "Open with sound" or the Sound button).
-// The core asks for 'blip' (a small pluck); the intro asks for 'open'; opening a project turns a page.
+// The core asks for 'blip' (a small pluck); the intro asks for 'open'; js/art.js asks for 'page' when a project opens.
 {
  let RV=null;
  // a stone hall: a long, soft reverb tail made once from decaying noise
@@ -28,6 +28,5 @@
   if(name==='blip')pluck(a,t,SCALE[2+Math.floor(Math.random()*3)],.14);
   else if(name==='page'){page(a,t);pluck(a,t+.12,SCALE[3],.09);pluck(a,t+.22,SCALE[5],.08)}
   else if(name==='open'){page(a,t,.6);SCALE.forEach((f,i)=>pluck(a,t+.25+i*.13,f,.18,(i/6-.5)*.6));shimmer(a,t+1.1);pluck(a,t+1.35,SCALE[0]/2,.2)}};
- THEME.sfx=sfx;
- THEME.fx=Object.assign(THEME.fx||{},{project:()=>sfx('page')});
+ THEME.sfx=sfx; // js/art.js plays 'page' when a project opens
 }
