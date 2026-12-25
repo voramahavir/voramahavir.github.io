@@ -72,5 +72,5 @@ const BRIEF={
 
 const PH=[["Stage 1","Early career","Sep 2015 to 2017","Where it started: web apps built end to end at BrillBrains, from CodeIgniter and PHP backends to the first Angular screens.",[6]],
  ["Stage 2","Growth","2017 to 2019","Eight client projects in two years, many of them in parallel, and the move to Encora in 2018.",[5]],
- ["Stage 3","Leadership","2019 to Nov 2026","The Retail Sales Suite ran for seven and a half years, while the role grew from Senior Software Engineer to Engineering Manager and Solutions Architect.",[4,3,2,1]],
+ ["Stage 3","Leadership","2019 to Nov 2026","The Retail Sales Suite ran for seven and a half years, while the role grew from Senior Software Engineer to Engineering Manager and Solutions Architect.",[1,2,3,4]],
  ["Stage 4","Architecture","Nov 2026 to present","The current chapter: one platform, one team, and the standards everyone builds on.",[0]]];
