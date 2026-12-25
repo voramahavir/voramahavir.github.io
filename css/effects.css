@@ -183,12 +183,12 @@ html.calm::after{animation:none}
 @keyframes metal{from{background-position:100% 0,0 0}to{background-position:0 0,0 0}}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.hero h1{color:var(--ink);background:none}}
 /* credit-style caps for the small labels */
-.tag{text-transform:uppercase;letter-spacing:.2em;font-size:12.5px}
+.tag{text-transform:uppercase;letter-spacing:.18em;font-size:13.5px;font-weight:700;text-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent)}
 .hero .tag{letter-spacing:.06em;font-size:12px}
 /* chapter title cards: "CHAPTER II · POWER" ahead of each section's label */
 main{counter-reset:ch}
 section[data-s]{counter-increment:ch}
 section[data-s=mind]{--sn:"Mind"}section[data-s=power]{--sn:"Power"}section[data-s=time]{--sn:"Time"}section[data-s=space]{--sn:"Space"}section[data-s=reality]{--sn:"Reality"}section[data-s=soul]{--sn:"Soul"}
 section[data-s]>.in>.tag i{order:-1}
-section[data-s]>.in>.tag::before{content:"Chapter " counter(ch,upper-roman) " \00b7  " var(--sn);content:"Chapter " counter(ch,upper-roman) " \00b7  " var(--sn)/"";color:var(--mute);padding-right:12px;margin-right:4px;border-right:1px solid var(--line2);white-space:nowrap}
-@media(max-width:420px){.tag{letter-spacing:.12em;font-size:12px}section[data-s]>.in>.tag::before{padding-right:8px}}
+section[data-s]>.in>.tag::before{content:"Chapter " counter(ch,upper-roman) " \00b7  " var(--sn);content:"Chapter " counter(ch,upper-roman) " \00b7  " var(--sn)/"";color:#d6dae6;text-shadow:none;padding-right:12px;margin-right:4px;border-right:1px solid var(--line2);white-space:nowrap}
+@media(max-width:420px){.tag{letter-spacing:.12em;font-size:12.5px}section[data-s]>.in>.tag::before{padding-right:8px}}

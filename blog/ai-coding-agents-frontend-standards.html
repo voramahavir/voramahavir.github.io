@@ -12,30 +12,49 @@
 <meta property="og:description" content="One instruction file, a standards library, shared MCP connections, least-privilege permissions and an automatic self-review hook.">
 <meta property="og:url" content="https://voramahavir.github.io/blog/ai-coding-agents-frontend-standards.html">
 <link rel="icon" href="/favicons/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap"></noscript>
+<meta name="theme-color" content="#06070c">
 <style>
-:root{--teal:#0D9488;--td:#0F6E56;--tl:#CCFBF1;--ink:#0f172a;--mut:#475569;--bdr:#e2e8f0;--bg:#f8fafc}
+/* same dark look as the main site; the Soul stone's orange marks the writing */
+@font-face{font-family:"Inter Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:100 500;size-adjust:106.56%;ascent-override:91%;descent-override:22.5%;line-gap-override:0%}
+@font-face{font-family:"Inter Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:600 900;size-adjust:100.94%;ascent-override:96.1%;descent-override:23.8%;line-gap-override:0%}
+@font-face{font-family:"Chakra Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:99.12%;ascent-override:99.9%;descent-override:31.3%;line-gap-override:0%}
+:root{color-scheme:dark;--bg:#06070c;--s1:#0b0d16;--s2:#11131d;--ink:#eef0f7;--body:#cfd3e0;--mute:#a7adc2;--line:#232838;--c:#ff9a3c}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.7}
-header{border-bottom:1px solid var(--bdr);background:#fff}
-.bar{max-width:760px;margin:0 auto;padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center}
-.bar a{color:var(--teal);text-decoration:none;font-weight:600;font-size:.92rem}
-article{max-width:760px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
-.tag{display:inline-block;color:var(--teal);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
-h1{font-size:2.1rem;line-height:1.2;margin:.4rem 0 .6rem}
-.meta{color:var(--mut);font-size:.9rem;margin-bottom:2rem}
-h2{font-size:1.35rem;margin:2.4rem 0 .6rem}
-h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
-p,li{color:#1e293b;font-size:1.02rem}
+body{margin:0;font:17px/1.75 Inter,"Inter Fallback",system-ui,sans-serif;color:var(--body);background:radial-gradient(900px 500px at 80% -10%,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar{max-width:760px;margin:0 auto;padding:0 1.25rem;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.bar a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.bar a:hover{color:var(--c)}
+a:focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:2px}
+article{max-width:760px;margin:0 auto;padding:3rem 1.25rem 4.5rem}
+.tag{display:inline-flex;align-items:center;gap:10px;color:var(--c);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.16em}
+.tag::before{content:"";width:11px;height:11px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 14px var(--c)}
+h1,h2,h3{font-family:"Chakra Petch","Chakra Fallback",sans-serif;color:var(--ink);font-weight:700;letter-spacing:-.005em}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.12;margin:.6rem 0 .8rem}
+.meta{color:var(--mute);font-size:15px;margin-bottom:2.2rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(23px,3vw,28px);line-height:1.25;margin:2.8rem 0 .7rem}
+h2::before{content:"";display:block;width:36px;height:2px;margin-bottom:14px;background:linear-gradient(90deg,var(--c),transparent)}
+h3{font-size:19px;margin:1.8rem 0 .4rem}
+p,li{color:var(--body);font-size:17px}
+strong{color:var(--ink)}
 ul,ol{padding-left:1.3rem}
-li{margin:.3rem 0}
-code{background:var(--bg);border:1px solid var(--bdr);border-radius:5px;padding:.05rem .35rem;font-size:.88em}
-.callout{background:var(--bg);border-left:4px solid var(--teal);border-radius:8px;padding:1rem 1.2rem;margin:1.4rem 0}
-.callout p{margin:.2rem 0}
-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
-th,td{border:1px solid var(--bdr);padding:.55rem .7rem;text-align:left;vertical-align:top}
-th{background:var(--bg)}
-.foot{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--bdr);color:var(--mut);font-size:.92rem}
-.foot a{color:var(--teal)}
+li{margin:.35rem 0}
+li::marker{color:var(--c)}
+a{color:var(--c)}
+code{background:var(--s2);border:1px solid var(--line);border-radius:4px;padding:.05rem .35rem;font-size:.86em;color:#ffd0a6}
+.callout{background:linear-gradient(120deg,color-mix(in srgb,var(--c) 9%,var(--s1)),var(--s1));border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));border-left:3px solid var(--c);border-radius:8px;padding:1rem 1.2rem;margin:1.6rem 0}
+.callout p{margin:.25rem 0}
+.tw{overflow-x:auto;margin:1.2rem 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--s1)}
+th,td{border:1px solid var(--line);padding:.6rem .75rem;text-align:left;vertical-align:top;color:var(--body)}
+th{background:var(--s2);color:var(--ink);font-weight:600}
+.foot{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.foot a{color:var(--c)}
+::selection{background:color-mix(in srgb,var(--c) 40%,transparent);color:#fff}
 </style>
 </head>
 <body>
@@ -85,12 +104,12 @@ th{background:var(--bg)}
 
 <h2>4. Least-privilege permissions</h2>
 <p>A shared permissions file sets three tiers:</p>
-<table>
+<div class="tw"><table>
 <tr><th>Action</th><th>Policy</th></tr>
 <tr><td>Read a Figma design or a Jira issue</td><td>Allowed without a prompt</td></tr>
 <tr><td>Create or edit a Jira issue, write to Figma</td><td>Asks the developer every time</td></tr>
 <tr><td>Destructive operations</td><td>Blocked</td></tr>
-</table>
+</table></div>
 <p>Developers keep personal overrides in a local file that is not committed.</p>
 
 <h2>5. Make the agent review its own work</h2>

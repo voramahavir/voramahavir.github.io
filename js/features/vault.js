@@ -44,7 +44,7 @@ float mapG(vec3 p,out float id){id=-1.;float bnd=length(p-CORE)-RR-.3;if(bnd>.25
  return d;}
 float matS(vec3 p,float s){return p.y<=s+.002?1.:(p.z+1.9<=s+.002?2.:3.);}
 vec3 nrmS(vec3 p,float k){vec2 e=vec2(k,-k);return normalize(e.xyy*mapS(p+e.xyy)+e.yyx*mapS(p+e.yyx)+e.yxy*mapS(p+e.yxy)+e.xxx*mapS(p+e.xxx));}
-vec3 nrmG(vec3 p){vec2 e=vec2(.001,-.001);float i;return normalize(e.xyy*mapG(p+e.xyy,i)+e.yyx*mapG(p+e.yyx,i)+e.yxy*mapG(p+e.yxy,i)+e.xxx*mapG(p+e.xxx,i));}
+vec3 nrmG(vec3 p){vec2 e=vec2(.0035,-.0035);float i;return normalize(e.xyy*mapG(p+e.xyy,i)+e.yyx*mapG(p+e.yyx,i)+e.yxy*mapG(p+e.yxy,i)+e.xxx*mapG(p+e.xxx,i));}
 float shadow(vec3 o,vec3 d,float mt){float r=1.,t=.03;for(int i=0;i<16;i++){float h=mapS(o+d*t);r=min(r,9.*h/t);t+=clamp(h,.04,.45);if(r<.01||t>mt)break;}return clamp(r,0.,1.);}
 float ao(vec3 p,vec3 n){float o=0.,w=1.;for(int i=1;i<=4;i++){float h=.03+.11*float(i);o+=(h-mapS(p+n*h))*w;w*=.65;}return clamp(1.-2.2*o,0.,1.);}
 float scatter(vec3 o,vec3 d,vec3 P,float tm){vec3 q=o-P;float b=dot(d,q);float h=sqrt(max(dot(q,q)-b*b,1e-4));return (atan((tm+b)/h)-atan(b/h))/h;}
@@ -75,9 +75,9 @@ void main(){
     +SCOL*pow(max(dot(reflect(rd,n),normalize(SPOS-pos)),0.),60.)*SI*2.;
   }else if(m>=10.){ // a stone: bright heart, brighter rim, a glint from the spotlight
    vec3 n=nrmG(pos),P,c;float I;int k=int(m-10.+.5);light(k,P,c,I);float f=0.;for(int j=0;j<6;j++){if(j==k)f=FD[j];}
-   float fr=pow(1.-max(dot(n,v),0.),2.5),heart=pow(max(dot(n,v),0.),2.);
+   float fr=pow(1.-max(dot(n,v),0.),2.5)*.75,heart=pow(max(dot(n,v),0.),2.);
    float Iv=min(I,1.25);col=c*Iv*(.2+2.*pow(heart,4.)+1.5*fr)+SCOL*pow(max(dot(reflect(rd,n),normalize(SPOS-pos)),0.),30.)*SI*1.4
-    +vec3(1.)*pow(h21(floor(n.xz*3.)+floor(T*2.+m)),30.-18.*f)*I*(.5+.5*f);
+    +vec3(1.)*pow(h21(sign(n.xz)+sign(n.y)*2.3+floor(T*2.+m)),30.-18.*f)*I*(.5+.5*f);
   }else{
    vec3 n=nrmS(pos,.0006*t);float alb,sp,gl,e=0.;
    if(m<1.5){float k=fbm(pos.xz*1.3);alb=.022*(.75+.6*k);sp=1.1*(.6+.8*k);gl=mix(70.,200.,k);
@@ -108,8 +108,8 @@ void main(){
   }
  }
  // smooth stone edges: blend in a stone's glow where the ray only grazed it
- if(sid>=0.&&!(hit&&m>=10.)&&st<tm){float pix=1.3*Z/(R.y*${FL});float cov=1.-smoothstep(0.,pix,sm);
-  if(cov>0.){vec3 P,c;float I;light(int(sid+.5),P,c,I);vec3 ec=sid>5.5?mix(TN,vec3(1.),.5)*CI:c*min(I,1.25)*1.6;col=mix(col,ec,cov*.8);}}
+ if(sid>=0.&&!(hit&&m>=10.)&&st<tm){float pix=2.2*Z/(R.y*${FL});float cov=1.-smoothstep(0.,pix,sm);cov*=cov*(3.-2.*cov);
+  if(cov>0.){vec3 P,c;float I;light(int(sid+.5),P,c,I);vec3 ec=sid>5.5?mix(TN,vec3(1.),.5)*CI:c*min(I,1.25)*.75;col=mix(col,max(col,ec),cov);}}
  // light in the air: haze and halos around each stone
  for(int i=0;i<7;i++){vec3 P,c;float I;light(i,P,c,I);col+=c*I*(scatter(ro,rd,P,tm)*.0007+halo(ro,rd,P,tm)*.22);}
  // the spotlight's beam and the dust drifting through it
@@ -168,7 +168,7 @@ void main(){
   a.addEventListener('click',()=>{PLv[i]=1;kick()})});
 
  const small=innerWidth<760||matchMedia('(pointer:coarse)').matches;
- let scale=small?.5:.75,half=false,odd=false,W=0,H=0,cw=0,ch=0;
+ let scale=small?.5:(devicePixelRatio>1.5?.9:.75),half=false,odd=false,W=0,H=0,cw=0,ch=0;
  const size=()=>{const r=top.getBoundingClientRect();cw=r.width;ch=r.height;W=Math.max(2,Math.round(cw*scale));H=Math.max(2,Math.round(ch*scale));cv.width=W;cv.height=H;gl.viewport(0,0,W,H)};
 
  // Camera maths, the same as the shader's, for placing the scene and the links.

@@ -43,7 +43,7 @@ const BRIEF={
   approach:"An AI engineering system for the developers, WCAG 2.2 AA remediation, logging cleanup and CI security gates, with Figma as the source of truth for the UI.",
   outcome:"70+ WCAG 2.2 AA issues fixed, 268 console calls removed in one pull request, and an AI engineering system used by five to six developers.",
   stack:"Next.js, React, Contentful, Azure"},
- "Retail Sales Suite":{challenge:"NFM's sales associates use several large Angular apps on Microsoft Surface tablets for product selection, order management, customer engagement and checkout. The apps needed modernizing for performance, stability and maintainability.",
+ "Retail Sales Suite":{challenge:"A retailer's sales associates use several large Angular apps on Microsoft Surface tablets for product selection, order management, customer engagement and checkout. The apps needed modernizing for performance, stability and maintainability.",
   role:"Led the modernization and ongoing development, with technical leadership and mentoring through code reviews, architecture guidance and knowledge-sharing sessions.",
   approach:"Scalable frontend architecture in Angular and RxJS for complex business workflows; modular code, unit testing and CI/CD as team practice; continuous Angular upgrades; requirements and priorities set with stakeholders.",
   outcome:"Better performance, stability and maintainability across the apps, more reliable deployments, and less technical debt from staying on current Angular versions.",
