@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Mahavir Vora — CV</title>
+<!-- Source for docs/Mahavir_Vora_CV.pdf. To rebuild the PDF:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+       --print-to-pdf=docs/Mahavir_Vora_CV.pdf docs/cv-source.html -->
+<style>
+@page{size:A4;margin:11mm 14mm 11mm}
+*{box-sizing:border-box}
+body{margin:0;font:9.4pt/1.3 Arial,"Liberation Sans",Helvetica,sans-serif;color:#1a1a1a}
+h1{font-size:20pt;letter-spacing:.01em;margin:0 0 2pt}
+.role{color:#0f6b67;font-weight:700;font-size:11pt;margin:0 0 3pt}
+.contact{color:#444;font-size:9pt;margin:0}
+.contact a{color:inherit;text-decoration:none}
+h2{color:#0f6b67;font-size:10.5pt;letter-spacing:.03em;margin:9pt 0 4pt;padding-bottom:2pt;border-bottom:1.4pt solid #0f6b67}
+p{margin:0}
+.skills p{margin:0 0 2.5pt}
+.job{margin:0 0 5pt;break-inside:avoid-page}
+.jh{display:flex;justify-content:space-between;gap:12pt;font-weight:700}
+.jh span:last-child{font-weight:400;white-space:nowrap}
+.org{font-style:italic;color:#444}
+.ctx{color:#333;margin-top:1pt}
+ul{margin:2pt 0 0;padding-left:13pt}
+li{margin:0 0 1pt}
+.proj li b{font-weight:700}
+</style>
+</head>
+<body>
+<h1>MAHAVIR VORA</h1>
+<p class="role">Frontend Solutions Architect | AI-First Engineering Leader | Next.js, React, Angular</p>
+<p class="contact">Ahmedabad, India (open to remote) | +91 97143 36612 | <a href="mailto:voramahavir@gmail.com">voramahavir@gmail.com</a> | <a href="https://www.linkedin.com/in/mahavir-vora">linkedin.com/in/mahavir-vora</a> | <a href="https://voramahavir.github.io">voramahavir.github.io</a></p>
+
+<h2>PROFESSIONAL SUMMARY</h2>
+<p>Frontend Solutions Architect with 11+ years building and scaling web applications across Next.js, React, Angular and .NET. Owns frontend architecture, engineering standards and AI-assisted delivery for a high-traffic consumer booking platform on Azure, leading a team of 5–6 developers. Practises AI-first engineering: writes the standards, architecture docs and review guardrails that let AI coding agents produce reliable, reviewable code. Former Engineering Manager of 7–10 engineers with a record of 2–3 major releases a year, zero critical production incidents, ~30–50% faster load times and ~50% shorter builds.</p>
+
+<h2>CORE SKILLS</h2>
+<div class="skills">
+<p><b>Frontend Architecture:</b> Next.js (App Router, Server Components, Server Actions), React, Angular (LTS upgrades, RxJS, NgRx), TypeScript, JavaScript (ES6+), Design Systems, Design Tokens, Figma-to-Code, Micro-Frontends, HTML5, CSS3</p>
+<p><b>AI-First Engineering:</b> AI-Assisted Development, Agentic Coding (Claude Code), Model Context Protocol (MCP), AI Coding Standards and Guardrails, Spec-Driven Development, Prompt Engineering, Generative AI Integration, LLM Tooling</p>
+<p><b>Quality, Security and Accessibility:</b> WCAG 2.2 / ARIA, Core Web Vitals, Performance Optimization, OWASP Practices, Dependency Auditing, SonarCloud, Playwright, E2E Testing, Unit Testing (Jasmine, Karma, Vitest)</p>
+<p><b>Cloud, Backend and DevOps:</b> Microsoft Azure (App Configuration, Application Insights), Azure DevOps, CI/CD, Git, .NET 8, ASP.NET Core, Node.js, Express.js, REST APIs, MySQL, MongoDB</p>
+<p><b>Leadership:</b> Technical Strategy, Architecture Decision Records, Code Review Governance, Team Leadership (7–10 engineers), Hiring, Mentoring, Agile/Scrum, Stakeholder Management</p>
+</div>
+
+<h2>PROFESSIONAL EXPERIENCE</h2>
+<div class="job">
+<div class="jh"><span>Solutions Architect (Frontend)</span><span>May 2026 – Present</span></div>
+<div class="org">Coforge (formerly Encora Inc.), Ahmedabad, India</div>
+<p class="ctx">Promoted in May 2026 while leading the in-store retail sales suite. Since Nov 2026, frontend architecture owner for a high-traffic consumer booking and reservations website (Next.js, React, TypeScript, Azure) delivered by a distributed team.</p>
+<ul>
+<li>AI-first delivery: AI-generated code from 5–6 developers varied in structure and quality. Built an AI engineering system the whole team now follows: a single AGENTS.md and standards library (architecture, import direction, tokens, testing), shared MCP connections to Figma and Jira with least-privilege permissions, and an automated hook that makes Claude Code self-review its changes before handing them back.</li>
+<li>Used Claude Code, guided by these standards, to remove 268 console calls across 145 files, route real errors to server-side telemetry and enforce a no-console lint rule, delivered as a single reviewed PR with lint, unit, build and Playwright checks passing.</li>
+<li>Governance: enforced the standards through ESLint, a PR description template and Azure DevOps reviewer and branch policies, cutting unnecessary approval loops and unblocking hotfix and bugfix flows.</li>
+<li>Accessibility: led remediation of 70+ WCAG 2.2 AA issues across search, booking, sign-in and listing flows (keyboard operability, focus trapping, screen-reader announcements, skip links) and published an accessibility standard with keyboard, zoom, screen-reader and automated checks so new work ships compliant.</li>
+<li>Observability: telemetry reported QA and UAT as development, hiding environment-specific failures. Corrected Application Insights role naming so issues are traced to the right environment.</li>
+<li>Security: drove hardening of Server Actions (input validation), server-only secret modules, escaped JSON-LD and browser storage of tokens; unblocked the CI pipeline by resolving a critical dependency vulnerability.</li>
+<li>Design system: steering consolidation onto a single Figma-aligned component library and design tokens to remove duplicate components and hard-coded styles.</li>
+</ul>
+</div>
+<div class="job">
+<div class="jh"><span>Engineering Manager</span><span>Jul 2025 – Apr 2026</span></div>
+<div class="org">Encora Inc., Ahmedabad, India</div>
+<p class="ctx">Angular and .NET 8 in-store retail applications deployed on Microsoft Surface devices.</p>
+<ul>
+<li>Led 7–8 engineers and 1–2 tech leads, sustaining 2–3 major releases a year with zero critical production incidents.</li>
+<li>Introduced PR review guidelines, coverage thresholds and Definition of Done criteria, reducing review cycle time and defect escape rate.</li>
+<li>Hired 7+ engineers; ran 1:1s, performance reviews and growth plans, and turned around underperformance while staying hands-on in Angular and .NET.</li>
+</ul>
+</div>
+<div class="job">
+<div class="jh"><span>Senior Technical Lead</span><span>May 2022 – Jun 2025</span></div>
+<div class="org">Encora Inc., Ahmedabad, India</div>
+<ul>
+<li>Legacy Angular codebase was slow to load and build. Planned and led the migration to the latest Angular LTS: ~30–50% faster load times and ~50%+ shorter builds, with improved security posture.</li>
+<li>Modernized legacy .NET and WPF systems to .NET 8, removing technical debt and extending supportability.</li>
+<li>Kept 100% unit test coverage with Jasmine and Karma, including the critical pinch-zoom and SKU management modules, and wrote Playwright end-to-end tests for 100+ user flows.</li>
+<li>Joined the learning portals project (tutor content generation and student libraries) as Senior Technical Lead on a critical timeline; ran planning and grooming and led the frontend team across multiple Angular apps.</li>
+<li>Led Generative AI proofs of concept for existing product workflows and presented adoption recommendations to stakeholders.</li>
+</ul>
+</div>
+<div class="job">
+<div class="jh"><span>Technical Lead</span><span>May 2020 – Apr 2022</span></div>
+<div class="org">Encora Inc., Ahmedabad, India</div>
+<ul>
+<li>Drove component-driven architecture across frontend and backend streams, increasing reuse and reducing duplication.</li>
+<li>Delivered full backend projects end to end: REST API design, MySQL architecture and PHP CodeIgniter implementation; improved DotNetNuke performance.</li>
+</ul>
+</div>
+<div class="job">
+<div class="jh"><span>Senior Software Engineer / Software Engineer</span><span>Jun 2018 – Apr 2020</span></div>
+<div class="org">Encora Inc., Ahmedabad, India</div>
+<ul>
+<li>Shipped full-stack features in Angular, .NET and PHP for client projects in fintech, wealth management and retirement planning; created reusable UI component libraries that increased team velocity.</li>
+</ul>
+</div>
+<div class="job">
+<div class="jh"><span>Software Engineer</span><span>Sep 2015 – May 2018</span></div>
+<div class="org">BrillBrains Technolabs, Ahmedabad, India</div>
+<ul>
+<li>Built web applications and RESTful services with CodeIgniter, Core PHP and Angular across the full lifecycle, including the entire backend of a social platform as its sole backend developer.</li>
+</ul>
+</div>
+
+<h2>SELECTED PROJECTS</h2>
+<ul class="proj">
+<li><b>Booking Management System</b> (Nov 2026 – present): standards, accessibility and AI engineering system for a high-traffic campground booking platform. Next.js, React, Azure.</li>
+<li><b>Retail Sales Suite</b> (2019 – Nov 2026): Angular apps on Microsoft Surface tablets for product selection, orders and checkout; led modernization, architecture and continuous upgrades. Angular, RxJS, .NET 8.</li>
+<li><b>Learning Portals</b> (2022 – 2023): tutor content generation and student library portals delivered on a tight deadline. Angular.</li>
+<li><b>Advisor Portal</b> (2018): onboarding flows for a wealth management platform. React, Redux.</li>
+</ul>
+
+<h2>ACHIEVEMENTS</h2>
+<ul>
+<li>Progressed from Software Engineer to Solutions Architect in under 8 years at Encora / Coforge.</li>
+<li>Awards: Shine Award twice (2019, 2020), 5 Years of Achievement Award (2023) and Team Excellence Award (2024).</li>
+<li>Writing: "How I Made AI Coding Agents Follow Our Frontend Standards" (voramahavir.github.io) and "A Developer's Guide to package.json" (Encora Insights).</li>
+<li>Encora Chess Tournament Champion, 2025 and 2026.</li>
+</ul>
+
+<h2>EDUCATION</h2>
+<p>Bachelor of Engineering, Computer Science and Engineering | Sanjaybhai Rajguru College of Engineering, Gujarat, India | 2015</p>
+
+<h2>CERTIFICATIONS</h2>
+<ul>
+<li>AWS Generative AI Developer (AIP-C01): Architecting GenAI Solutions on AWS, 2026 · AI for Leaders – Assessment, 2026 · AI Spark, Coforge, 2026</li>
+<li>Skillsoft, 2026: AI Performance Management · Introduction to AI Agents · LLM Deployment: Introducing Generative AI and LLMs · Responsible Use of AI · Getting Started with Prompt Engineering · Getting Started with Large Language Models</li>
+<li>Generative AI for Everyone, DeepLearning.AI / Coursera, 2023 · MongoDB SI Associate, MongoDB University, 2022 · Microsoft Exam 480: Programming in HTML5 with JavaScript and CSS3, 2020</li>
+</ul>
+</body>
+</html>
