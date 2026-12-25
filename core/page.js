@@ -21,3 +21,14 @@ const FILL={
 const BEFORE={motto:()=>SITE.motto};
 document.querySelectorAll('[data-fill]').forEach(el=>{const k=el.dataset.fill;
  if(FILL[k])el.innerHTML=FILL[k]();else if(BEFORE[k])el.prepend(BEFORE[k]())})}
+
+// ---- Theme switcher. Every theme lists the others in its footer. A choice is remembered on this device:
+// ---- the home page (made by tools/set-default.mjs) sends a returning visitor to the theme they picked last.
+// ---- Add a theme here once its page is finished; the starter is a template, so it is left out.
+const THEMES=[['avengers','Heroes'],['wizard','Wizard']];
+{const ft=document.querySelector('footer');
+ if(ft&&THEMES.some(([id])=>id===THEME.id)){
+  const nav=document.createElement('nav');nav.className='themes';nav.setAttribute('aria-label','Theme');
+  nav.innerHTML='<span>Theme</span>'+THEMES.map(([id,n])=>id===THEME.id?`<a href="/themes/${id}/" aria-current="page">${n}</a>`:`<a href="/themes/${id}/" data-theme="${id}">${n}</a>`).join('');
+  nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;try{localStorage.setItem('theme',a.dataset.theme||THEME.id)}catch(_){}});
+  ft.appendChild(nav)}}

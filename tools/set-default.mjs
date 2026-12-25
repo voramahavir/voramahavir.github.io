@@ -25,7 +25,9 @@ const build=t=>{const src=readFileSync(page(t),'utf8');const i=src.indexOf('\n')
  if(!/^<!DOCTYPE html>/i.test(src))fail(`themes/${t}/index.html must start with <!DOCTYPE html>`);
  if(/<meta name="robots" content="[^"]*noindex/i.test(src))fail(`themes/${t}/index.html tells search engines to skip it (noindex). Remove that before making it the home page`);
  if(/(?:href|src)="(?!https?:|mailto:|#|\/|data:)/.test(src))fail(`themes/${t}/index.html has a relative link; use paths from the site root (/core/…) so it works at / too`);
- return src.slice(0,i)+`<!-- Home page: the "${t}" theme. Made from themes/${t}/index.html by tools/set-default.mjs. Edit that file, then run: node tools/set-default.mjs --sync -->\n`+src.slice(i)};
+ return src.slice(0,i)+`<!-- Home page: the "${t}" theme. Made from themes/${t}/index.html by tools/set-default.mjs. Edit that file, then run: node tools/set-default.mjs --sync -->\n`+
+  // a visitor who picked another theme in the footer switcher goes back to it
+  `<script>try{var t=localStorage.getItem('theme');if(t&&t!=='${t}'&&/^[a-z-]+$/.test(t))location.replace('/themes/'+t+'/'+location.hash)}catch(e){}</script>\n`+src.slice(i)};
 
 const arg=process.argv[2];
 if(!arg){console.log(`Default theme: ${current()||'(none)'}\nThemes: ${themes.join(', ')}`);process.exit(0)}

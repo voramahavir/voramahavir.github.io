@@ -107,6 +107,11 @@ button{min-height:46px;padding:0 22px;justify-self:start}
 .reach em{width:6.5em;flex:none}
 @media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
 footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.themes{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;width:100%}
+.themes span{opacity:.75}
+.themes a{display:inline-flex;align-items:center;min-height:44px}
+.themes a[aria-current]{text-decoration:none;font-weight:600}
+.themes a[aria-current]::before{content:"\2713\00a0"}
 .me{margin:0 0 24px;width:min(100%,260px);aspect-ratio:1;padding:5px}
 .me img{width:100%;height:100%;object-fit:cover;display:block}
 .cphotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
