@@ -28,7 +28,7 @@ document.querySelectorAll('[data-fill]').forEach(el=>{const k=el.dataset.fill;
 const THEMES=[['avengers','Heroes'],['wizard','Wizard']];
 {const ft=document.querySelector('footer');
  if(ft&&THEMES.some(([id])=>id===THEME.id)){
-  const nav=document.createElement('nav');nav.className='themes';nav.setAttribute('aria-label','Theme');
+  const nav=document.createElement('div');nav.className='themes';nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Theme');
   nav.innerHTML='<span>Theme</span>'+THEMES.map(([id,n])=>id===THEME.id?`<a href="/themes/${id}/" aria-current="page">${n}</a>`:`<a href="/themes/${id}/" data-theme="${id}">${n}</a>`).join('');
   nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;try{localStorage.setItem('theme',a.dataset.theme||THEME.id)}catch(_){}});
   ft.appendChild(nav)}}

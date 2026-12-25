@@ -4,7 +4,7 @@
 // ---- The runes are invented marks, not letters from any real script or story. Load before core/sections.js.
 const RUNES=(()=>{
  const NAMES=['Insight','Craft','the Road','the Archive','Honour','the Word'];
- const GLYPH=['M12 3v18M12 10 6 4M12 10l6-6','M12 3l7 9-7 9-7-9zM12 3v18','M6 4l12 4-12 5 12 6','M12 21V3M6 9l6-6 6 6M7 15h10','M12 4a4.5 4.5 0 1 0 .01 0M12 13v8M9 18h6','M6 5l12 14M18 5 6 19M6 5h5'];
+ const GLYPH=['M12 3v18M12 10 6 4M12 10l6-6','M12 3l7 9-7 9-7-9zM12 3v18','M6 4l12 4-12 5 12 6','M12 21V3M6 9l6-6 6 6M7 15h10','M3 12q9-9 18 0q-9 9-18 0M12 10v4','M6 19C9 15 13 9 18 4M6 19l4-1M16 19h.01'];
  const KEY='found:'+THEME.id,FOUND=new Set();
  try{(sessionStorage.getItem(KEY)||'').split('').forEach(c=>{if(/[0-5]/.test(c))FOUND.add(+c)})}catch(e){}
  const svg=j=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${GLYPH[j]}"/></svg>`;
