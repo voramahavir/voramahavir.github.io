@@ -168,7 +168,7 @@ html.vault .hint,html.vault .hint4{position:relative;z-index:3;text-shadow:0 0 1
 
 /* no WebGL: the flat ring sits in a still photo of the vault */
 html.novault .ring{isolation:isolate}
-html.novault .ring::before{content:"";position:absolute;left:-40%;top:-22%;width:180%;aspect-ratio:1;z-index:-1;pointer-events:none;background:url(../photos/vault-still.webp) center/cover;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+html.novault .ring::before{content:"";position:absolute;left:-40%;top:-22%;width:180%;aspect-ratio:1;z-index:-1;pointer-events:none;background:url(/photos/vault-still.webp) center/cover;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
 html.novault #ring>circle.flat:first-of-type{display:none}
 html:not(.vault) #vstones{display:none}
 /* ---- film finish: a static vignette over the page and a fine moving grain (still when motion is off) */

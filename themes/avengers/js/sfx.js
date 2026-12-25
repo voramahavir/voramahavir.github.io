@@ -5,7 +5,7 @@
 const RECORDED=[]; // e.g. ['portal','thunder','shield','snap','snapback']
 const SFXBUF={},SFXLAST={};let SFXRV=null,SFXLOADED=false;
 const sfxLoad=()=>{if(SFXLOADED||!RECORDED.length||location.protocol==='file:')return;SFXLOADED=true;let a;try{a=ac()}catch(e){return}
- RECORDED.forEach(n=>fetch('sounds/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>a.decodeAudioData(b,ok,no))).then(buf=>{SFXBUF[n]=buf}).catch(()=>{}))};
+ RECORDED.forEach(n=>fetch('/sounds/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>a.decodeAudioData(b,ok,no))).then(buf=>{SFXBUF[n]=buf}).catch(()=>{}))};
 if(snd)addEventListener('pointerdown',sfxLoad,{once:true,passive:true});
 document.getElementById('snd').addEventListener('click',()=>{if(snd)sfxLoad()});
 

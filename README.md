@@ -28,7 +28,8 @@ A dark, cinematic theme inspired by the Avengers films, with Avengers: Doomsday 
 The site is split so it can wear more than one theme: the facts live in `content/`, the parts every theme shares live in `core/`, and everything that makes a theme look and sound the way it does lives in its own folder under `themes/`.
 
 ```
-index.html                    the Avengers page: markup, head tags, analytics
+index.html                    the home page: a copy of the default theme's page, made by tools/set-default.mjs
+tools/set-default.mjs         chooses the default theme (see below)
 content/profile.js            skills, roles, career span, awards, certifications
 content/missions.js           the 15 client projects, their briefs and the four career stages
 content/projects.js           the seven featured projects
@@ -41,6 +42,7 @@ core/saga.js                  the career timeline, project briefs, the hero numb
 core/hunt.js                  the six-item hunt: score, finds, announcements
 themes/README.md              what a theme must provide, and what it may add
 themes/starter/               the smallest working theme, to copy for a new one (/themes/starter/, not indexed)
+themes/avengers/index.html    the Avengers page (/themes/avengers/): markup, head tags, analytics
 themes/avengers/theme.js      the manifest: section labels and colors, stone names, skill order, accents and roles
 themes/avengers/css/*.css     how the page looks: base (colors, type, sections), effects, art (section motifs, comic panels)
 themes/avengers/js/*.js       sfx, music (title theme), intro, vault (3D hero room), art (skill figures, portals),
@@ -48,7 +50,20 @@ themes/avengers/js/*.js       sfx, music (title theme), intro, vault (3D hero ro
 ```
 The sections have neutral ids shared by every theme: `#about`, `#skills`, `#experience`, `#projects`, `#recognition`, `#contact`. Old links such as `#soul` still land on the right section.
 
-The scripts are plain files loaded with `defer` in a fixed order and share one scope, so there is no build step. Opening index.html straight from disk works.
+The scripts are plain files loaded with `defer` in a fixed order and share one scope, so there is no build step. Pages use paths from the site root (`/core/core.js`), so preview them through a local server, for example `python3 -m http.server` in the repository root, rather than opening the file from disk.
+
+## Default theme
+
+Every theme has its own page at `/themes/<theme>/`. The home page (`/`) shows the default theme: `index.html` is a copy of that theme's page, so it loads as fast as before, with no redirect. The Avengers theme is the default today.
+
+```bash
+node tools/set-default.mjs              # show the default theme and the themes there are
+node tools/set-default.mjs wizard       # make another theme the default
+node tools/set-default.mjs --sync       # after editing the default theme's page, copy it to the home page again
+node tools/set-default.mjs --check      # fail if index.html is out of date
+```
+
+Edit `themes/<theme>/index.html`, never `index.html`: the next sync overwrites it. A theme page marked noindex (like the starter) can't become the home page until that is removed.
 
 To add a project brief, edit `content/missions.js` and add an entry to `BRIEF`, for example:
 
@@ -58,7 +73,7 @@ const BRIEF={
 };
 ```
 
-To deploy, push the repository root: index.html, the content, core, themes, blog, docs and favicons folders, and photos/. The page shows the .webp photos; photos/mahavirvora.jpg is only the link-preview image for LinkedIn and X (og:image). Keep every file in favicons/: index.html and site.webmanifest both point at them.
+To deploy, run `node tools/set-default.mjs --check`, then push the repository root: index.html, the content, core, themes, blog, docs and favicons folders, and photos/. The page shows the .webp photos; photos/mahavirvora.jpg is only the link-preview image for LinkedIn and X (og:image). Keep every file in favicons/: index.html and site.webmanifest both point at them.
 
 ## Recorded sounds (optional)
 

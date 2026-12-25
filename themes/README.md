@@ -47,7 +47,11 @@ Leave any of these out and the page still works:
 5. `core/sections.js`, then `core/saga.js`, then `core/hunt.js`
 6. the rest of the theme's scripts
 
-`index.html` (Avengers) and `themes/starter/index.html` both follow it.
+`themes/avengers/index.html` and `themes/starter/index.html` both follow it.
+
+## The page and the home page
+
+Each theme's page is `themes/<id>/index.html`, served at `/themes/<id>/`. Use paths from the site root (`/core/core.js`, `/photos/…`) everywhere, so the same page also works as the home page. The home page is a copy of the default theme's page: `node tools/set-default.mjs <id>` switches it, and `--sync` refreshes it after you edit that page (see the main README).
 
 ## Rules for every theme
 
