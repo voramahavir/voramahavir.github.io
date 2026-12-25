@@ -1,24 +1,7 @@
-// Hero figures, nav, the stone ring, the stone hunt, the snap and Snap back.
-const HC=['#b48cff','#ff5a64','#5cb8ff','#3ee08a','#ffd23f','#ff9a3c'];
-const RN=['UI architecture','Services and APIs','Data design','Delivery pipeline','System design','Leadership and AI'];
-const hero=i=>{const c=HC[i],id='hf'+i;
- const body='<circle cx="40" cy="17" r="9"/><path d="M27 30 L53 30 L49 63 L31 63Z"/><path d="M32 62 L29 104 L37 104 L40 72 L43 104 L51 104 L48 62Z"/>';
- const armsDown='<path d="M27 31 L19 61 L25 62 L32 40Z"/><path d="M53 31 L61 61 L55 62 L48 40Z"/>';
- const x=[
-  armsDown+'<rect x="34" y="14" width="12" height="3" rx="1.5" fill="#06070c" opacity=".7"/><circle cx="40" cy="42" r="4.5" fill="#fff"/><circle cx="40" cy="42" r="8" fill="#fff" opacity=".25"/>',
-  '<path d="M23 30 L57 30 L51 64 L29 64Z"/><path d="M24 31 L12 56 L20 60 L31 42Z"/><path d="M56 31 L68 56 L60 60 L49 42Z"/><circle cx="15" cy="59" r="5"/><circle cx="65" cy="59" r="5"/>',
-  '<path d="M27 30 Q16 70 18 104 L62 104 Q64 70 53 30Z" opacity=".45"/>'+armsDown,
-  '<path d="M28 34 L1 18 L9 46 L28 48Z" opacity=".55"/><path d="M52 34 L79 18 L71 46 L52 48Z" opacity=".55"/>'+armsDown,
-  '<path d="M27 31 L19 61 L25 62 L32 40Z"/><path d="M53 31 L64 12 L69 15 L57 38Z"/><circle cx="67" cy="9" r="6" fill="#fff" opacity=".9"/><circle cx="67" cy="9" r="11" fill="#fff" opacity=".2"/>',
-  '<path d="M27 31 L19 61 L25 62 L32 40Z"/><path d="M53 31 L63 50 L58 53 L48 40Z"/><rect x="61" y="6" width="3.5" height="98" rx="1.5"/><path d="M58 6 L62.75 -2 L67.5 6Z"/>'];
- return `<svg viewBox="-2 -4 84 112" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#1b1830"/></linearGradient></defs><ellipse cx="40" cy="105" rx="24" ry="3" fill="#000" opacity=".5"/><g fill="url(#${id})">${i===1?'<circle cx="40" cy="17" r="9"/><path d="M32 62 L29 104 L37 104 L40 72 L43 104 L51 104 L48 62Z"/>':body}${x[i]}</g><path d="M31 17 A9 9 0 0 1 40 8" stroke="#fff" stroke-width="1.5" fill="none" opacity=".6"/></svg>`};
-
-const S=[["mind","About","#ffd23f"],["power","Skills","#b48cff"],["time","Experience","#3ee08a"],["space","Projects","#5cb8ff"],["reality","Recognition","#ff5a64"],["soul","Contact","#ff9a3c"]];
-const nav=document.getElementById('links');
-nav.innerHTML=S.map(([id,l,c])=>`<a href="#${id}" style="--k:${c}" data-id="${id}"><i></i><span>${l}</span></a>`).join('');
+// The stone ring, the stone hunt, the snap and Snap back.
 
 const g=document.getElementById('gems');
-g.innerHTML=S.map(([id,l,c],i)=>{
+g.innerHTML=SC.map((c,i)=>{const id=SN[i].toLowerCase();
   const a=(i*60-90)*Math.PI/180,x=300+210*Math.cos(a),y=300+210*Math.sin(a);
   return `<a href="#" role="button" aria-label="Collect the ${id} stone" data-j="${i}"><g class="gem" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
     <circle class="halo" r="40"/>
@@ -30,7 +13,7 @@ g.innerHTML=S.map(([id,l,c],i)=>{
     <path d="M0-24 L18-6" stroke="#fff" stroke-width="1.5" opacity=".7"/>
   </g></a>`}).join('');
 {const arcs=document.getElementById('arcs');
-arcs.innerHTML=S.map(([id,l,c],i)=>{const a0=(i*60-90-24)*Math.PI/180,a1=(i*60-90+24)*Math.PI/180;return `<path class="arc" id="arc${i}" d="M${(300+150*Math.cos(a0)).toFixed(1)} ${(300+150*Math.sin(a0)).toFixed(1)} A150 150 0 0 1 ${(300+150*Math.cos(a1)).toFixed(1)} ${(300+150*Math.sin(a1)).toFixed(1)}" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".15"/>`}).join('');
+arcs.innerHTML=SC.map((c,i)=>{const a0=(i*60-90-24)*Math.PI/180,a1=(i*60-90+24)*Math.PI/180;return `<path class="arc" id="arc${i}" d="M${(300+150*Math.cos(a0)).toFixed(1)} ${(300+150*Math.sin(a0)).toFixed(1)} A150 150 0 0 1 ${(300+150*Math.cos(a1)).toFixed(1)} ${(300+150*Math.sin(a1)).toFixed(1)}" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".15"/>`}).join('');
 const hint=document.getElementById('hint'),got=new Set();let snapping=false;
 const corec=document.getElementById('corec'),nc=document.getElementById('nc');
 let coreP=0;const coreSet=()=>{const h=document.documentElement.scrollHeight-innerHeight;coreP=h>0?Math.min(1,scrollY/h):0;corec.setAttribute('opacity',(.25+.75*coreP).toFixed(3));nc.style.setProperty('--p',coreP.toFixed(3))};
@@ -78,9 +61,9 @@ const fly=(src,j)=>{const t=navA[j]&&navA[j].querySelector('i');if(RM||!src||!t|
  d.animate([{transform:'rotate(45deg) scale(1.8)'},{transform:`translate(${dx*.45}px,${dy*.45-90}px) rotate(225deg) scale(1.3)`,offset:.5},{transform:`translate(${dx}px,${dy}px) rotate(405deg) scale(.6)`,opacity:.9}],{duration:950,easing:'cubic-bezier(.45,0,.2,1)'}).onfinish=()=>d.remove()};
 const find=(j,src)=>{if(FOUND.has(j))return;FOUND.add(j);try{sessionStorage.setItem('found',[...FOUND].join(''))}catch(e){}
  fly(src,j);sfx('crystal',[523,587,659,784,880,988][j]*2);setTimeout(()=>mark(j),src&&!RM?900:0);
- say(FOUND.size<6?`${SN[j]} stone found. ${FOUND.size} of 6.`:`${SN[j]} stone found. All six are yours. Press Snap when you're ready.`);upd();if(FOUND.size===6)setTimeout(()=>{try{THEME()}catch(e){chime(1046)}},900)};
+ say(FOUND.size<6?`${SN[j]} stone found. ${FOUND.size} of 6.`:`${SN[j]} stone found. All six are yours. Press Snap when you're ready.`);upd();if(FOUND.size===6)setTimeout(()=>{try{FINALE()}catch(e){chime(1046)}},900)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(b){e.preventDefault();find(+b.dataset.hs,b)}});
-[g,document.getElementById('vstones')].forEach(box=>box&&box.querySelectorAll('a').forEach((a,j)=>{a.setAttribute('href','#'+S[j][0]);a.removeAttribute('role');a.setAttribute('aria-label',`${SN[j]} stone, go to ${SL[j]}`);
+[g,document.getElementById('vstones')].forEach(box=>box&&box.querySelectorAll('a').forEach((a,j)=>{a.setAttribute('href','#'+SLOTS[j]);a.removeAttribute('role');a.setAttribute('aria-label',`${SN[j]} stone, go to ${SL[j]}`);
  a.addEventListener('mouseenter',()=>chime([523,587,659,784,880,988][j]));
  a.addEventListener('click',()=>say(FOUND.has(j)?`${SN[j]} stone already found.`:`The ${SN[j]} stone is hidden ${SPOT[j]}.`))}));
 gaunt.addEventListener('click',()=>{if(snapping||FOUND.size<6)return;gaunt.hidden=true;snap()});

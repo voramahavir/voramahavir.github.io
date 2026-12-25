@@ -1,7 +1,7 @@
 // Builds skills, the career span bar, project portals, recognition, nav highlights, credits and the contact form.
-// display order: AI and leadership, full-stack, DevOps, frontend, backend, databases (indices into skills)
-const SKO=[5,4,3,0,1,2];
-document.getElementById('skills').innerHTML=SKO.map(i=>[skills[i],i]).map(([[t,pr,p],i])=>`<div class="panel" style="--c:${HC[i]}">${i===1?hsB(1,'top:10px;right:10px'):''}<div class="ph">${hero(i)}<div><h3>${t}</h3><span class="srole">${RN[i]}</span></div></div><p class="proof">${pr}</p><p class="note" style="margin:0 0 12px">${p.length} tools and practices</p><div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+// Theme parts come from THEME: skill order, accents and role lines, and the artwork in THEME.art.
+const SK=THEME.skills;
+document.getElementById('skillgrid').innerHTML=SK.order.map(i=>[skills[i],i]).map(([[t,pr,p],i])=>`<div class="panel" style="--c:${SK.colors[i]}">${i===1?hsB(1,'top:10px;right:10px'):''}<div class="ph">${THEME.art.skill(i)}<div><h3>${t}</h3><span class="srole">${SK.roles[i]}</span></div></div><p class="proof">${pr}</p><p class="note" style="margin:0 0 12px">${p.length} tools and practices</p><div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
 // Months in each role, oldest first, from dates like "May 2026 – present" (both months counted).
 const MO={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
@@ -12,16 +12,9 @@ document.getElementById('span').innerHTML=months.map((m,i)=>`<i style="width:${m
 
 const stage=document.getElementById('stage'),doors=document.getElementById('doors');
 doors.innerHTML=files.map(([k,t,d,p,w],i)=>`<button class="door" role="tab" id="door${i}" style="--w:${w}" aria-selected="${i?'false':'true'}" aria-controls="stage"><i></i><span>${t}<small>${k}</small></span></button>`).join('');
-const gate=w=>`<svg viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="pg"><stop offset="0" stop-color="#06070c"/><stop offset=".45" stop-color="#06070c"/><stop offset=".62" stop-color="${w}" stop-opacity=".55"/><stop offset="1" stop-color="${w}" stop-opacity="0"/></radialGradient></defs>
-<circle cx="150" cy="150" r="148" fill="url(#pg)"/>
-<g class="swirl">${Array.from({length:18},(_,j)=>{const a=j*20*Math.PI/180;return `<path d="M${(150+92*Math.cos(a)).toFixed(1)} ${(150+92*Math.sin(a)).toFixed(1)} A70 70 0 0 1 ${(150+100*Math.cos(a+.55)).toFixed(1)} ${(150+100*Math.sin(a+.55)).toFixed(1)}" stroke="${w}" stroke-width="${2+j%3}" fill="none" opacity="${(.35+(j%4)*.15).toFixed(2)}" stroke-linecap="round"/>`}).join('')}</g>
-<g class="swirl2"><circle cx="150" cy="150" r="112" fill="none" stroke="${w}" stroke-width="1.5" stroke-dasharray="3 10" opacity=".7"/></g>
-<circle cx="150" cy="150" r="84" fill="none" stroke="${w}" stroke-width="3"/>
-<circle cx="150" cy="150" r="80" fill="#06070c"/>
-<circle cx="150" cy="150" r="80" fill="${w}" opacity=".08"/></svg>`;
 const show=(i,quiet)=>{const [k,t,d,p,w,big]=files[i];
  stage.style.setProperty('--w',w);
- stage.innerHTML=`<div><div class="hd">Project ${i+1} of 7 · ${k}</div><h3>${t}</h3><p>${d}</p>${big?`<div class="big">${big.map(([n,l])=>`<div>${n}<small>${l}</small></div>`).join('')}</div>`:''}<div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="gate">${gate(w)}<canvas class="gsp" aria-hidden="true"></canvas>${i===0?hsB(3,'left:calc(50% - 14px);top:calc(50% - 14px)'):''}</div>`;
+ stage.innerHTML=`<div><div class="hd">Project ${i+1} of 7 · ${k}</div><h3>${t}</h3><p>${d}</p>${big?`<div class="big">${big.map(([n,l])=>`<div>${n}<small>${l}</small></div>`).join('')}</div>`:''}<div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="gate">${THEME.art.portal(w)}<canvas class="gsp" aria-hidden="true"></canvas>${i===0?hsB(3,'left:calc(50% - 14px);top:calc(50% - 14px)'):''}</div>`;
  doors.querySelectorAll('.door').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
  if(!quiet&&!RM){sparks(stage.querySelector('.gsp'),(q,cw)=>(q<.55?ease(q/.55):1)*cw*.21,hue(w),900);sfx('portal')}};
 doors.addEventListener('click',e=>{const b=e.target.closest('.door');if(b)show(+b.id.slice(4))});
@@ -33,15 +26,15 @@ document.getElementById('awards').innerHTML=li(awards);
 document.getElementById('certs').innerHTML=li(certs);
 
 const links=[...nav.querySelectorAll('a')];
-const col=Object.fromEntries(S.map(([id,,c])=>[id,c]));
+const col=Object.fromEntries(SLOTS.map((id,i)=>[id,THEME.slots[i].color]));
 // When the links don't all fit, fade the edge that hides more of them and keep the current one in view.
 const navEdges=()=>{const m=nav.scrollWidth-nav.clientWidth;nav.classList.toggle('more-l',m>1&&nav.scrollLeft>1);nav.classList.toggle('more-r',m>1&&nav.scrollLeft<m-1)};
 nav.addEventListener('scroll',navEdges,{passive:true});addEventListener('resize',navEdges);navEdges();
 const navShow=a=>{if(nav.scrollWidth<=nav.clientWidth)return;const l=a.offsetLeft,r=l+a.offsetWidth;if(l<nav.scrollLeft+24||r>nav.scrollLeft+nav.clientWidth-24)nav.scrollTo({left:l-(nav.clientWidth-a.offsetWidth)/2,behavior:RM?'auto':'smooth'})};
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>{const on=a.dataset.id===e.target.id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');navShow(a)}else a.removeAttribute('aria-current')});document.body.style.setProperty('--glow',col[e.target.id])}},{rootMargin:'-45% 0px -50% 0px'});
-S.forEach(([id])=>io.observe(document.getElementById(id)));
+SLOTS.forEach(id=>io.observe(document.getElementById(id)));
 const lio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('lit');lio.unobserve(e.target)}},{threshold:.25});
-S.forEach(([id])=>lio.observe(document.getElementById(id)));
+SLOTS.forEach(id=>lio.observe(document.getElementById(id)));
 {const cr=document.getElementById('credits'),cd=document.getElementById('cdown');
  cd.textContent='Designed, written and built by Mahavir Vora.';
  let ct=0;const cio=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){ct=setTimeout(()=>{cr.classList.add('roll');cio.disconnect()},RM?0:1100)}else clearTimeout(ct)}},{threshold:.4});cio.observe(cr);

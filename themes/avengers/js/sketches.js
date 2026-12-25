@@ -2,7 +2,7 @@
 // 2015 a late night at the desk, 2020 leading the team, 2026 setting the standard.
 {
 const NS='http://www.w3.org/2000/svg';
-const host=document.querySelector('#time .in');
+const host=document.querySelector('#experience .in');
 if(host){
  // Shared ink and screentone definitions, defined once for every panel.
  const defs=document.createElementNS(NS,'svg');defs.setAttribute('class','sk-defs');defs.setAttribute('aria-hidden','true');defs.setAttribute('focusable','false');

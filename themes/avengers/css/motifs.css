@@ -3,7 +3,7 @@
 body.snapped .motif{filter:grayscale(1);opacity:.25!important;transition:opacity 1.2s,filter 1.2s}
 
 /* About: tech-suit display around the portrait */
-#mind{overflow-x:clip}
+#about{overflow-x:clip}
 .me{position:relative}
 .hud{position:absolute;inset:-17%;width:134%;height:134%;overflow:visible;z-index:0}
 .me img{position:relative;z-index:1}
@@ -13,14 +13,14 @@ body.snapped .motif{filter:grayscale(1);opacity:.25!important;transition:opacity
 .hud .sweep{transform-origin:center;transform-box:view-box;animation:hudspin 6s linear infinite}
 .hud text{font:600 7.4px "Chakra Petch","Chakra Fallback",sans-serif;letter-spacing:.32em;fill:var(--mind)}
 .hud .lock{opacity:0;transition:opacity .6s .4s}
-#mind.lit .hud .lock{opacity:1}
+#about.lit .hud .lock{opacity:1}
 @keyframes hudspin{to{transform:rotate(360deg)}}
 .brk{position:absolute;width:26px;height:26px;border-color:color-mix(in srgb,var(--mind) 70%,transparent);border-style:solid;border-width:0;opacity:0;transition:opacity .8s,transform .8s}
 .brk.tl{left:-14px;top:-14px;border-left-width:2px;border-top-width:2px;transform:translate(-10px,-10px)}
 .brk.tr{right:-14px;top:-14px;border-right-width:2px;border-top-width:2px;transform:translate(10px,-10px)}
 .brk.bl{left:-14px;bottom:-14px;border-left-width:2px;border-bottom-width:2px;transform:translate(-10px,10px)}
 .brk.br{right:-14px;bottom:-14px;border-right-width:2px;border-bottom-width:2px;transform:translate(10px,10px)}
-#mind.lit .brk{opacity:1;transform:none}
+#about.lit .brk{opacity:1;transform:none}
 
 /* Skills: lightning arcs */
 .bolt{position:absolute;inset:0;width:100%;height:100%;z-index:0}
@@ -33,7 +33,7 @@ body.snapped .motif{filter:grayscale(1);opacity:.25!important;transition:opacity
 .spell .s1{animation:hudspin 70s linear infinite}
 .spell .s2{animation:hudspin 46s linear infinite reverse}
 .spell .s3{animation:hudspin 90s linear infinite}
-#time .in>*:not(.spell){position:relative;z-index:1}
+#experience .in>*:not(.spell){position:relative;z-index:1}
 .phase .pring{position:absolute;left:-47px;top:6px;width:46px;height:46px;opacity:.5;transform:scale(.6);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .phase .pring g{transform-origin:center;transform-box:view-box;animation:hudspin 14s linear infinite}
 .phase.on .pring{opacity:1;transform:none}
@@ -41,11 +41,11 @@ body.snapped .motif{filter:grayscale(1);opacity:.25!important;transition:opacity
 
 
 /* Recognition: shield rings */
-#reality .in{overflow:visible}
+#recognition .in{overflow:visible}
 .rings{position:absolute;right:max(-90px,-6vw);top:30px;width:min(380px,56vw);height:auto;opacity:.16;z-index:0}
 .rings .sheen{animation:sheen 7s ease-in-out infinite}
 @keyframes sheen{0%,60%{transform:translateX(-420px)}100%{transform:translateX(420px)}}
-#reality .in>*:not(.rings){position:relative;z-index:1}
+#recognition .in>*:not(.rings){position:relative;z-index:1}
 .list li i{position:relative}
 .list li i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;border:1.5px solid var(--reality);opacity:0}
 .list li.ping i::after,.list li:hover i::after{animation:ping 1.1s ease-out}

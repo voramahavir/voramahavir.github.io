@@ -188,7 +188,7 @@ html.calm::after{animation:none}
 /* chapter title cards: "CHAPTER II · POWER" ahead of each section's label */
 main{counter-reset:ch}
 section[data-s]{counter-increment:ch}
-section[data-s=mind]{--sn:"Mind"}section[data-s=power]{--sn:"Power"}section[data-s=time]{--sn:"Time"}section[data-s=space]{--sn:"Space"}section[data-s=reality]{--sn:"Reality"}section[data-s=soul]{--sn:"Soul"}
+section[data-s=about]{--sn:"Mind"}section[data-s=skills]{--sn:"Power"}section[data-s=experience]{--sn:"Time"}section[data-s=projects]{--sn:"Space"}section[data-s=recognition]{--sn:"Reality"}section[data-s=contact]{--sn:"Soul"}
 section[data-s]>.in>.tag i{order:-1}
 section[data-s]>.in>.tag::before{content:"Chapter " counter(ch,upper-roman) " \00b7  " var(--sn);content:"Chapter " counter(ch,upper-roman) " \00b7  " var(--sn)/"";color:#d6dae6;text-shadow:none;padding-right:12px;margin-right:4px;border-right:1px solid var(--line2);white-space:nowrap}
 @media(max-width:420px){.tag{letter-spacing:.12em;font-size:12.5px}section[data-s]>.in>.tag::before{padding-right:8px}}

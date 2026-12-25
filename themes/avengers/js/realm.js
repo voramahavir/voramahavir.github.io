@@ -62,7 +62,7 @@ void main(){vec2 fc=gl_FragCoord.xy;vec2 p=(fc-.5*R)/R.y;
  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
  const U={};['R','T','S','SNAP','M','G1','G2'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
  document.body.prepend(cv);document.documentElement.classList.add('gl');
- const secs=['top','mind','power','time','space','reality','soul'].map(id=>document.getElementById(id));
+ const secs=['top',...SLOTS].map(id=>document.getElementById(id));
  let anchors=[0,1,2,3,4,5,6],docH=0;
  const measure=()=>{docH=document.documentElement.scrollHeight;anchors=secs.map(el=>{if(!el)return 0;const r=el.getBoundingClientRect();return r.top+scrollY+Math.min(r.height,innerHeight*1.6)/2-innerHeight/2});anchors[0]=0;for(let i=1;i<7;i++)anchors[i]=Math.max(anchors[i],anchors[i-1]+40)};
  const target=()=>{const y=scrollY;for(let i=1;i<7;i++)if(y<anchors[i])return i-1+Math.max(0,(y-anchors[i-1])/(anchors[i]-anchors[i-1]));return 6};

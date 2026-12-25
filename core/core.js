@@ -1,4 +1,5 @@
-// Shared by every script: motion setting, stone colors, found stones, sound effects and canvas sparks.
+// Shared by every theme: the section slots and nav, motion and sound settings, found items, basic sounds and canvas sparks.
+// Load the theme's theme.js (THEME) before this file.
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease=t=>1-(1-t)**3;
 // Visitors can pause ambient motion with the Motion button; the choice is remembered. RM is the system setting.
@@ -9,9 +10,18 @@ const still=()=>RM||CALM;
   const lab=()=>{b.setAttribute('aria-pressed',String(!still()));b.title=still()?'Motion off':'Motion on'};lab();
   if(RM){b.disabled=true;b.title='Motion is reduced by your system setting'}
   b.addEventListener('click',()=>{CALM=!CALM;try{localStorage.setItem('calm',CALM?'1':'0')}catch(e){}h.classList.toggle('calm',CALM);lab();dispatchEvent(new Event('calmchange'))})})}
-const SC=['#ffd23f','#b48cff','#3ee08a','#5cb8ff','#ff5a64','#ff9a3c'],SN=['Mind','Power','Time','Space','Reality','Soul'],FOUND=new Set();
+// The six sections every theme shares, in page order. Each is a <section id> in the page; THEME.slots gives its label and color.
+const SLOTS=['about','skills','experience','projects','recognition','contact'];
+const nav=document.getElementById('links');
+nav.innerHTML=SLOTS.map((id,i)=>`<a href="#${id}" style="--k:${THEME.slots[i].color}" data-id="${id}"><i></i><span>${THEME.slots[i].label}</span></a>`).join('');
+// Old links (a theme's earlier section ids, like #soul) still land on the right section.
+{const was=Object.fromEntries(THEME.slots.map((s,i)=>[s.was,SLOTS[i]]).filter(([w])=>w));
+ const fix=()=>{const id=was[location.hash.slice(1)];if(!id)return;history.replaceState(null,'','#'+id);const el=document.getElementById(id);if(el)el.scrollIntoView()};
+ fix();addEventListener('hashchange',fix)}
+// The hunt: which of the six hidden items the visitor has found this visit.
+const FOUND=new Set();
 try{(sessionStorage.getItem('found')||'').split('').forEach(c=>{if(/[0-5]/.test(c))FOUND.add(+c)})}catch(e){}
-const hsB=(j,pos)=>{const f=FOUND.has(j);return `<button class="hs hs-abs${f?' found':''}" type="button" data-hs="${j}" style="--k:${SC[j]};${pos}" aria-label="${f?SN[j]+' stone found':'Hidden '+SN[j]+' stone'}"${f?' disabled':''}></button>`};
+const hsB=(j,pos)=>{const f=FOUND.has(j);return `<button class="hs hs-abs${f?' found':''}" type="button" data-hs="${j}" style="--k:${THEME.slots[j].color};${pos}" aria-label="${f?`${THEME.items.names[j]} ${THEME.items.noun} found`:`Hidden ${THEME.items.names[j]} ${THEME.items.noun}`}"${f?' disabled':''}></button>`};
 let AC=null,MG=null,NB=null,snd=false;
 try{snd=localStorage.getItem('snd')==='1'}catch(e){}
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}

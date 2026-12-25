@@ -1,6 +1,6 @@
 // ---- Sound on moments only: nothing plays while you simply browse.
 // Finding all six stones plays one short original fanfare. Every other sound belongs to an effect or animation.
-const THEME=()=>{if(!snd)return chime(1046);let a;try{a=ac()}catch(e){return}
+const FINALE=()=>{if(!snd)return chime(1046);let a;try{a=ac()}catch(e){return}
  const hz=n=>293.66*Math.pow(2,n/12),t0=a.currentTime+.08,bus=a.createGain();bus.gain.value=1;
  const dl=a.createDelay(1);dl.delayTime.value=.32;const fb=a.createGain();fb.gain.value=.28;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;
  bus.connect(MG);bus.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(MG);

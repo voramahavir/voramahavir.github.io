@@ -11,7 +11,7 @@ const ticks=(r,n,len,every,big)=>{let d='';for(let i=0;i<n;i++){const a=i/n*6.28
 const seen=(el,cb,th=.25)=>{if(!el)return;if(!('IntersectionObserver' in window)){cb();return}const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);cb()}},{threshold:th});io.observe(el)};
 
 // ---- About: a heads-up display around the portrait
-{const me=document.querySelector('#mind .me');if(me){
+{const me=document.querySelector('#about .me');if(me){
  const G='var(--mind)';let segs='';for(let k=0;k<6;k++){const a=k*1.0472-1.5708+.09;segs+=`<path d="${arc(138,a,a+.86)}"/>`}
  me.prepend(svgEl('hud','-150 -150 300 300',`<defs><linearGradient id="hudsw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd23f" stop-opacity="0"/><stop offset="1" stop-color="#ffd23f" stop-opacity=".55"/></linearGradient>
  <path id="hudt" d="M-122 0A122 122 0 0 1 122 0"/><path id="hudb" d="M-131 0A131 131 0 0 0 131 0"/></defs>
@@ -23,7 +23,7 @@ const seen=(el,cb,th=.25)=>{if(!el)return;if(!('IntersectionObserver' in window)
  <text><textPath href="#hudb" startOffset="50%" text-anchor="middle">ACCESSIBILITY · AI ENGINEERING</textPath></text>
  <g stroke="${G}" stroke-width="1.5" fill="none"><path d="M-150 -40v-14h14M150 -40v-14h-14M-150 40v14h14M150 40v14h-14"/></g></g>`));
  const col=me.parentElement;if(col&&getComputedStyle(col).position==='static')col.style.position='relative';
- seen(document.getElementById('mind'),()=>setTimeout(()=>sfx('hud'),300),.3);
+ seen(document.getElementById('about'),()=>setTimeout(()=>sfx('hud'),300),.3);
  ['tl','tr','bl','br'].forEach(c=>{const b=document.createElement('i');b.className='motif brk '+c;b.setAttribute('aria-hidden','true');col.appendChild(b)});
 }}
 
@@ -42,14 +42,14 @@ const seen=(el,cb,th=.25)=>{if(!el)return;if(!('IntersectionObserver' in window)
    requestAnimationFrame(draw)};requestAnimationFrame(draw);return true};
  panels.forEach((p,i)=>{const cv=document.createElement('canvas');cv.className='motif bolt';cv.setAttribute('aria-hidden','true');p.prepend(cv);
   p.addEventListener('mouseenter',()=>{if(strike(p))sfx('zap')});p.addEventListener('focusin',()=>{if(strike(p))sfx('zap')})});
- const sec=document.getElementById('power');let vis=false;
+ const sec=document.getElementById('skills');let vis=false;
  seen(sec,()=>{panels.forEach((p,i)=>setTimeout(()=>strike(p),300+i*160));if(!RM)setTimeout(()=>sfx('thunder'),300)});
  if(sec&&'IntersectionObserver' in window){new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(sec)}
  if(!RM)setInterval(()=>{if(vis&&!CALM&&!document.hidden&&panels.length&&Math.random()<.5)strike(panels[Math.floor(Math.random()*panels.length)])},4200);
 }
 
 // ---- Experience: glowing spell rings behind the heading and at each career stage
-{const sec=document.querySelector('#time .in');
+{const sec=document.querySelector('#experience .in');
  const glyphs=(r,n,sz)=>{let d='';for(let i=0;i<n;i++){const a=i/n*6.2832,[cx,cy]=P(r,a),t=i%4;const c=Math.cos(a),s=Math.sin(a),q=(u,v)=>`${f2(cx+u*c-v*s)} ${f2(cy+u*s+v*c)}`;
   d+=t===0?`M${q(-sz,0)}L${q(sz,0)}`:t===1?`M${q(-sz,-sz*.6)}L${q(sz,0)}L${q(-sz,sz*.6)}Z`:t===2?`M${q(0,-sz)}L${q(0,sz)}M${q(-sz*.6,0)}L${q(sz*.6,0)}`:`M${q(-sz*.7,-sz*.7)}L${q(sz*.7,-sz*.7)}L${q(sz*.7,sz*.7)}L${q(-sz*.7,sz*.7)}Z`}return d};
  const sq=(r,rot)=>{let d='';for(let k=0;k<4;k++){const [x,y]=P(r,rot+k*1.5708);d+=(k?'L':'M')+f2(x)+' '+f2(y)}return d+'Z'};
@@ -61,7 +61,7 @@ const seen=(el,cb,th=.25)=>{if(!el)return;if(!('IntersectionObserver' in window)
 }
 
 // ---- Recognition: concentric shield rings, and a ring pulse on each award as it appears
-{const sec=document.querySelector('#reality .in');if(sec){
+{const sec=document.querySelector('#recognition .in');if(sec){
  sec.prepend(svgEl('rings','-200 -200 400 400',`<defs><clipPath id="rgc"><circle r="190"/></clipPath><linearGradient id="rgs" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
   <circle r="190" fill="var(--reality)"/><circle r="152" fill="#e9edf5"/><circle r="114" fill="var(--reality)"/><circle r="76" fill="var(--space)"/><circle r="40" fill="#e9edf5" opacity=".8"/>
   <g clip-path="url(#rgc)"><rect class="sheen" x="-80" y="-200" width="70" height="400" fill="url(#rgs)" transform="rotate(20)"/></g>

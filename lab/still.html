@@ -14,16 +14,17 @@ body{margin:0;background:#000;color:#fff;font:14px system-ui}
 <body>
 <header id="top"><div id="ring"></div></header>
 <p id="st">Rendering…</p>
+<script src="../themes/avengers/theme.js"></script>
 <script>
 // Renders the vault with its lights but without the stones, their halos and the glass core, since the flat ring draws
 // its own gems and core on top. Run it from a local server that accepts PUT /upload-still and
 // saves the PNG; the site uses it as photos/vault-still.webp (900×900).
-const SC=['#ffd23f','#b48cff','#3ee08a','#5cb8ff','#ff5a64','#ff9a3c'],SN=['Mind','Power','Time','Space','Reality','Soul'],FOUND=new Set(),still=()=>true;
+const SLOTS=['about','skills','experience','projects','recognition','contact'],FOUND=new Set(),still=()=>true;
 const HYPER=true;
 const gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){return gc.call(this,t,Object.assign({},o,{preserveDrawingBuffer:true}))};
 const ss=WebGLRenderingContext.prototype.shaderSource;WebGLRenderingContext.prototype.shaderSource=function(s,src){return ss.call(this,s,src.replace('float g=sdOct(q*vec3(1.,.68,1.),.05)*.68-.003;','float g=1e5;').replace('halo(ro,rd,P,tm)*.22','0.'))};
 </script>
-<script src="../js/features/vault.js"></script>
+<script src="../themes/avengers/js/vault.js"></script>
 <script>
 // wait until the vault has drawn a frame (a hidden or busy tab can delay it), then save
 const drawn=()=>{const cv=document.getElementById('vault'),g=cv&&cv.getContext('webgl'),px=new Uint8Array(4);if(!g)return false;g.readPixels(cv.width>>1,cv.height>>1,1,1,g.RGBA,g.UNSIGNED_BYTE,px);return px[0]+px[1]+px[2]>0};

@@ -25,8 +25,8 @@ section.band{overflow-x:clip}
 .tag i{width:12px;height:12px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 14px var(--c)}
 section[data-s]::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 85% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%);pointer-events:none}
 section[data-s] .in{position:relative}
-[data-s=mind]{--c:var(--mind)}[data-s=power]{--c:var(--power)}[data-s=time]{--c:var(--time)}
-[data-s=space]{--c:var(--space)}[data-s=reality]{--c:var(--reality)}[data-s=soul]{--c:var(--soul)}
+[data-s=about]{--c:var(--mind)}[data-s=skills]{--c:var(--power)}[data-s=experience]{--c:var(--time)}
+[data-s=projects]{--c:var(--space)}[data-s=recognition]{--c:var(--reality)}[data-s=contact]{--c:var(--soul)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:var(--r1);font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--s2);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--c);outline-offset:3px}

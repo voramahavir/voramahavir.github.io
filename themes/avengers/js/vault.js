@@ -134,7 +134,7 @@ void main(){
  // One link per stone, laid over the drawn stone, so the vault works by keyboard and screen reader.
  // stones.js gives them the same chime and hunt hints as the ring's gems, so they exist from the start;
  // CSS hides them until the vault is drawing.
- const IDS=['mind','power','time','space','reality','soul'],LBL=['About','Skills','Experience','Projects','Recognition','Contact'];
+ const IDS=SLOTS,LBL=THEME.slots.map(s=>s.label);
  const box=document.createElement('div');box.id='vstones';
  box.innerHTML=IDS.map((id,i)=>`<a class="vst" href="#${id}" style="--k:${SC[i]}" aria-label="${SN[i]} stone, go to ${LBL[i]}"><span>${SN[i]} · ${LBL[i]}</span></a>`).join('');
  top.appendChild(box);

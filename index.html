@@ -52,11 +52,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/sections.css">
-<link rel="stylesheet" href="css/effects.css">
-<link rel="stylesheet" href="css/motifs.css">
-<link rel="stylesheet" href="css/sketches.css">
+<link rel="stylesheet" href="themes/avengers/css/base.css">
+<link rel="stylesheet" href="themes/avengers/css/sections.css">
+<link rel="stylesheet" href="themes/avengers/css/effects.css">
+<link rel="stylesheet" href="themes/avengers/css/motifs.css">
+<link rel="stylesheet" href="themes/avengers/css/sketches.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -77,8 +77,8 @@
       <p class="role"><strong>Solutions Architect and full-stack developer</strong> with 11+ years building scalable web apps and leading engineering teams on Next.js, React, Angular and .NET.</p>
       <div class="chips"><span>Next.js</span><span>React</span><span>Angular</span><span>.NET 8</span><span>Azure</span><span>WCAG 2.2</span><span>AI-assisted dev</span></div>
       <div class="cta">
-        <a class="btn p" href="#space">View my work</a>
-        <a class="btn" href="#soul">Get in touch</a>
+        <a class="btn p" href="#projects">View my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
         <a class="btn cv" href="docs/Mahavir_Vora_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
       </div>
       <div class="dossier">
@@ -89,7 +89,7 @@
           <div>12<small>certifications</small></div>
         </div>
       </div>
-      <a class="scrollcue" href="#mind"><span aria-hidden="true"></span>Scroll to explore</a>
+      <a class="scrollcue" href="#about"><span aria-hidden="true"></span>Scroll to explore</a>
     </div>
     <div class="ring">
       <svg viewBox="0 0 600 600" id="ring" role="group" aria-label="Six stones, one per section">
@@ -119,7 +119,7 @@
 </header>
 
 <main id="main" tabindex="-1">
-<section class="band" data-s="mind" id="mind">
+<section class="band" data-s="about" id="about">
   <div class="in">
     <span class="tag"><i></i>About</span>
     <h2>From shipping features to setting the standard</h2>
@@ -141,16 +141,16 @@
   </div>
 </section>
 
-<section class="band" data-s="power" id="power">
+<section class="band" data-s="skills" id="skills">
   <div class="in">
     <span class="tag"><i></i>Skills</span>
     <h2>Where I&#39;m strongest</h2>
     <p class="lead">Six areas, each with one thing I shipped in it. Led by the one that shapes how my team builds today.</p>
-    <div class="grid" id="skills"></div>
+    <div class="grid" id="skillgrid"></div>
   </div>
 </section>
 
-<section class="band" data-s="time" id="time">
+<section class="band" data-s="experience" id="experience">
   <div class="in">
     <span class="tag"><i></i>Experience</span>
     <h2>Eleven years, four stages</h2>
@@ -160,11 +160,11 @@
   </div>
 </section>
 
-<section class="band" data-s="space" id="space">
+<section class="band" data-s="projects" id="projects">
   <div class="in">
     <span class="tag"><i></i>Projects</span>
     <h2>Selected projects</h2>
-    <p class="lead">Seven highlights from eleven years of client work. Pick one to see the details, or browse <a class="il" href="#time">all fifteen projects by career stage</a>.</p>
+    <p class="lead">Seven highlights from eleven years of client work. Pick one to see the details, or browse <a class="il" href="#experience">all fifteen projects by career stage</a>.</p>
     <div class="mv">
       <div class="stage" id="stage" aria-live="polite"></div>
       <div class="doors" id="doors" role="tablist" aria-label="Projects"></div>
@@ -172,7 +172,7 @@
   </div>
 </section>
 
-<section class="band" data-s="reality" id="reality">
+<section class="band" data-s="recognition" id="recognition">
   <div class="in">
     <span class="tag"><i></i>Recognition</span>
     <h2>Awards, certifications and results</h2>
@@ -203,7 +203,7 @@
   </div>
 </section>
 
-<section class="band" data-s="soul" id="soul">
+<section class="band" data-s="contact" id="contact">
   <div class="in">
     <span class="tag"><i></i>Writing · Contact</span>
     <h2>What I've written</h2>
@@ -239,7 +239,7 @@
     <p class="pc">Thanks for visiting</p>
     <h2>That's a wrap.</h2>
     <p class="lead" id="cdown"></p>
-    <div class="cta"><a class="btn p" href="#soul">Start a conversation</a><button class="btn" id="replay" type="button" style="color:var(--ink)">Replay the intro</button></div>
+    <div class="cta"><a class="btn p" href="#contact">Start a conversation</a><button class="btn" id="replay" type="button" style="color:var(--ink)">Replay the intro</button></div>
   </div>
 </section>
 <footer>
@@ -249,22 +249,25 @@
   <span>Design inspired by superhero films. Not affiliated with any film studio.</span>
 </footer>
 
-<script defer src="js/data/profile.js"></script>
-<script defer src="js/data/missions.js"></script>
-<script defer src="js/data/projects.js"></script>
-<script defer src="js/core.js"></script>
-<script defer src="js/features/sfx.js"></script>
-<script defer src="js/features/theme.js"></script>
-<script defer src="js/features/intro.js"></script>
-<script defer src="js/features/vault.js"></script>
-<script defer src="js/features/stones.js"></script>
-<script defer src="js/features/sections.js"></script>
-<script defer src="js/features/light.js"></script>
-<script defer src="js/features/saga.js"></script>
-<script defer src="js/features/motifs.js"></script>
-<script defer src="js/features/sketches.js"></script>
-<script defer src="js/features/realm.js"></script>
-<script defer src="js/features/hyper.js"></script>
-<script defer src="js/features/score.js"></script>
+<!-- Shared content, then the theme's manifest, then the shared core and this theme's parts, in the order they use each other. -->
+<script defer src="content/profile.js"></script>
+<script defer src="content/missions.js"></script>
+<script defer src="content/projects.js"></script>
+<script defer src="themes/avengers/theme.js"></script>
+<script defer src="core/core.js"></script>
+<script defer src="themes/avengers/js/sfx.js"></script>
+<script defer src="themes/avengers/js/music.js"></script>
+<script defer src="themes/avengers/js/intro.js"></script>
+<script defer src="themes/avengers/js/vault.js"></script>
+<script defer src="themes/avengers/js/art.js"></script>
+<script defer src="themes/avengers/js/stones.js"></script>
+<script defer src="core/sections.js"></script>
+<script defer src="themes/avengers/js/light.js"></script>
+<script defer src="core/saga.js"></script>
+<script defer src="themes/avengers/js/motifs.js"></script>
+<script defer src="themes/avengers/js/sketches.js"></script>
+<script defer src="themes/avengers/js/realm.js"></script>
+<script defer src="themes/avengers/js/hyper.js"></script>
+<script defer src="themes/avengers/js/finale.js"></script>
 </body>
 </html>

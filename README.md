@@ -25,23 +25,28 @@ A dark, cinematic theme inspired by the Avengers films, with Avengers: Doomsday 
 
 ## Project structure
 
+The site is split so it can wear more than one theme: the facts live in `content/`, the parts every theme shares live in `core/`, and everything that makes a theme look and sound the way it does lives in its own folder under `themes/`.
+
 ```
-index.html            page markup, head tags, analytics
-css/base.css          stone colors, fonts, layout and type
-css/sections.css      nav, hero, sections, saga, mission log, contact
-css/effects.css       portal intro, stone hunt, snap, realm, 4D shape
-css/motifs.css        hero-inspired section art
-css/sketches.css      comic-ink career panels and section screentone
-js/data/profile.js    skills, roles, career span, awards, certifications
-js/data/missions.js   the 15 client projects, their briefs and the four career stages
-js/data/projects.js   the seven project portals
-js/core.js            shared settings, found stones, basic sounds
-js/features/*.js      sfx (effect sounds), intro, theme (title music), stones, sections, saga, motifs, sketches, realm, hyper (4D), score (six-stone fanfare)
+index.html                    the Avengers page: markup, head tags, analytics
+content/profile.js            skills, roles, career span, awards, certifications
+content/missions.js           the 15 client projects, their briefs and the four career stages
+content/projects.js           the seven featured projects
+core/core.js                  section slots and nav, old-link redirects, motion and sound settings, found items, basic sounds
+core/sections.js              skills, career span, featured projects, recognition, nav highlights, credits, contact form
+core/saga.js                  the career timeline, project briefs, the hero numbers
+themes/README.md              what a theme must provide
+themes/avengers/theme.js      the manifest: section labels and colors, stone names, skill order, accents and roles
+themes/avengers/css/*.css     every style on the page (base, sections, effects, motifs, sketches)
+themes/avengers/js/*.js       sfx, music (title theme), intro, vault (3D hero room), art (skill figures, portals),
+                              stones (hunt and snap), light, motifs, sketches, realm (3D scroll worlds), hyper (4D), finale
 ```
+
+The sections have neutral ids shared by every theme: `#about`, `#skills`, `#experience`, `#projects`, `#recognition`, `#contact`. Old links such as `#soul` still land on the right section.
 
 The scripts are plain files loaded with `defer` in a fixed order and share one scope, so there is no build step. Opening index.html straight from disk works.
 
-To add a project brief, edit `js/data/missions.js` and add an entry to `BRIEF`, for example:
+To add a project brief, edit `content/missions.js` and add an entry to `BRIEF`, for example:
 
 ```js
 const BRIEF={
@@ -49,20 +54,20 @@ const BRIEF={
 };
 ```
 
-To deploy, push the repository root: index.html, the css, js, blog, docs and favicons folders, and photos/. The page shows the .webp photos; photos/mahavirvora.jpg is only the link-preview image for LinkedIn and X (og:image). Keep every file in favicons/: index.html and site.webmanifest both point at them.
+To deploy, push the repository root: index.html, the content, core, themes, blog, docs and favicons folders, and photos/. The page shows the .webp photos; photos/mahavirvora.jpg is only the link-preview image for LinkedIn and X (og:image). Keep every file in favicons/: index.html and site.webmanifest both point at them.
 
 ## Recorded sounds (optional)
 
 The five big moments can play recorded sounds instead of the browser-made ones: portal, thunder, shield, snap and snapback.
 
 1. Put short MP3 files in a `sounds/` folder at the repository root, named `portal.mp3`, `thunder.mp3`, `shield.mp3`, `snap.mp3` and `snapback.mp3`. Keep each under about 60 KB.
-2. In `js/features/sfx.js`, list the names you added, for example `const RECORDED=['portal','thunder','shield','snap'];`.
+2. In `themes/avengers/js/sfx.js`, list the names you added, for example `const RECORDED=['portal','thunder','shield','snap'];`.
 
 Any moment without a file keeps its browser-made sound. The files load only after a visitor turns sound on, and never when the page is opened straight from disk. Use only recordings whose license allows use on a website, such as CC0.
 
 ## Features
 
-- Project briefs: each of the fifteen projects opens a brief with its dates, length and status, and its challenge, team, approach, outcome and tech stack once added to BRIEF in js/data/missions.js
+- Project briefs: each of the fifteen projects opens a brief with its dates, length and status, and its challenge, team, approach, outcome and tech stack once added to BRIEF in content/missions.js
 - Profile summary in the hero, with the numbers counting in once the intro ends
 - Hero-inspired section art, all original: a tech-suit display around the portrait (About), lightning arcs on the skill panels (Skills), turning spell rings at each career stage (Experience), web lines linking the project history (Projects), concentric shield rings with a pulse on each award (Recognition) and a woven pattern with energy running through it behind the contact form (Contact)
 - Plain professional wording in all headings and labels; the hidden stone game keeps its playful lines

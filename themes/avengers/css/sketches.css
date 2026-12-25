@@ -40,5 +40,5 @@ body.snapped .sk-frame{box-shadow:6px 6px 0 #555;transition:box-shadow 1.2s}
 section[data-s]::after{content:"";position:absolute;right:0;bottom:0;width:min(48vw,560px);height:min(48vw,560px);z-index:-1;pointer-events:none;opacity:.28;
  background:radial-gradient(circle,var(--c) 1.3px,transparent 1.8px) 0 0/10px 10px;
  -webkit-mask:radial-gradient(circle at 100% 100%,#000 0,rgba(0,0,0,.5) 35%,transparent 70%);mask:radial-gradient(circle at 100% 100%,#000 0,rgba(0,0,0,.5) 35%,transparent 70%)}
-section[data-s=power]::after,section[data-s=space]::after{right:auto;left:0;-webkit-mask:radial-gradient(circle at 0 100%,#000 0,rgba(0,0,0,.5) 35%,transparent 70%);mask:radial-gradient(circle at 0 100%,#000 0,rgba(0,0,0,.5) 35%,transparent 70%)}
+section[data-s=skills]::after,section[data-s=projects]::after{right:auto;left:0;-webkit-mask:radial-gradient(circle at 0 100%,#000 0,rgba(0,0,0,.5) 35%,transparent 70%);mask:radial-gradient(circle at 0 100%,#000 0,rgba(0,0,0,.5) 35%,transparent 70%)}
 body.snapped section[data-s]::after{filter:grayscale(1);opacity:.08;transition:opacity 1.2s}
