@@ -16,12 +16,12 @@ const HYPER=(()=>{
   cv.style.left=(r.left-b.left)+'px';cv.style.top=(r.top-b.top)+'px';cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)};
  const P=new Array(24);
  const draw=()=>{x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);if(W<2)return;
-  const cx=W/2,cy=H/2,sc=W*.18,g=grey;
+  const cx=W/2,cy=H/2,sc=W*.145,g=grey; // about 20% smaller than the stone ring, so the stones orbit clear of it
   for(let i=0;i<24;i++){const v=V[i].slice();
    for(let k=0;k<6;k++){const [a,b]=PL[k],c=Math.cos(ang[k]),s=Math.sin(ang[k]),va=v[a],vb=v[b];v[a]=va*c-vb*s;v[b]=va*s+vb*c}
    const k4=3.2/(3.2-v[3]),X=v[0]*k4,Y=v[1]*k4,Z=v[2]*k4,k3=6/(6-Z);
    P[i]={x:cx+X*k3*sc,y:cy-Y*k3*sc,d:Math.max(0,Math.min(1,(v[3]+1.42)/2.84)),z:Z}}
-  const core=x.createRadialGradient(cx,cy,0,cx,cy,W*.3);core.addColorStop(0,`rgba(150,170,255,${.16*(1-g)+.05})`);core.addColorStop(1,'rgba(150,170,255,0)');x.fillStyle=core;x.fillRect(0,0,W,H);
+  const core=x.createRadialGradient(cx,cy,0,cx,cy,W*.24);core.addColorStop(0,`rgba(150,170,255,${.16*(1-g)+.05})`);core.addColorStop(1,'rgba(150,170,255,0)');x.fillStyle=core;x.fillRect(0,0,W,H);
   x.globalCompositeOperation='lighter';x.lineCap='round';
   const col=(k,a)=>{const c=RGB[k],m=g*.85,l=(c[0]*.3+c[1]*.59+c[2]*.11);return `rgba(${Math.round(c[0]+(l-c[0])*m)},${Math.round(c[1]+(l-c[1])*m)},${Math.round(c[2]+(l-c[2])*m)},${a})`};
   for(const pass of [0,1])for(const [i,j] of E){const p=P[i],q=P[j],d=(p.d+q.d)/2,ki=K[i],kj=K[j];
@@ -49,5 +49,9 @@ const HYPER=(()=>{
  document.addEventListener('click',()=>setTimeout(kick,50));
  let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{fit();kick()},120)});
  addEventListener('load',()=>{fit();kick()});fit();kick();
+ // the web fonts arrive after load and change the text column's height, which moves the ring: follow it
+ let rq=0;const refit=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;fit();kick()})};
+ if(window.ResizeObserver){const ro=new ResizeObserver(refit);ro.observe(box);const col=box.closest('.in');if(col)ro.observe(col)}
+ if(document.fonts){document.fonts.ready.then(refit);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',refit)}
  return{kick};
 })();
