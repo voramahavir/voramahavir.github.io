@@ -1,0 +1,92 @@
+/* Wizard theme, lite: a candlelit library at night. Gold leaf, parchment ink and jewel-toned chapter colors
+   on top of the shared layout in core/core.css. Every color and font is here. */
+@font-face{font-family:"Garamond Fallback";src:local("Georgia");size-adjust:96%;ascent-override:96%;descent-override:30%}
+@font-face{font-family:"Cinzel Fallback";src:local("Georgia");size-adjust:118%;ascent-override:82%;descent-override:28%}
+:root{color-scheme:dark;--bg:#0d0f1a;--ink:#f1e8d4;--mute:#b9b0a0;--line:#33303c;--gold:#d9b45a;--s1:#151726;--s2:#1c1e30;--r1:4px;--r2:8px;--r3:12px;--c:#e3c06a;
+ --serif:"EB Garamond","Garamond Fallback",Georgia,serif;--cap:Cinzel,"Cinzel Fallback",Georgia,serif}
+body{color:var(--ink);font:19px/1.6 var(--serif);
+ background:
+  radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 78% 9%,#fff6 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 52% 31%,#ffe9b066 50%,transparent 51%),radial-gradient(1px 1px at 88% 44%,#fff5 50%,transparent 51%),
+  radial-gradient(1px 1px at 27% 62%,#fff4 50%,transparent 51%),radial-gradient(1.5px 1.5px at 65% 80%,#ffe9b055 50%,transparent 51%),
+  radial-gradient(60% 40% at 50% 0%,#2a2140 0%,transparent 70%),var(--bg);
+ background-attachment:fixed}
+a{color:inherit}
+h1,h2,h3{font-family:var(--cap);font-weight:700;line-height:1.12;letter-spacing:.01em}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h2::after{content:"";display:block;width:132px;height:12px;margin-top:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 12'%3E%3Cpath d='M0 6h56M76 6h56' stroke='%23d9b45a' stroke-width='1'/%3E%3Cpath d='M66 1l5 5-5 5-5-5z' fill='%23d9b45a'/%3E%3Ccircle cx='52' cy='6' r='1.5' fill='%23d9b45a'/%3E%3Ccircle cx='80' cy='6' r='1.5' fill='%23d9b45a'/%3E%3C/svg%3E") no-repeat}
+.contact h2::after{display:none}
+h3{font-size:20px;letter-spacing:.02em}
+.lead{color:var(--mute);font-size:20px;font-style:italic}
+.split .lead{font-style:normal;color:var(--ink)}
+.il{color:var(--c);text-underline-offset:3px}
+[data-s=about]{--c:#e3c06a}[data-s=skills]{--c:#b9a2f2}[data-s=experience]{--c:#7fd3a2}[data-s=projects]{--c:#8fbaf2}[data-s=recognition]{--c:#f19a7b}[data-s=contact]{--c:#ee9cbc}
+.band+.band{border-top:1px solid var(--line)}
+.band{position:relative}
+.tag{font:600 13px/1 var(--cap);color:var(--c);letter-spacing:.18em;text-transform:uppercase}
+.btn{border-radius:var(--r1);font:600 16px var(--cap);letter-spacing:.06em;text-decoration:none;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:transparent;color:var(--ink);transition:background .2s,border-color .2s}
+.btn:hover{background:color-mix(in srgb,var(--gold) 12%,transparent);border-color:var(--gold)}
+.btn.p{background:linear-gradient(180deg,#e9c873,#c79a3e);color:#1a1208;border-color:#e9c873}
+.btn.p:hover{background:linear-gradient(180deg,#f2d78c,#d4a84b)}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.skip-link{background:var(--gold);color:#1a1208;border-radius:var(--r1)}
+nav{background:rgba(13,15,26,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav b{font:700 17px var(--cap);letter-spacing:.06em;color:var(--gold)}
+.links{scrollbar-width:none}
+.links a{text-decoration:none;color:var(--mute);font:500 17px var(--serif);border-radius:var(--r1)}
+.links a i{width:7px!important;height:7px!important;border-radius:1px;transform:rotate(45deg);background:var(--k);opacity:.45}
+.links a:hover,.links a.on{color:var(--ink)}.links a.on i{opacity:1;box-shadow:0 0 8px var(--k)}
+/* Hero: one column, lit from above like a reading desk */
+.hero .in{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 55% at 18% 30%,rgba(233,190,100,.12),transparent 70%)}
+.hero .in{position:relative}
+.kick{margin:0 0 14px;font:600 14px var(--cap);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(46px,7.4vw,92px);background:linear-gradient(180deg,#fbf1d8 20%,#d9b45a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-size:clamp(20px,2.3vw,24px);color:var(--mute);max-width:54ch}
+.hero .role strong{color:var(--ink);font-weight:600}
+.stats{border-top:1px solid var(--line);padding-top:22px}
+.stats div{font:700 clamp(30px,4vw,42px) var(--cap);line-height:1;color:var(--gold)}
+.stats small{font:400 17px var(--serif);font-style:italic;color:var(--mute)}
+.ethos{font:600 clamp(24px,3vw,32px)/1.25 var(--serif);font-style:italic;color:var(--c)}
+.facts div{border-bottom:1px solid var(--line);font-size:17px}.facts dt{color:var(--mute)}
+.me{border-radius:50%;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 6px var(--bg),0 0 0 7px color-mix(in srgb,var(--gold) 45%,transparent),0 0 60px rgba(233,190,100,.18)}
+.me img{border-radius:50%}
+/* Cards: dark leather with a gold edge */
+.panel,.post,.door,.chess,.shield,.phase,.stage{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:var(--r2)}
+.panel{border-top:2px solid var(--c)}
+.panel h3,.phase h3{color:var(--ink)}
+.srole{font-style:italic;color:var(--c)}
+.proof{border-top:1px solid var(--line);font-size:17px}
+.pills span{font-size:15px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--mute)}
+.span i{background:var(--c)}.span-l{font-size:15px;color:var(--mute)}
+.tl::before{content:"";background:linear-gradient(var(--gold),transparent)}
+.job .when,.phase .pk{font:600 13px var(--cap);letter-spacing:.12em;color:var(--c)}.job .org{color:var(--mute);font-style:italic}
+.mchip,.tl .more{font:600 16px var(--serif);border:1px solid var(--line);border-radius:var(--r1);background:var(--s1);color:var(--ink);cursor:pointer}
+.mchip:hover,.tl .more:hover{border-color:var(--c)}
+.mchip small,.tl .more small{color:var(--mute);font-weight:400}
+.stage .hd{font:600 13px var(--cap);letter-spacing:.12em;color:var(--c)}.stage h3{font-size:clamp(26px,3.4vw,38px)}
+.door{font:500 17px/1.25 var(--serif);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.door:hover{border-color:color-mix(in srgb,var(--w) 70%,transparent)}
+.door[aria-selected=true]{border-color:var(--w);background:color-mix(in srgb,var(--w) 10%,var(--s1))}
+/* each project's marker is a wax seal in its own color */
+.door i{border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--w) 55%,#fff),var(--w) 45%,color-mix(in srgb,var(--w) 55%,#000));box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--w) 70%,#000)}
+.door small{color:var(--mute);font-size:15px;font-style:italic}
+.big div{font:700 30px var(--cap);color:var(--gold)}.big small{font:400 16px var(--serif);color:var(--mute)}
+.list li{border-bottom:1px solid var(--line)}.list small{color:var(--mute)}.list li i{width:8px!important;height:8px!important;border-radius:1px;transform:rotate(45deg);background:var(--c)}
+.vfy{color:var(--c);font-weight:600;text-decoration:none}.vfy:hover{text-decoration:underline}
+.cphotos figure{border-radius:var(--r2);overflow:hidden;border:1px solid var(--line);background:var(--s1)}.cphotos figcaption{font-size:16px;font-style:italic;color:var(--mute)}
+.post{text-decoration:none;transition:border-color .2s}.post:hover{border-color:var(--c)}.post small{font:600 13px var(--cap);letter-spacing:.1em;color:var(--c)}.pm{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.contact{border-top:1px solid var(--line)}
+label{font-size:16px;color:var(--mute)}
+input,textarea{font:18px var(--serif);color:var(--ink);background:var(--s1);border:1px solid var(--line);border-radius:var(--r1)}
+input:focus,textarea:focus{border-color:var(--c)}
+button{font:600 16px var(--cap);letter-spacing:.06em;cursor:pointer;color:#1a1208;background:linear-gradient(180deg,#e9c873,#c79a3e);border:0;border-radius:var(--r1)}
+.note{font-size:16px;color:var(--mute)}
+.reach a,.reach span{border:1px solid var(--line);border-radius:var(--r1);text-decoration:none}.reach a:hover{border-color:var(--c)}.reach em{font-style:normal;color:var(--c)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:16px}.fl a{text-decoration:none}.fl a:hover{color:var(--ink)}
+footer>span:last-child{flex:1 0 100%;font-size:15px;font-style:italic}
+#mfile{border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:var(--r3);background:var(--s1);color:var(--ink)}
+#mfile::backdrop{background:rgba(5,6,12,.7)}
+.mf .hd,.mf dt{font:700 12px var(--cap);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.mf .meta{color:var(--mute);font-style:italic}.mf .mnav button,.mf .mx{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

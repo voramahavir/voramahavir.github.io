@@ -4,6 +4,12 @@ Each theme is one folder here plus one page that loads it. The facts (`content/`
 
 To start a new theme, copy `themes/starter/`. It is the smallest theme the core accepts: a manifest, one stylesheet and a page, with no art, sound, intro or 3D. Open `/themes/starter/` to see it.
 
+| Theme | Page | State |
+|---|---|---|
+| `avengers` | `/themes/avengers/` | Full: intro, 3D vault hero, art, sound, stone hunt. The default |
+| `wizard` | `/themes/wizard/` | Lite: candlelit library colors, type and wording, no art, sound or 3D yet. Kept from search engines (noindex) until it is finished |
+| `starter` | `/themes/starter/` | The template to copy |
+
 ## What the core gives every theme
 
 - **Layout** (`core/core.css`): where everything sits: grids, columns, spacing, sizes, the nav, the timeline, the project stage, the brief dialog, the form. No colors or fonts.
