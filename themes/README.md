@@ -60,6 +60,8 @@ Each theme's page is `themes/<id>/index.html`, served at `/themes/<id>/`. Use pa
 
 **Theme switcher.** `core/page.js` lists the finished themes in `THEMES` and adds a "Theme" row to every one of their footers. A choice is remembered on that device: the home page sends a returning visitor to the theme they picked last (a one-line script that `set-default.mjs` adds). Add a new theme to `THEMES` once its page is finished.
 
+**Portrait.** A theme may set `THEME.photo={src:'photos/…'}` to show its own version of the portrait (same person, its own backdrop); the alt text stays the one in `content/site.js`. The wizard uses `photos/mahavirvora-wizard.webp`.
+
 **Social card.** Each theme can have its own share image (`og:image`, `twitter:image`, 1200×630 in `photos/`): `og-card.jpg` for Avengers, `og-wizard.jpg` for the wizard, made from the theme's own hero. When a theme becomes the default, the home page shares its card.
 
 ## Rules for every theme

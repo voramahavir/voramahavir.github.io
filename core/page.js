@@ -7,7 +7,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const li=SITE.linkedin.replace(/^https?:\/\/(www\.)?/,'');
 const FILL={
  about:()=>SITE.about.map(p=>`<p class="lead">${esc(p)}</p>`).join(''),
- photo:()=>`<img src="${url(SITE.photo.src)}" alt="${esc(SITE.photo.alt)}" loading="lazy" decoding="async" width="320" height="320">`,
+ photo:()=>`<img src="${url((THEME.photo||SITE.photo).src)}" alt="${esc(SITE.photo.alt)}" loading="lazy" decoding="async" width="320" height="320">`,
  facts:()=>SITE.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join(''),
  'a11y-title':()=>esc(SITE.a11y[0]),'a11y-text':()=>esc(SITE.a11y[1]),
  'chess-title':()=>esc(SITE.chess[0]),'chess-text':()=>esc(SITE.chess[1]),

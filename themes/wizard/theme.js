@@ -1,7 +1,9 @@
-// The wizard theme, lite: a candlelit library at night. Same content and layout as every theme;
-// only the wording, colors and type differ. No art, sound, intro or 3D yet (Phase 4 adds them).
+// The wizard theme: a candlelit library at night. Same content as every theme; its own wording, colors,
+// type, art, sound, intro and 3D hero (see js/).
 const THEME={
  id:'wizard',
+ // the same portrait, lifted off its white backdrop onto candlelight (made from photos/mahavirvora.jpg)
+ photo:{src:'photos/mahavirvora-wizard.webp'},
  slots:[
   {label:'About',color:'#e3c06a'},
   {label:'Skills',color:'#b9a2f2'},
