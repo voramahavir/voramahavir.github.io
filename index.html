@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <!-- Home page: the "avengers" theme. Made from themes/avengers/index.html by tools/set-default.mjs. Edit that file, then run: node tools/set-default.mjs --sync -->
 <script>try{var t=localStorage.getItem('theme');if(t&&t!=='avengers'&&/^[a-z-]+$/.test(t))location.replace('/themes/'+t+'/'+location.hash)}catch(e){}</script>
-<html lang="en">
+<html lang="en" data-switch="iris">
 <head>
 <meta charset="UTF-8"/>
+<!-- theme switch: sets how this page arrives (see "Theme switch" in core/core.css) -->
+<script>addEventListener('pageswap',function(e){var v=e.viewTransition;if(!v)return;v.ready.catch(function(){});v.finished.catch(function(){});try{if(localStorage.getItem('calm')==='1')v.skipTransition()}catch(_){}});addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;v.ready.catch(function(){});v.finished.catch(function(){});try{var s=JSON.parse(sessionStorage.getItem('switch')||'null');sessionStorage.removeItem('switch');if(localStorage.getItem('calm')==='1'){v.skipTransition();return}if(s&&Date.now()-s.t<8000){v.types.add('out-'+s.out);v.types.add('in-'+(document.documentElement.dataset.switch||'fade'))}}catch(_){}})</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YM5TK3MCH1"></script>
 <script>
   window.dataLayer = window.dataLayer || [];

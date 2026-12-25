@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-switch="turn">
 <head>
 <meta charset="UTF-8"/>
+<!-- theme switch: sets how this page arrives (see "Theme switch" in core/core.css) -->
+<script>addEventListener('pageswap',function(e){var v=e.viewTransition;if(!v)return;v.ready.catch(function(){});v.finished.catch(function(){});try{if(localStorage.getItem('calm')==='1')v.skipTransition()}catch(_){}});addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;v.ready.catch(function(){});v.finished.catch(function(){});try{var s=JSON.parse(sessionStorage.getItem('switch')||'null');sessionStorage.removeItem('switch');if(localStorage.getItem('calm')==='1'){v.skipTransition();return}if(s&&Date.now()-s.t<8000){v.types.add('out-'+s.out);v.types.add('in-'+(document.documentElement.dataset.switch||'fade'))}}catch(_){}})</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YM5TK3MCH1"></script>
 <script>
   window.dataLayer = window.dataLayer || [];

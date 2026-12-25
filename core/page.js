@@ -22,13 +22,37 @@ const BEFORE={motto:()=>SITE.motto};
 document.querySelectorAll('[data-fill]').forEach(el=>{const k=el.dataset.fill;
  if(FILL[k])el.innerHTML=FILL[k]();else if(BEFORE[k])el.prepend(BEFORE[k]())})}
 
-// ---- Theme switcher. Every theme lists the others in its footer. A choice is remembered on this device:
-// ---- the home page (made by tools/set-default.mjs) sends a returning visitor to the theme they picked last.
+// ---- Theme switcher. Every finished theme gets a switch button in its top bar (a menu with a preview of each
+// ---- theme) and a Theme row in its footer. Switching keeps your place: you land in the section you were
+// ---- reading, the intro does not play again, and both pages animate the change (see "Theme switch" in
+// ---- core/core.css; each page names its own style in <html data-switch="…">). The choice is remembered on
+// ---- this device: the home page (made by tools/set-default.mjs) sends a returning visitor to it.
 // ---- Add a theme here once its page is finished; the starter is a template, so it is left out.
-const THEMES=[['avengers','Heroes'],['wizard','Wizard']];
-{const ft=document.querySelector('footer');
- if(ft&&THEMES.some(([id])=>id===THEME.id)){
-  const nav=document.createElement('div');nav.className='themes';nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Theme');
-  nav.innerHTML='<span>Theme</span>'+THEMES.map(([id,n])=>id===THEME.id?`<a href="/themes/${id}/" aria-current="page">${n}</a>`:`<a href="/themes/${id}/" data-theme="${id}">${n}</a>`).join('');
-  nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;try{localStorage.setItem('theme',a.dataset.theme||THEME.id)}catch(_){}});
-  ft.appendChild(nav)}}
+const THEMES=[
+ ['avengers','Heroes','A cinematic vault and six hidden stones'],
+ ['wizard','Wizard','A candlelit library and six hidden runes']];
+{const here=THEMES.find(([id])=>id===THEME.id);
+ if(here){
+  // the section in view, so the next theme opens at the same place
+  const place=()=>{let id='';document.querySelectorAll('header[id],section[id]').forEach(s=>{if(s.getBoundingClientRect().top<=innerHeight*.35)id=s.id});return id&&id!=='top'?'#'+id:''};
+  const go=(e,a)=>{const t=a.dataset.theme;if(!t||e.metaKey||e.ctrlKey||e.shiftKey||e.button>0)return;e.preventDefault();
+   try{localStorage.setItem('theme',t);sessionStorage.setItem('intro','1');
+    if(!CALM)sessionStorage.setItem('switch',JSON.stringify({out:document.documentElement.dataset.switch||'fade',t:Date.now()}))}catch(_){}
+   play('blip');location.href=a.getAttribute('href')+place()};
+  const link=([id,n],extra='')=>id===THEME.id?`<a href="/themes/${id}/" aria-current="page">${extra}${n}</a>`:`<a href="/themes/${id}/" data-theme="${id}">${extra}${n}</a>`;
+  // footer row
+  const ft=document.querySelector('footer');
+  if(ft){const row=document.createElement('div');row.className='themes';row.setAttribute('role','navigation');row.setAttribute('aria-label','Theme');
+   row.innerHTML='<span>Theme</span>'+THEMES.map(t=>link(t)).join('');ft.appendChild(row)}
+  // top-bar button and its menu
+  const tgl=document.querySelector('nav .tgl'),mot=document.getElementById('mot');
+  if(tgl&&'popover' in HTMLElement.prototype){
+   const b=document.createElement('button');b.type='button';b.id='thm';if(mot)b.className=mot.className;
+   b.setAttribute('aria-label','Change theme');b.title='Change theme';b.setAttribute('popovertarget','tmenu');b.setAttribute('aria-haspopup','true');
+   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="12" rx="2"/><path d="M9 3h10a2 2 0 0 1 2 2v10"/></svg>';
+   tgl.prepend(b);
+   const m=document.createElement('div');m.id='tmenu';m.className='tmenu';m.setAttribute('popover','');m.setAttribute('role','dialog');m.setAttribute('aria-label','Change theme');
+   m.innerHTML='<p class="tmh">Choose a world</p>'+THEMES.map(([id,n,d])=>link([id,n],`<img src="/photos/theme-${id}.webp" alt="" width="200" height="105" loading="lazy" decoding="async"><b>`).replace(/<\/a>$/,`</b><small>${id===THEME.id?'You are here':d}</small></a>`)).join('');
+   document.body.appendChild(m);
+   m.addEventListener('toggle',e=>{b.setAttribute('aria-expanded',e.newState==='open')});b.setAttribute('aria-expanded','false')}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[data-theme]');if(a)go(e,a)})}}
