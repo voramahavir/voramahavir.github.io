@@ -27,7 +27,7 @@ nav .snd .x{display:none}nav .snd[aria-pressed=false] .x{display:inline}nav .snd
 .gsp{position:absolute;left:-20%;top:-20%;width:140%;height:140%;pointer-events:none}
 .ring{aspect-ratio:auto}
 .ring svg{height:auto;aspect-ratio:1}
-.hint{text-align:center;color:var(--mute);font-size:14px;margin:4px 0 0;min-height:22px}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:4px 0 0;min-height:22px}
 .gem.got .halo{stroke:#fff;stroke-width:2}
 .arc{transition:opacity .5s}
 .nc{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:8px;background:radial-gradient(circle,#fff 0 18%,#5cb8ff 42%,rgba(92,184,255,0) 70%);opacity:calc(.4 + var(--p,0)*.6);box-shadow:0 0 calc(var(--p,0)*16px) rgba(92,184,255,.8)}
@@ -132,7 +132,7 @@ html.hyper #ring{position:relative;z-index:1;touch-action:pan-y;cursor:grab}
 html.hyper #ring:active{cursor:grabbing}
 html.hyper #ring .flat,html.hyper #arcs,html.hyper #ring text{display:none}
 .hint4{display:none;text-align:center;color:#7d8399;font-size:13px;margin:2px 0 0}
-html.hyper .hint4{display:block}
+html.hyper .hint4{display:none}
 /* Title sequence: the name lands center screen in large metallic type, then settles above the portal */
 #intro.ttl .ibox{transform:translateY(calc(-50vh + max(6vh,20px) + 50%));opacity:0;transition:opacity .9s,transform 1.1s cubic-bezier(.6,.05,.25,1)}
 #intro.ttl .ikick{opacity:0;transition:opacity .8s 1.2s}
@@ -150,7 +150,8 @@ html.hyper .hint4{display:block}
 
 /* the vault: the hero's 3D room (js/features/vault.js). It replaces the sky, beam and flat ring art. */
 #vault{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;--vf:78%;-webkit-mask-image:linear-gradient(#000 var(--vf),transparent calc(var(--vf) + 22%));mask-image:linear-gradient(#000 var(--vf),transparent calc(var(--vf) + 22%))}
-@media(max-width:860px){#vault{-webkit-mask-image:linear-gradient(#000 var(--vf),transparent calc(var(--vf) + 120px));mask-image:linear-gradient(#000 var(--vf),transparent calc(var(--vf) + 120px))}}
+/* phones: the room shows only as a band around the ring, below the name and buttons */
+@media(max-width:860px){#vault{--vt:0px;-webkit-mask-image:linear-gradient(transparent calc(var(--vt) - 90px),#000 var(--vt),#000 var(--vf),transparent calc(var(--vf) + 120px));mask-image:linear-gradient(transparent calc(var(--vt) - 90px),#000 var(--vt),#000 var(--vf),transparent calc(var(--vf) + 120px))}}
 html.vault .sky,html.vault .beam,html.vault #ring .dash,html.vault #gems{display:none}
 #vstones{position:absolute;inset:0;z-index:2;pointer-events:none}
 .vst{position:absolute;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;pointer-events:auto;outline:none}

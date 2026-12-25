@@ -35,7 +35,7 @@ radial-gradient(70% 60% at 72% 45%,#1a1440 0%,transparent 60%),radial-gradient(5
 .gem{cursor:pointer}
 .gem text{font:600 15px Inter,"Inter Fallback";fill:#eef0f7}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.ring{max-width:400px;order:-1}.hero{min-height:0}}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.ring{max-width:320px;margin-top:8px}.hero{min-height:0}}
 
 /* about */
 .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);margin-top:36px}

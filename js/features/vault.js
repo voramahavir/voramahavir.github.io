@@ -184,7 +184,7 @@ void main(){
  const fit=()=>{const r=ring.getBoundingClientRect(),b=cv.getBoundingClientRect();if(r.width<2||ch<2)return;
   zoom=ru*ch/(r.width*.4);
   // on one-column layouts the text sits below the ring: fade the room out before it
-  const fade=narrow.matches?Math.round(r.bottom-b.top-r.height*.08)+'px':'';if(fade!==lastFade){cv.style.setProperty('--vf',fade||null);lastFade=fade}off=[(r.left+r.width/2-b.left-cw/2)*zoom/ch-u0[0],(ch/2-(r.top+r.height/2-b.top))*zoom/ch-u0[1]]};
+  const fade=narrow.matches?Math.round(r.bottom-b.top-r.height*.08)+'px':'',vt=narrow.matches?Math.round(r.top-b.top+r.height*.02)+'px':'';if(fade+vt!==lastFade){cv.style.setProperty('--vf',fade||null);cv.style.setProperty('--vt',vt||null);lastFade=fade+vt}off=[(r.left+r.width/2-b.left-cw/2)*zoom/ch-u0[0],(ch/2-(r.top+r.height/2-b.top))*zoom/ch-u0[1]]};
 
  const LI=new Float32Array(6),PLv=new Float32Array(6),FDv=new Float32Array(6),TNv=new Float32Array(3);
  let CI=0,SIv=0,snapV=0,T=0,mx=0,my=0,tx=0,ty=0,last=0,t0=0,raf=0,on=true,acc=0,cnt=0,shownC='';
