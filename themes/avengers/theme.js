@@ -16,7 +16,7 @@ const THEME={
  // Skill cards: display order (indices into skills in content/profile.js), and each skill's accent and role line.
  skills:{order:[5,4,3,0,1,2],
   colors:['#b48cff','#ff5a64','#5cb8ff','#3ee08a','#ffd23f','#ff9a3c'],
-  roles:['UI architecture','Services and APIs','Data design','Delivery pipeline','System design','Leadership and AI']},
+  roles:['UI architecture','Services and APIs','Data design','Delivery pipeline','System design','Standards and mentoring']},
  // Artwork the core places on the page. This theme's scripts fill these in: skill(i) and portal(color) return SVG.
  art:{}
 };

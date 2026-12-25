@@ -1,7 +1,7 @@
 // Builds skills, the career span bar, featured projects, recognition, nav highlights and the contact form.
 // Theme parts come from THEME: skill order, accents and role lines, and the artwork in THEME.art.
 const SK=THEME.skills;
-document.getElementById('skillgrid').innerHTML=SK.order.map(i=>[skills[i],i]).map(([[t,pr,p],i])=>`<div class="panel" style="--c:${SK.colors[i]}">${THEME.art.pin('skill',i)}<div class="ph">${THEME.art.skill(i)}<div><h3>${t}</h3><span class="srole">${SK.roles[i]}</span></div></div><p class="proof">${pr}</p><p class="note" style="margin:0 0 12px">${p.length} tools and practices</p><div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+document.getElementById('skillgrid').innerHTML=SK.order.map(i=>[skills[i],i]).map(([[t,pr,p],i])=>`<div class="panel" style="--c:${SK.colors[i]}">${THEME.art.pin('skill',i)}<div class="ph">${THEME.art.skill(i)}<div><h3>${t}</h3><span class="srole">${SK.roles[i]}</span></div></div><p class="proof">${pr}</p><div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
 // Months in each role, oldest first, from dates like "May 2026 – present" (both months counted).
 const MO={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
@@ -17,6 +17,7 @@ const show=(i,quiet)=>{const [k,t,d,p,w,big]=files[i],art=THEME.art.portal(w),pi
  stage.innerHTML=`<div><div class="hd">Project ${i+1} of ${files.length} · ${k}</div><h3>${t}</h3><p>${d}</p>${big?`<div class="big">${big.map(([n,l])=>`<div>${n}<small>${l}</small></div>`).join('')}</div>`:''}<div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div>${art?`<div class="gate">${art}${pin}</div>`:pin}`;
  stage.classList.toggle('noart',!art);
  doors.querySelectorAll('.door').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ if(!quiet&&doors.scrollWidth>doors.clientWidth){const b=doors.children[i];doors.scrollTo({left:b.offsetLeft-doors.offsetLeft-12,behavior:RM?'auto':'smooth'})}
  if(!quiet)fx('project',stage,w)};
 doors.addEventListener('click',e=>{const b=e.target.closest('.door');if(b)show(+b.id.slice(4))});
 doors.addEventListener('keydown',e=>{const c=+document.activeElement.id.slice(4);if(isNaN(c))return;let n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(c+1)%files.length;if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(c+files.length-1)%files.length;if(e.key==='Home')n=0;if(e.key==='End')n=files.length-1;if(n!==null){e.preventDefault();show(n);document.getElementById('door'+n).focus()}});

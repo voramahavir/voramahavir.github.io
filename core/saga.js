@@ -4,7 +4,8 @@ const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec
 const fd=v=>{if(!v)return 'present';const [y,mo]=v.split('-');return mo?`${MN[+mo-1]} ${y}`:y};
 const dur=(a,b)=>{if(!a.includes('-')||(b&&!b.includes('-')))return '';const [y1,m1]=a.split('-').map(Number),e=b?b.split('-').map(Number):[new Date().getFullYear(),new Date().getMonth()+1];const n=(e[0]-y1)*12+(e[1]-m1)||1;const y=Math.floor(n/12),m=n%12;return [y?`${y} year${y>1?'s':''}`:'',m?`${m} month${m>1?'s':''}`:''].filter(Boolean).join(' ')};
 const PW=['One','Two','Three','Four'];
-const mchip=i=>`<button class="mchip${MS[i][2]?'':' live'}" type="button" data-m="${i}">${MS[i][0]}<small>${fd(MS[i][1])} – ${fd(MS[i][2])}</small></button>`;
+const fy=v=>v?v.slice(0,4):'present'; // chips show years only, since some projects have no months
+const mchip=i=>`<button class="mchip${MS[i][2]?'':' live'}" type="button" data-m="${i}">${MS[i][0]}<small>${fy(MS[i][1])} – ${fy(MS[i][2])}</small></button>`;
 const phH=p=>{const [k,t,w,d,js]=PH[p];return `<div class="phase"><div class="pk">${k} · ${w}</div><h3>${t}</h3><p>${d}</p><div class="mchips">${MS.map((m,i)=>m[3]===p?mchip(i):'').reverse().join('')}</div></div>`+js.map(j=>jobH(jobs[j])).join('')};
 // Stages 3 and 4 show in full; Stages 1 and 2 (2015 to 2019) fold behind one button to keep the section short.
 {const early=[1,0],nR=early.reduce((n,p)=>n+PH[p][4].length,0),nP=MS.filter(m=>early.includes(m[3])).length;

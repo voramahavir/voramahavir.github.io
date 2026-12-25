@@ -11,6 +11,6 @@ const THEME={
   {label:'Contact',color:'#9e1f4c'}],
  skills:{order:[5,4,3,0,1,2],
   colors:['#6236c9','#a8380a','#0a6688','#0b6e47','#2453c4','#9e1f4c'],
-  roles:['UI architecture','Services and APIs','Data design','Delivery pipeline','System design','Leadership and AI']},
+  roles:['UI architecture','Services and APIs','Data design','Delivery pipeline','System design','Standards and mentoring']},
  art:{}
 };

@@ -4,7 +4,7 @@ body.snapped .motif{filter:grayscale(1);opacity:.25!important;transition:opacity
 
 /* About: tech-suit display around the portrait */
 #about{overflow-x:clip}
-.me{position:relative}
+.me{position:relative;width:min(100%,220px);margin:24px 0 64px 24px}
 .hud{position:absolute;inset:-17%;width:134%;height:134%;overflow:visible;z-index:0}
 .me img{position:relative;z-index:1}
 .hud .r1{transform-origin:center;transform-box:view-box;animation:hudspin 38s linear infinite}
@@ -42,7 +42,7 @@ body.snapped .motif{filter:grayscale(1);opacity:.25!important;transition:opacity
 
 /* Recognition: shield rings */
 #recognition .in{overflow:visible}
-.rings{position:absolute;right:max(-90px,-6vw);top:30px;width:min(380px,56vw);height:auto;opacity:.16;z-index:0}
+.rings{position:absolute;right:max(-70px,-5vw);top:-70px;width:min(260px,40vw);height:auto;opacity:.12;z-index:0}
 .rings .sheen{animation:sheen 7s ease-in-out infinite}
 @keyframes sheen{0%,60%{transform:translateX(-420px)}100%{transform:translateX(420px)}}
 #recognition .in>*:not(.rings){position:relative;z-index:1}

@@ -114,6 +114,7 @@ button{font:600 16px Inter,"Inter Fallback";cursor:pointer;color:var(--bg);backg
 .reach a,.reach span{border:1px solid var(--line);border-radius:var(--r1);text-decoration:none;font-size:15px}
 .reach em{font-style:normal;color:var(--soul);font-size:14px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer>span:last-child{flex:1 0 100%;font-size:13px}
 .stones{display:flex;gap:6px}
 .stones i{width:9px;height:9px;transform:rotate(45deg)}
 .me{border-radius:50%;background:conic-gradient(var(--mind),var(--power),var(--time),var(--space),var(--reality),var(--soul),var(--mind))}
