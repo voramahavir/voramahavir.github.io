@@ -2,7 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://voramahavir.github.io/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>1.0</priority>
   </url>
-  <url><loc>https://voramahavir.github.io/blog/ai-coding-agents-frontend-standards.html</loc></url>
+  <url>
+    <loc>https://voramahavir.github.io/blog/ai-coding-agents-frontend-standards.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>
