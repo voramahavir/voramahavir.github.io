@@ -52,11 +52,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="core/core.css">
 <link rel="stylesheet" href="themes/avengers/css/base.css">
-<link rel="stylesheet" href="themes/avengers/css/sections.css">
 <link rel="stylesheet" href="themes/avengers/css/effects.css">
-<link rel="stylesheet" href="themes/avengers/css/motifs.css">
-<link rel="stylesheet" href="themes/avengers/css/sketches.css">
+<link rel="stylesheet" href="themes/avengers/css/art.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -124,18 +123,11 @@
     <span class="tag"><i></i>About</span>
     <h2>From shipping features to setting the standard</h2>
     <div class="split">
+      <div data-fill="about"></div>
       <div>
-        <p class="lead" style="margin-top:0">I'm a Solutions Architect at Coforge (formerly Encora), where I own frontend architecture and engineering standards for a high-traffic consumer booking platform built on Next.js and Azure.</p>
-        <p class="lead">I introduced my team's AI-assisted development guidelines, and I push hard on accessibility, security and resilience. I started here as a Software Engineer and grew into the architect role. I wrote feature code hands-on up to my last project. Today I mentor engineers and write the code behind our standards, such as the markdown instruction files that guide AI code generation.</p>
-        <p class="lead">Outside the editor I write technical articles and play competitive chess.</p>
-      </div>
-      <div>
-        <figure class="me"><img src="photos/mahavirvora.webp" alt="Mahavir Vora" loading="lazy" decoding="async" width="320" height="320"></figure>
-        <p class="ethos">Empower teams. Enforce quality. Ship with confidence.<button class="hs" type="button" data-hs="0" style="--k:var(--mind)" aria-label="Hidden Mind stone"></button></p>
-        <dl class="facts">
-          <div><dt>Based in</dt><dd>Ahmedabad, India · open to remote work</dd></div>
-          <div><dt>Education</dt><dd>B.E. Computer Science &amp; Engineering, Gujarat, 2015</dd></div>
-        </dl>
+        <figure class="me" data-fill="photo"></figure>
+        <p class="ethos" data-fill="motto"><button class="hs" type="button" data-hs="0" style="--k:var(--mind)" aria-label="Hidden Mind stone"></button></p>
+        <dl class="facts" data-fill="facts"></dl>
       </div>
     </div>
   </div>
@@ -190,16 +182,13 @@
         <path d="M30 52 A56 56 0 0 1 112 30" fill="none" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>
         <text x="80" y="88" text-anchor="middle" font-family="Chakra Petch" font-weight="700" font-size="24" fill="#eef0f7">AA</text>
       </svg><button class="hs hs-abs" type="button" data-hs="4" style="--k:var(--reality);left:calc(50% - 14px);top:calc(50% - 14px)" aria-label="Hidden Reality stone"></button></div>
-      <div><h3>Accessibility leadership</h3><p class="note" style="margin-top:6px;font-size:16px">Owner of the team's accessibility standard on a high-traffic booking platform.</p></div>
+      <div><h3 data-fill="a11y-title"></h3><p class="note" style="margin-top:6px;font-size:16px" data-fill="a11y-text"></p></div>
     </div>
     <div class="chess">
       <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M20 48h16l-2-6c4-3 6-8 5-13l-5-3 2-6-5-6-5 3-5 7c-2 4 0 6 3 6l4-2c0 4-3 8-6 11z" fill="#ff5a64"/><rect x="16" y="48" width="24" height="5" rx="1" fill="#ff5a64"/></svg>
-      <div><h3>Back-to-back chess champion</h3><p class="note" style="margin-top:4px">Winner of the Encora internal chess tournament in 2025 and 2026.</p></div>
+      <div><h3 data-fill="chess-title"></h3><p class="note" style="margin-top:4px" data-fill="chess-text"></p></div>
     </div>
-    <div class="cphotos">
-      <figure><img src="photos/chess1.webp" alt="Mahavir Vora playing chess at Encora Tournament 2025" loading="lazy" decoding="async" width="720" height="1080"><figcaption>Deep in concentration during the tournament</figcaption></figure>
-      <figure><img src="photos/chess2.webp" alt="Mahavir Vora receiving chess trophy at Encora" loading="lazy" decoding="async" width="720" height="1080"><figcaption>Back-to-back champion · Encora, Ahmedabad</figcaption></figure>
-    </div>
+    <div class="cphotos" data-fill="chess-photos"></div>
   </div>
 </section>
 
@@ -207,19 +196,12 @@
   <div class="in">
     <span class="tag"><i></i>Writing · Contact</span>
     <h2>What I've written</h2>
-    <div class="posts">
-      <a class="post" href="blog/ai-coding-agents-frontend-standards.html"><small>AI-first engineering case study</small><h3>How I made AI coding agents follow our frontend standards</h3><span class="pm">Dec 2026 · 7 min read<b aria-hidden="true">→</b></span></a>
-      <a class="post" href="https://www.encora.com/insights/a-developers-guide-to-package.json-best-practices-from-basics-to-mastery"><small>Encora Insights</small><h3>A developer's guide to package.json</h3><span class="pm">On encora.com<b aria-hidden="true">↗</b></span></a>
-    </div>
+    <div class="posts" data-fill="posts"></div>
     <div class="contact">
       <div>
         <h2>Let's build something</h2>
-        <p class="lead">Open to conversations about frontend architecture, accessibility and AI-assisted engineering.</p>
-        <div class="reach">
-          <a href="mailto:voramahavir@gmail.com"><em>Email</em>voramahavir@gmail.com</a>
-          <a href="https://www.linkedin.com/in/mahavir-vora"><em>LinkedIn</em>linkedin.com/in/mahavir-vora</a>
-          <span><em>Location</em>Ahmedabad, India</span>
-        </div>
+        <p class="lead" data-fill="contact-intro"></p>
+        <div class="reach" data-fill="reach"></div>
       </div>
       <form id="f" novalidate>
         <label for="n">Name</label><input id="n" autocomplete="name" required>
@@ -243,8 +225,8 @@
   </div>
 </section>
 <footer>
-  <span>© 2026 Mahavir Vora · Last updated Dec 2026</span>
-  <span class="fl"><a href="mailto:voramahavir@gmail.com">Email</a><a href="https://www.linkedin.com/in/mahavir-vora">LinkedIn</a><a href="docs/Mahavir_Vora_CV.pdf">CV</a><a href="#top">Back to top ↑</a></span>
+  <span data-fill="copyright"></span>
+  <span class="fl" data-fill="links"></span>
   <span class="stones"><i style="background:var(--mind)"></i><i style="background:var(--power)"></i><i style="background:var(--time)"></i><i style="background:var(--space)"></i><i style="background:var(--reality)"></i><button class="hs hs-f" type="button" data-hs="5" style="--k:var(--soul)" aria-label="Hidden Soul stone"></button></span>
   <span>Design inspired by superhero films. Not affiliated with any film studio.</span>
 </footer>
@@ -253,14 +235,17 @@
 <script defer src="content/profile.js"></script>
 <script defer src="content/missions.js"></script>
 <script defer src="content/projects.js"></script>
+<script defer src="content/site.js"></script>
 <script defer src="themes/avengers/theme.js"></script>
 <script defer src="core/core.js"></script>
+<script defer src="core/page.js"></script>
 <script defer src="themes/avengers/js/sfx.js"></script>
 <script defer src="themes/avengers/js/music.js"></script>
 <script defer src="themes/avengers/js/intro.js"></script>
 <script defer src="themes/avengers/js/vault.js"></script>
 <script defer src="themes/avengers/js/art.js"></script>
 <script defer src="themes/avengers/js/stones.js"></script>
+<script defer src="core/hunt.js"></script>
 <script defer src="core/sections.js"></script>
 <script defer src="themes/avengers/js/light.js"></script>
 <script defer src="core/saga.js"></script>

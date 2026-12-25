@@ -61,3 +61,48 @@ body.snapped .motif{filter:grayscale(1);opacity:.25!important;transition:opacity
 .weave .flow:nth-of-type(3){animation-duration:7s;animation-delay:-5s}
 @keyframes flow{to{stroke-dashoffset:-600}}
 @media(max-width:760px){.weave{inset:-1px;width:calc(100% + 2px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 50%);mask-image:linear-gradient(180deg,transparent,#000 50%)}}
+
+/* Career highlights: comic-ink panels that draw themselves, plus a screentone corner on every section */
+.sketch{margin-top:clamp(40px,6vw,72px)}
+.sketch h3{font-size:clamp(20px,2.4vw,26px);margin-bottom:18px}
+.sk-row{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:clamp(14px,2vw,22px);align-items:start}
+.skp{margin:0;--k:var(--time)}
+.skp[data-c=space]{--k:var(--space)}.skp[data-c=power]{--k:var(--power)}.skp[data-c=soul]{--k:var(--soul)}
+.sk-frame{position:relative;aspect-ratio:4/3;background:#0d1020;border:3px solid #e9edf5;box-shadow:6px 6px 0 var(--k);overflow:hidden;transform:rotate(var(--tilt,0deg))}
+.skp:nth-child(1) .sk-frame{--tilt:-.6deg}.skp:nth-child(3) .sk-frame{--tilt:.5deg}
+.sk-art{display:block;width:100%;height:100%}
+.sk-cap{position:absolute;left:-3px;top:-3px;padding:5px 10px;background:#ffd23f;color:var(--s1);border:3px solid #e9edf5;font:700 12px/1.2 "Chakra Petch","Chakra Fallback",Inter,"Inter Fallback",sans-serif;letter-spacing:.06em;text-transform:uppercase;max-width:80%}
+.skp figcaption{margin-top:12px;font-size:15px;color:#c3c8d8}
+.sk-defs{position:absolute;width:0;height:0;overflow:hidden}
+.inkg{filter:url(#skw)}
+.sk-art .ink{fill:none;stroke:#e9edf5;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.6,.1,.3,1) var(--d,0s),fill-opacity .6s ease calc(var(--d,0s) + .8s)}
+.sk-art .ink.sil{fill:var(--s1);fill-opacity:0}
+.sk-art .ink.moon{fill:#e9edf5}
+.sk-art .ink.code{stroke:var(--k);stroke-width:3}
+.sk-art .tone{opacity:0;transition:opacity 1.1s ease var(--t,1s)}
+.sketch.on .ink{stroke-dashoffset:0}
+.sketch.on .ink.sil{fill-opacity:1}
+.sketch.on .tone{opacity:var(--o,.75)}
+.sk-art .cur{fill:var(--k);opacity:0}
+.sk-art .steam,.sk-art .wind,.sk-art .burst{fill:none;stroke:#e9edf5;stroke-width:2;stroke-linecap:round;opacity:0}
+.sk-art .burst{stroke:#ffd23f}
+.sketch.on .cur{animation:skblink 1s steps(1) calc(var(--t,1s) + .4s) infinite}
+.sketch.on .steam{animation:sksteam 3.2s ease-in-out calc(var(--t,1s) + .3s) infinite}
+.sketch.on .wind{stroke-dasharray:40 260;animation:skwind 2.6s linear calc(var(--t,1s) + .3s) infinite}
+.sketch.on .burst{animation:skpop .5s ease-out calc(var(--t,1s) + .2s) both}
+@keyframes skblink{0%{opacity:1}50%{opacity:0}}
+@keyframes sksteam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes skwind{0%{stroke-dashoffset:300;opacity:.7}100%{stroke-dashoffset:0;opacity:.7}}
+@keyframes skpop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
+.sk-art .burst{transform-origin:276px 132px}
+.skp:hover .sk-frame{box-shadow:9px 9px 0 var(--k);transition:box-shadow .25s}
+body.snapped .sk-frame{box-shadow:6px 6px 0 #555;transition:box-shadow 1.2s}
+@media(max-width:860px){.sk-row{grid-template-columns:minmax(0,1fr)}.sk-frame{transform:none}}
+@media(prefers-reduced-motion:reduce){.sk-art .ink{stroke-dashoffset:0}.sk-art .ink.sil{fill-opacity:1}.sk-art .tone{opacity:var(--o,.75)}.sketch .steam,.sketch .wind{opacity:.6}.sketch .burst{opacity:1}.sketch .cur{opacity:1}}
+
+/* Screentone dots in each section's color, fading out from the bottom-right corner */
+section[data-s]::after{content:"";position:absolute;right:0;bottom:0;width:min(48vw,560px);height:min(48vw,560px);z-index:-1;pointer-events:none;opacity:.28;
+ background:radial-gradient(circle,var(--c) 1.3px,transparent 1.8px) 0 0/10px 10px;
+ -webkit-mask:radial-gradient(circle at 100% 100%,#000 0,rgba(0,0,0,.5) 35%,transparent 70%);mask:radial-gradient(circle at 100% 100%,#000 0,rgba(0,0,0,.5) 35%,transparent 70%)}
+section[data-s=skills]::after,section[data-s=projects]::after{right:auto;left:0;-webkit-mask:radial-gradient(circle at 0 100%,#000 0,rgba(0,0,0,.5) 35%,transparent 70%);mask:radial-gradient(circle at 0 100%,#000 0,rgba(0,0,0,.5) 35%,transparent 70%)}
+body.snapped section[data-s]::after{filter:grayscale(1);opacity:.08;transition:opacity 1.2s}

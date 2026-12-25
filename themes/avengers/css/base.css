@@ -2,38 +2,189 @@
 @font-face{font-family:"Inter Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:100 500;size-adjust:106.56%;ascent-override:91%;descent-override:22.5%;line-gap-override:0%}
 @font-face{font-family:"Inter Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:600 900;size-adjust:100.94%;ascent-override:96.1%;descent-override:23.8%;line-gap-override:0%}
 @font-face{font-family:"Chakra Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:99.12%;ascent-override:99.9%;descent-override:31.3%;line-gap-override:0%}
-/* Base: stone colors, fonts, layout and type */
-
-:root{color-scheme:dark;--bg:#06070c;--bg2:#0c0e17;--ink:#eef0f7;--mute:#a7adc2;--line:#232838;
-/* surfaces from deepest to raised, a stronger line, and three corner radii */
---s1:#0b0d16;--s2:#11131d;--s3:#161a28;--line2:#2c3350;--r1:4px;--r2:8px;--r3:12px;
---mind:#ffd23f;--power:#b48cff;--time:#3ee08a;--space:#5cb8ff;--reality:#ff5a64;--soul:#ff9a3c;--c:var(--space)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Inter Fallback",system-ui,sans-serif;overflow-x:clip}
+/* Base: stone colors, fonts and type. Layout is shared, in core/core.css. */
+:root{color-scheme:dark;--bg:#06070c;--bg2:#0c0e17;--ink:#eef0f7;--mute:#a7adc2;--line:#232838;/* surfaces from deepest to raised, a stronger line, and three corner radii */
+--s1:#0b0d16;--s2:#11131d;--s3:#161a28;--line2:#2c3350;--r1:4px;--r2:8px;--r3:12px;--mind:#ffd23f;--power:#b48cff;--time:#3ee08a;--space:#5cb8ff;--reality:#ff5a64;--soul:#ff9a3c;--c:var(--space)}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Inter Fallback",system-ui,sans-serif}
 a{color:inherit}
-h1,h2,h3{font-family:"Chakra Petch","Chakra Fallback",Inter,"Inter Fallback",sans-serif;line-height:1.05;margin:0}
+h1,h2,h3{font-family:"Chakra Petch","Chakra Fallback",Inter,"Inter Fallback",sans-serif;line-height:1.05}
 h2{font-size:clamp(32px,5vw,52px);font-weight:700}
 h3{font-size:20px;font-weight:600}
-p{margin:0}
-.band{position:relative;padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
-/* Section art (spell rings, shield rings, HUD) may hang past the edge; clip it sideways so phones never pan */
-section.band{overflow-x:clip}
-.in{max-width:1240px;margin:0 auto}
-.lead{color:var(--mute);max-width:62ch;font-size:17px;margin-top:14px}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--c)}
-.tag i{width:12px;height:12px;transform:rotate(45deg);background:var(--c);box-shadow:0 0 14px var(--c)}
-section[data-s]::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 85% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%);pointer-events:none}
-section[data-s] .in{position:relative}
-[data-s=about]{--c:var(--mind)}[data-s=skills]{--c:var(--power)}[data-s=experience]{--c:var(--time)}
-[data-s=projects]{--c:var(--space)}[data-s=recognition]{--c:var(--reality)}[data-s=contact]{--c:var(--soul)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:var(--r1);font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--s2);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.lead{color:var(--mute);font-size:17px}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.tag i{transform:rotate(45deg);background:var(--c);box-shadow:0 0 14px var(--c)}
+section[data-s]::before{content:"";background:radial-gradient(60% 50% at 85% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%);pointer-events:none}
+[data-s=about]{--c:var(--mind)}
+[data-s=skills]{--c:var(--power)}
+[data-s=experience]{--c:var(--time)}
+[data-s=projects]{--c:var(--space)}
+[data-s=recognition]{--c:var(--reality)}
+[data-s=contact]{--c:var(--soul)}
+.btn{border-radius:var(--r1);font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--s2);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
-
 /* Skip link: hidden until focused with the keyboard */
-.skip-link{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:var(--r1);background:#eef0f7;color:#06070c;font-weight:600;text-decoration:none}
-.skip-link:focus{top:12px}
+.skip-link{border-radius:var(--r1);background:#eef0f7;color:#06070c;font-weight:600;text-decoration:none}
 main:focus{outline:none}
 /* Motion paused by the visitor, or a section far off screen: looping animations hold still */
 .calm *,.calm *::before,.calm *::after,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+
+/* Sections: how the nav, hero, about, skills, saga, projects, project briefs, recognition, writing and contact look. Layout is shared, in core/core.css. */
+/* nav */
+nav{background:rgba(6,7,12,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav b{font-family:"Chakra Petch","Chakra Fallback";font-size:18px}
+.links{scrollbar-width:none}
+/* Fade the edge that has more links beyond it (classes set by sections.js) */
+.links.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.links.more-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+.links.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.links a{text-decoration:none;color:var(--mute);font-size:14px;border-radius:var(--r1)}
+.links a i{transform:rotate(45deg);background:var(--k);opacity:.55;transition:opacity .3s,box-shadow .3s}
+.links a.on{color:var(--ink)}
+.links a.on i{opacity:1;box-shadow:0 0 12px var(--k)}
+/* Small screens: name and toggles on the first row, the section links scroll on a full-width second row */
+/* hero */
+.hero{background:
+radial-gradient(70% 60% at 72% 45%,#1a1440 0%,transparent 60%),radial-gradient(50% 40% at 15% 90%,#0b2a2a 0%,transparent 70%),linear-gradient(#06070c,#090a12)}
+.hero h1{font-size:clamp(44px,7.4vw,92px);font-weight:700;letter-spacing:-.01em}
+.hero .role{font-size:clamp(18px,2.2vw,22px);color:var(--mute)}
+.hero .role strong{color:var(--ink);font-weight:600}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:var(--r1);color:var(--mute);background:var(--s1)}
+.stats{border-top:1px solid var(--line)}
+.stats div{font-family:"Chakra Petch","Chakra Fallback";font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1}
+.stats small{font-family:Inter,"Inter Fallback";font-size:14px;font-weight:500;color:var(--mute)}
+.ring{width:100%;max-width:560px;justify-self:center;aspect-ratio:1}
+.ring svg{width:100%;height:100%;overflow:visible}
+.orbit{transform-origin:300px 300px;animation:spin 90s linear infinite}
+.dash{transform-origin:300px 300px;animation:spin 40s linear infinite reverse}
+.gem{cursor:pointer}
+.gem text{font:600 15px Inter,"Inter Fallback";fill:#eef0f7}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.ring{max-width:320px;margin-top:8px}}
+/* about */
+.ethos{font-family:"Chakra Petch","Chakra Fallback";font-size:clamp(24px,3vw,34px);font-weight:600;line-height:1.2;color:var(--c)}
+.facts div{border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{color:var(--mute)}
+/* skills */
+.panel{background:linear-gradient(160deg,#10121c,#0a0b12);border:1px solid var(--line);border-radius:var(--r2)}
+.panel::after{content:"";background:radial-gradient(circle,color-mix(in srgb,var(--c) 18%,transparent),transparent 65%)}
+.proof{border-top:1px solid color-mix(in srgb,var(--c) 40%,transparent);font-size:15px;line-height:1.5;color:var(--ink)}
+.pills span{font-size:14px;border-radius:var(--r1);background:var(--s3);border:1px solid var(--line2)}
+/* timeline */
+.tl::before{content:"";background:linear-gradient(var(--time),#1a3b2a)}
+.job::before{content:"";transform:rotate(45deg);background:var(--bg);border:2px solid var(--time)}
+.job.now::before{background:var(--time);box-shadow:0 0 16px var(--time)}
+.job .when{font-size:14px;color:var(--time);font-weight:600}
+.job .org{color:var(--mute);font-size:15px}
+.job ul{color:#d5d9e6}
+.span{border-radius:2px}
+.span i{background:var(--time)}
+.span-l{font-size:13px;color:var(--mute)}
+/* projects */
+.stage{border-radius:var(--r3);border:1px solid color-mix(in srgb,var(--w) 45%,#000);background:radial-gradient(90% 120% at 85% 50%,color-mix(in srgb,var(--w) 34%,#06070c) 0%,color-mix(in srgb,var(--w) 10%,#06070c) 45%,#07080d 80%);transition:background .5s,border-color .5s}
+.stage .hd{font-size:14px;font-weight:600;color:var(--w)}
+.stage h3{font-size:clamp(26px,3.6vw,40px)}
+.stage p{color:#d8dcea;font-size:17px}
+.stage .pills span{background:color-mix(in srgb,var(--w) 14%,var(--s1));border-color:color-mix(in srgb,var(--w) 35%,var(--s1))}
+.swirl{transform-origin:150px 150px;animation:spin 24s linear infinite}
+.swirl2{transform-origin:150px 150px;animation:spin 38s linear infinite reverse}
+.door{cursor:pointer;border-radius:var(--r2);border:1px solid var(--line);background:var(--s1);font:500 14px/1.3 Inter,"Inter Fallback",sans-serif;color:var(--ink);transition:border-color .25s,background .25s}
+.door:hover{border-color:var(--w)}
+.door:focus-visible{outline:2px solid var(--w);outline-offset:3px}
+.door[aria-selected=true]{border-color:var(--w);background:color-mix(in srgb,var(--w) 14%,var(--s1))}
+.door i{border-radius:50%;background:radial-gradient(circle,#06070c 28%,var(--w) 30%,color-mix(in srgb,var(--w) 30%,#06070c) 52%,transparent 70%);box-shadow:0 0 0 2px color-mix(in srgb,var(--w) 60%,transparent)}
+.door small{color:var(--mute);font-size:13px}
+.big div{font-family:"Chakra Petch","Chakra Fallback";font-size:34px;font-weight:700;color:var(--w);line-height:1}
+.big small{font-family:Inter,"Inter Fallback";font-size:14px;font-weight:500;color:var(--mute)}
+/* recognition */
+.list li{border-bottom:1px solid var(--line)}
+.list li i{transform:rotate(45deg);background:var(--reality)}
+.list small{color:var(--mute);font-size:14px}
+.chess{border-radius:var(--r2);background:linear-gradient(120deg,#2a0d12,#0d0b12);border:1px solid #4a1d25}
+/* writing + contact */
+.post{text-decoration:none;border-radius:var(--r2);border:1px solid var(--line);background:#0e0c0a}
+.post:hover{border-color:var(--soul)}
+.post small{color:var(--soul);font-weight:600;font-size:13px}
+.post h3{font-size:19px;line-height:1.25}
+.contact{border-top:1px solid var(--line)}
+label{font-size:14px;color:var(--mute)}
+input,textarea{font:16px Inter,"Inter Fallback",sans-serif;color:var(--ink);background:var(--s1);border:1px solid var(--line2);border-radius:var(--r1)}
+button{font:600 16px Inter,"Inter Fallback";cursor:pointer;color:var(--bg);background:var(--soul);border:0;border-radius:var(--r1)}
+.note{font-size:14px;color:var(--mute)}
+.reach a,.reach span{border:1px solid var(--line);border-radius:var(--r1);text-decoration:none;font-size:15px}
+.reach em{font-style:normal;color:var(--soul);font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.stones{display:flex;gap:6px}
+.stones i{width:9px;height:9px;transform:rotate(45deg)}
+.me{border-radius:50%;background:conic-gradient(var(--mind),var(--power),var(--time),var(--space),var(--reality),var(--soul),var(--mind))}
+.me img{border-radius:50%;background:#0c0e17}
+.cphotos figure{border-radius:var(--r2);border:1px solid #4a1d25;background:#0d0b12}
+.cphotos figcaption{font-size:14px;color:var(--mute)}
+.dossier{border:1px solid var(--line);border-radius:var(--r2);background:linear-gradient(160deg,rgba(16,18,28,.72),rgba(8,9,14,.72))}
+.dh{font:700 12px "Chakra Petch","Chakra Fallback",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.dossier .stats{border-top:0}
+.phase{border:1px solid color-mix(in srgb,var(--time) 40%,var(--s1));border-radius:var(--r2);background:linear-gradient(120deg,color-mix(in srgb,var(--time) 12%,#090b12),#07080d 70%)}
+.phase::before{content:"";border-radius:50%;background:var(--time);box-shadow:0 0 0 4px #06070c,0 0 18px var(--time)}
+.phase .pk{font:700 13px "Chakra Petch","Chakra Fallback",sans-serif;letter-spacing:.18em;color:var(--time);text-transform:uppercase}
+.phase h3{font-size:clamp(24px,3.2vw,32px)}
+.phase>p{color:var(--mute)}
+.mchip{cursor:pointer;font:600 14px Inter,"Inter Fallback",sans-serif;border-radius:var(--r1);border:1px solid color-mix(in srgb,var(--time) 45%,#1a1f2e);background:#0a0f13;color:var(--ink)}
+.mchip small{color:var(--mute);font-weight:500}
+.mchip:hover,.mchip:focus-visible{border-color:var(--time);box-shadow:0 0 12px color-mix(in srgb,var(--time) 40%,transparent)}
+#mfile{border:1px solid #2a3a52;border-radius:var(--r3);background:#090b12;color:var(--ink)}
+#mfile::backdrop{background:rgba(3,4,8,.78);backdrop-filter:blur(4px)}
+.mf{animation:mfin .45s ease-out}
+@keyframes mfin{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.mf .hd{font:700 12px "Chakra Petch","Chakra Fallback",sans-serif;letter-spacing:.18em;color:var(--space);text-transform:uppercase}
+.mf h3{font-size:clamp(28px,5vw,40px)}
+.mf .meta{color:var(--mute);font-size:15px}
+.mf .meta b{color:var(--time);font-weight:600}
+.mf dt{font:700 12px "Chakra Petch","Chakra Fallback",sans-serif;letter-spacing:.14em;color:var(--space);text-transform:uppercase}
+.mf dd{color:#d5d9e6}
+.mf .pend{border:1px dashed #2a3a52;border-radius:var(--r2);color:var(--mute)}
+.mf .mnav button,.mf .mx{background:transparent;color:var(--ink);border:1px solid var(--line2);border-radius:var(--r1);font:600 15px Inter,"Inter Fallback",sans-serif;cursor:pointer}
+.mf .mx{font-size:22px;line-height:1}
+/* polish: one quiet secondary link, fixed stat rows, post meta, form focus, footer links, shared card hover */
+.big div{font-size:clamp(24px,3vw,34px)}
+@media(max-width:420px){.big small{font-size:12px}}
+.post{transition:border-color .25s,transform .25s,box-shadow .25s}
+.pm{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+.pm b{color:var(--soul);font-size:18px;font-weight:600;transition:transform .25s}
+.post:hover .pm b,.post:focus-visible .pm b{transform:translateX(4px)}
+.post:hover{box-shadow:0 10px 30px -18px var(--soul)}
+input,textarea{transition:border-color .2s,box-shadow .2s}
+input:hover,textarea:hover{border-color:color-mix(in srgb,var(--soul) 40%,var(--line2))}
+input:focus,textarea:focus{outline:0;border-color:var(--soul);box-shadow:0 0 0 3px color-mix(in srgb,var(--soul) 25%,transparent),0 0 18px -4px var(--soul)}
+.fl a{text-decoration:none;color:var(--mute)}
+.fl a:hover{color:var(--ink)}
+.panel,.door{transition:border-color .25s,box-shadow .25s,transform .25s}
+@media(hover:hover){.post:hover,.door:hover,.panel:hover{transform:translateY(-2px)}}
+.calm .post,.calm .door,.calm .panel{transform:none!important}
+@media(prefers-reduced-motion:reduce){.post,.door,.panel,.pm b{transition:none;transform:none!important}}
+.note.ok,.note.err{border-radius:var(--r1);color:var(--ink);border:1px solid color-mix(in srgb,var(--soul) 50%,transparent);background:color-mix(in srgb,var(--soul) 10%,transparent)}
+.note.ok::before{content:"✓";color:var(--soul);font-weight:700}
+.note.err{border-color:color-mix(in srgb,var(--reality) 55%,transparent);background:color-mix(in srgb,var(--reality) 10%,transparent)}
+.note.err::before{content:"!";color:var(--reality);font-weight:700}
+.mchip.live{border-color:var(--time)}
+.mchip.live small{color:var(--time)}
+.lead a.il{color:var(--space);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.lead a.il:hover{color:var(--ink)}
+/* fit the hero to one screen on laptops: spacing scales with the screen height */
+@media(min-width:861px){.hero h1{font-size:clamp(44px,6vw,88px)}}
+.vfy{color:var(--mute);font-size:14px;font-weight:600;text-decoration:none}
+.vfy:hover,.vfy:focus-visible{color:var(--reality)}
+/* experience: early career fold */
+.tl .more{cursor:pointer;border:1px dashed color-mix(in srgb,var(--time) 55%,var(--s1));border-radius:var(--r2);font:600 16px Inter,"Inter Fallback",sans-serif;color:var(--ink)}
+.tl .more::before{content:"";transform:rotate(45deg);background:var(--bg);border:2px solid var(--time)}
+.tl .more span::after{content:" ↓";color:var(--time)}
+.tl .more[aria-expanded="true"] span::after{content:" ↑"}
+.tl .more small{font-size:14px;font-weight:500;color:var(--mute)}
+.tl .more:hover{border-style:solid;background:color-mix(in srgb,var(--time) 8%,transparent)}
+.tl .more:focus-visible{outline:2px solid var(--time);outline-offset:3px}
+/* hero: the room shows down to the lit pedestal, and the page takes the colour of the stone being pointed at */
+@media(min-width:861px){.ring{max-width:440px;align-self:center}.ring .hint{margin-inline:-90px}}
+.hero .btn.p,.hero .dossier,.hero .dh span:first-child{transition:background-color .4s,border-color .4s,color .4s,box-shadow .4s}
+.hero.tint .btn.p{background:var(--hc);border-color:var(--hc);box-shadow:0 0 24px color-mix(in srgb,var(--hc) 45%,transparent)}
+.hero.tint .dossier{border-color:color-mix(in srgb,var(--hc) 55%,var(--line))}
+.hero.tint .dh span:first-child{color:var(--hc)}
+@media(prefers-reduced-motion:reduce){.hero .btn.p,.hero .dossier,.hero .dh span:first-child{transition:none}}

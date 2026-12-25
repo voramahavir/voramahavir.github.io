@@ -32,16 +32,20 @@ index.html                    the Avengers page: markup, head tags, analytics
 content/profile.js            skills, roles, career span, awards, certifications
 content/missions.js           the 15 client projects, their briefs and the four career stages
 content/projects.js           the seven featured projects
-core/core.js                  section slots and nav, old-link redirects, motion and sound settings, found items, basic sounds
+content/site.js               page text every theme shares: about, motto, facts, highlights, posts, contact details
+core/core.css                 shared layout: where everything sits; no colors or fonts
+core/core.js                  section slots and nav, old-link redirects, motion and sound settings, optional theme parts
+core/page.js                  places the shared page text wherever a page asks for it (data-fill)
 core/sections.js              skills, career span, featured projects, recognition, nav highlights, credits, contact form
 core/saga.js                  the career timeline, project briefs, the hero numbers
-themes/README.md              what a theme must provide
+core/hunt.js                  the six-item hunt: score, finds, announcements
+themes/README.md              what a theme must provide, and what it may add
+themes/starter/               the smallest working theme, to copy for a new one (/themes/starter/, not indexed)
 themes/avengers/theme.js      the manifest: section labels and colors, stone names, skill order, accents and roles
-themes/avengers/css/*.css     every style on the page (base, sections, effects, motifs, sketches)
+themes/avengers/css/*.css     how the page looks: base (colors, type, sections), effects, art (section motifs, comic panels)
 themes/avengers/js/*.js       sfx, music (title theme), intro, vault (3D hero room), art (skill figures, portals),
-                              stones (hunt and snap), light, motifs, sketches, realm (3D scroll worlds), hyper (4D), finale
+                              stones (ring, hunt dressing, snap), light, motifs, sketches, realm (3D scroll worlds), hyper (4D), finale
 ```
-
 The sections have neutral ids shared by every theme: `#about`, `#skills`, `#experience`, `#projects`, `#recognition`, `#contact`. Old links such as `#soul` still land on the right section.
 
 The scripts are plain files loaded with `defer` in a fixed order and share one scope, so there is no build step. Opening index.html straight from disk works.

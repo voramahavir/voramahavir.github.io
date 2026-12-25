@@ -10,7 +10,7 @@ const phH=p=>{const [k,t,w,d,js]=PH[p];return `<div class="phase"><div class="pk
 {const early=[1,0],nR=early.reduce((n,p)=>n+PH[p][4].length,0),nP=MS.filter(m=>early.includes(m[3])).length;
  document.getElementById('jobs').innerHTML=[3,2].map(phH).join('')+`<button class="more" type="button" id="moreb" aria-expanded="false" aria-controls="early"><span>Show early career</span><small>2015 to 2019 · ${nR} roles · ${nP} projects</small></button><div id="early" hidden>${early.map(phH).join('')}</div>`;
  const b=document.getElementById('moreb'),e=document.getElementById('early');
- b.addEventListener('click',()=>{const o=e.hidden;e.hidden=!o;b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Hide early career':'Show early career';sfx('blip')})}
+ b.addEventListener('click',()=>{const o=e.hidden;e.hidden=!o;b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Hide early career':'Show early career';play('blip')})}
 {const dlg=document.createElement('dialog');dlg.id='mfile';dlg.setAttribute('aria-labelledby','mft');
  dlg.innerHTML='<div class="mf"><button class="mx" type="button" aria-label="Close project brief">&times;</button><div id="mfb"></div><div class="mnav"><button type="button" id="mprev">Previous project</button><button type="button" id="mnext">Next project</button></div></div>';
  document.body.appendChild(dlg);let cur=0,opener=null;
@@ -18,7 +18,7 @@ const phH=p=>{const [k,t,w,d,js]=PH[p];return `<div class="phase"><div class="pk
  const fill=i=>{cur=(i+MS.length)%MS.length;const [n,a,b,p]=MS[cur],br=BRIEF[n],d=dur(a,b);
   const rows=br?[['Challenge',br.challenge],['My role',br.role],['Team',br.team],['Approach',br.approach],['Outcome',br.outcome],['Tech stack',br.stack]].filter(r=>r[1]):[];
   document.getElementById('mfb').innerHTML=`<div class="hd">Project ${String(cur+1).padStart(2,'0')} of ${MS.length} · ${PH[p][1]}</div><h3 id="mft">${esc(n)}</h3><div class="meta"><span>${fd(a)} to ${fd(b)}</span>${d?`<span>${d}</span>`:''}<b>${b?'Complete':'Active'}</b></div>${rows.length?`<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'<p class="pend">Project details are coming soon.</p>'}`};
- const open=(i,src)=>{opener=src||null;fill(i);if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','');sfx('blip')};
+ const open=(i,src)=>{opener=src||null;fill(i);if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','');play('blip')};
  const close=()=>{if(typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open')};
  dlg.addEventListener('close',()=>{if(opener&&opener.focus)opener.focus()});
  dlg.addEventListener('click',e=>{if(e.target===dlg)close()});

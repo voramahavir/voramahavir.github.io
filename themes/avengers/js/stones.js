@@ -49,27 +49,26 @@ const restore=()=>{if(!snapping||restoring)return;restoring=true;clearTimeout(fa
 document.getElementById('trestore').addEventListener('click',restore);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&snapping)restore()});
 const SL=['About','Skills','Experience','Projects','Recognition','Contact'],SPOT=['beside the motto in About','on one of the Skills panels','at the present moment of the Experience timeline','inside the first project portal','in the heart of the accessibility shield','at the very end of the page'];
-const wh=document.createElement('div');wh.className='whisper';wh.hidden=true;wh.setAttribute('role','status');document.body.appendChild(wh);let wt=0;
-const say=t=>{wh.textContent=t;wh.hidden=false;clearTimeout(wt);wt=setTimeout(()=>{wh.hidden=true},4200)};
+const say=t=>HUNT.say(t); // the core's announcer (core/hunt.js)
 const gaunt=document.createElement('button');gaunt.type='button';gaunt.className='gaunt';gaunt.hidden=true;gaunt.innerHTML=SC.map(c=>`<i style="background:${c}"></i>`).join('')+'<span>Snap</span>';gaunt.setAttribute('aria-label','Snap with all six stones');document.body.appendChild(gaunt);
 const navA=[...nav.querySelectorAll('a')];
-const mark=j=>{const gm=g.querySelectorAll('.gem')[j];if(gm)gm.classList.add('got');const ar=document.getElementById('arc'+j);if(ar)ar.setAttribute('opacity','1');if(navA[j])navA[j].classList.add('got');
- document.querySelectorAll(`[data-hs="${j}"]`).forEach(b=>{b.classList.add('found');b.disabled=true;b.setAttribute('aria-label',SN[j]+' stone found')})};
+const mark=j=>{const gm=g.querySelectorAll('.gem')[j];if(gm)gm.classList.add('got');const ar=document.getElementById('arc'+j);if(ar)ar.setAttribute('opacity','1')};
 const upd=()=>{const n=FOUND.size;hint.textContent=n===6?'All six stones found. The snap is ready.':n?`${n} of 6 stones found. Keep looking.`:'Six stones are hidden across this page. Find them all to unlock the snap.';gaunt.hidden=!(n===6&&!snapping);gaunt.classList.toggle('ready',n===6)};
 const fly=(src,j)=>{const t=navA[j]&&navA[j].querySelector('i');if(RM||!src||!t||!src.animate)return;const a=src.getBoundingClientRect(),b=t.getBoundingClientRect(),dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
  const d=document.createElement('i');d.className='flyst';d.style.cssText=`left:${a.left+a.width/2-7}px;top:${a.top+a.height/2-7}px;background:${SC[j]};box-shadow:0 0 18px ${SC[j]},0 0 4px #fff`;document.body.appendChild(d);
  d.animate([{transform:'rotate(45deg) scale(1.8)'},{transform:`translate(${dx*.45}px,${dy*.45-90}px) rotate(225deg) scale(1.3)`,offset:.5},{transform:`translate(${dx}px,${dy}px) rotate(405deg) scale(.6)`,opacity:.9}],{duration:950,easing:'cubic-bezier(.45,0,.2,1)'}).onfinish=()=>d.remove()};
-const find=(j,src)=>{if(FOUND.has(j))return;FOUND.add(j);try{sessionStorage.setItem('found',[...FOUND].join(''))}catch(e){}
- fly(src,j);sfx('crystal',[523,587,659,784,880,988][j]*2);setTimeout(()=>mark(j),src&&!RM?900:0);
- say(FOUND.size<6?`${SN[j]} stone found. ${FOUND.size} of 6.`:`${SN[j]} stone found. All six are yours. Press Snap when you're ready.`);upd();if(FOUND.size===6)setTimeout(()=>{try{FINALE()}catch(e){chime(1046)}},900)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(b){e.preventDefault();find(+b.dataset.hs,b)}});
+// The core runs the hunt (core/hunt.js); these hooks give it this theme's stones, flight, chime, hint and fanfare.
+THEME.hunt={
+ mark,
+ found:(j,src,done)=>{fly(src,j);sfx('crystal',[523,587,659,784,880,988][j]*2);setTimeout(done,src&&!RM?900:0)},
+ foundText:(j,n)=>n<6?`${SN[j]} stone found. ${n} of 6.`:`${SN[j]} stone found. All six are yours. Press Snap when you're ready.`,
+ progress:upd,
+ all:()=>setTimeout(()=>{try{FINALE()}catch(e){chime(1046)}},900),
+ word:'assemble',wordReply:'All six stones found. Press Snap.'};
 [g,document.getElementById('vstones')].forEach(box=>box&&box.querySelectorAll('a').forEach((a,j)=>{a.setAttribute('href','#'+SLOTS[j]);a.removeAttribute('role');a.setAttribute('aria-label',`${SN[j]} stone, go to ${SL[j]}`);
  a.addEventListener('mouseenter',()=>chime([523,587,659,784,880,988][j]));
  a.addEventListener('click',()=>say(FOUND.has(j)?`${SN[j]} stone already found.`:`The ${SN[j]} stone is hidden ${SPOT[j]}.`))}));
 gaunt.addEventListener('click',()=>{if(snapping||FOUND.size<6)return;gaunt.hidden=true;snap()});
-FOUND.forEach(mark);upd();
-window.assemble=()=>{for(let j=0;j<6;j++)find(j,null);return 'All six stones found. Press Snap.'};
-let typed='';addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;typed=(typed+(e.key||'')).slice(-8).toLowerCase();if(typed==='assemble')window.assemble()});
 try{console.log('%cOnly one console call made it to production.','font:600 15px system-ui;color:#3ee08a');console.log('The other 268 were removed in one reviewed PR. Type assemble() to collect all six stones.')}catch(e){}
 const sky=document.getElementById('sky');let r=7,st='';const rnd=()=>(r=(r*9301+49297)%233280)/233280;
  for(let i=0;i<140;i++)st+=`<circle cx="${(rnd()*100).toFixed(2)}%" cy="${(rnd()*100).toFixed(2)}%" r="${(rnd()*1.3+.3).toFixed(2)}" fill="#fff" opacity="${(rnd()*.5+.15).toFixed(2)}"/>`;

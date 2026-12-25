@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mahavir Vora — Starter theme</title>
+<!-- The starter theme: the smallest page the shared core accepts. Copy this folder to begin a new theme. Not for search engines. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://voramahavir.github.io/" />
+<link rel="icon" href="../../favicons/favicon.ico">
+<link rel="stylesheet" href="../../core/core.css">
+<link rel="stylesheet" href="starter.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav aria-label="Sections">
+  <div class="in">
+    <b>Mahavir Vora</b>
+    <div class="links" id="links"></div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="in">
+    <div>
+      <h1>Mahavir Vora</h1>
+      <p class="role"><strong>Solutions Architect and full-stack developer</strong> with 11+ years building scalable web apps and leading engineering teams on Next.js, React, Angular and .NET.</p>
+      <div class="cta">
+        <a class="btn p" href="#projects">View my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn" href="../../docs/Mahavir_Vora_CV.pdf" download>Download CV</a>
+      </div>
+      <div class="stats">
+        <div>11+<small>years building for the web</small></div>
+        <div>15<small>client projects</small></div>
+        <div>12<small>certifications</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="band" data-s="about" id="about">
+  <div class="in">
+    <span class="tag">About</span>
+    <h2>About me</h2>
+    <div class="split">
+      <div data-fill="about"></div>
+      <div>
+        <figure class="me" data-fill="photo"></figure>
+        <p class="ethos" data-fill="motto"><button class="hs" type="button" data-hs="0" style="--k:#2453c4" aria-label="Hidden Blue gem"></button></p>
+        <dl class="facts" data-fill="facts"></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" data-s="skills" id="skills">
+  <div class="in">
+    <span class="tag">Skills</span>
+    <h2>Skills</h2>
+    <div class="grid" id="skillgrid"></div>
+  </div>
+</section>
+
+<section class="band" data-s="experience" id="experience">
+  <div class="in">
+    <span class="tag">Experience</span>
+    <h2>Experience</h2>
+    <div class="span" id="span"></div>
+    <div class="tl" id="jobs"></div>
+  </div>
+</section>
+
+<section class="band" data-s="projects" id="projects">
+  <div class="in">
+    <span class="tag">Projects</span>
+    <h2>Selected projects</h2>
+    <div class="mv">
+      <div class="stage" id="stage" aria-live="polite"></div>
+      <div class="doors" id="doors" role="tablist" aria-label="Projects"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" data-s="recognition" id="recognition">
+  <div class="in">
+    <span class="tag">Recognition</span>
+    <h2>Awards and certifications</h2>
+    <div class="cols">
+      <div><h3>Awards</h3><ul class="list" id="awards"></ul></div>
+      <div><h3>Certifications</h3><ul class="list" id="certs"></ul></div>
+    </div>
+    <div class="chess"><div><h3 data-fill="a11y-title"></h3><p class="note" data-fill="a11y-text"></p></div><button class="hs" type="button" data-hs="4" style="--k:#a8380a" aria-label="Hidden Amber gem"></button></div>
+    <div class="chess"><div><h3 data-fill="chess-title"></h3><p class="note" data-fill="chess-text"></p></div></div>
+    <div class="cphotos" data-fill="chess-photos"></div>
+  </div>
+</section>
+
+<section class="band" data-s="contact" id="contact">
+  <div class="in">
+    <span class="tag">Writing and contact</span>
+    <h2>Writing</h2>
+    <div class="posts" data-fill="posts"></div>
+    <div class="contact">
+      <div>
+        <h2>Contact</h2>
+        <p class="lead" data-fill="contact-intro"></p>
+        <div class="reach" data-fill="reach"></div>
+      </div>
+      <form id="f" novalidate>
+        <label for="n">Name</label><input id="n" autocomplete="name" required>
+        <label for="e">Email</label><input id="e" type="email" autocomplete="email" required>
+        <label for="s">Subject</label><input id="s">
+        <label for="m">Message</label><textarea id="m" required></textarea>
+        <button type="submit" id="sb">Send message</button>
+        <p class="note" id="fn" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span data-fill="copyright"></span>
+  <span class="fl" data-fill="links"></span>
+  <button class="hs" type="button" data-hs="5" style="--k:#9e1f4c" aria-label="Hidden Rose gem"></button>
+</footer>
+
+<script defer src="../../content/profile.js"></script>
+<script defer src="../../content/missions.js"></script>
+<script defer src="../../content/projects.js"></script>
+<script defer src="../../content/site.js"></script>
+<script defer src="theme.js"></script>
+<script defer src="../../core/core.js"></script>
+<script defer src="../../core/page.js"></script>
+<script defer src="../../core/sections.js"></script>
+<script defer src="../../core/saga.js"></script>
+<script defer src="../../core/hunt.js"></script>
+</body>
+</html>

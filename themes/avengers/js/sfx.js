@@ -68,7 +68,9 @@ const SYNTH={
 };
 // The minimum gap between two plays of the same sound, so quick hovers don't stack up.
 const SFXGAP={zap:.45,zip:.6,blip:.15,crystal:.08};
+// The core plays sounds through THEME.sfx (see play() in core/core.js).
 const sfx=(name,arg)=>{if(!snd)return;let a;try{a=ac()}catch(e){return}
  // Before the first click or key press the browser keeps audio paused; skip rather than let sounds pile up and play at once later.
  if(a.state==='suspended'&&!(navigator.userActivation&&navigator.userActivation.isActive))return;const now=a.currentTime;if(SFXLAST[name]&&now-SFXLAST[name]<(SFXGAP[name]||.3))return;SFXLAST[name]=now;
  try{const t=now+.02,buf=SFXBUF[name];if(buf){const s=a.createBufferSource();s.buffer=buf;s.connect(sfxOut(a,{rv:.15,vol:1}));s.start(t)}else if(SYNTH[name])SYNTH[name](a,t,arg)}catch(e){}};
+THEME.sfx=sfx;

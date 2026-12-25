@@ -18,9 +18,12 @@ nav.innerHTML=SLOTS.map((id,i)=>`<a href="#${id}" style="--k:${THEME.slots[i].co
 {const was=Object.fromEntries(THEME.slots.map((s,i)=>[s.was,SLOTS[i]]).filter(([w])=>w));
  const fix=()=>{const id=was[location.hash.slice(1)];if(!id)return;history.replaceState(null,'','#'+id);const el=document.getElementById(id);if(el)el.scrollIntoView()};
  fix();addEventListener('hashchange',fix)}
-// The hunt: which of the six hidden items the visitor has found this visit.
-const FOUND=new Set();
-try{(sessionStorage.getItem('found')||'').split('').forEach(c=>{if(/[0-5]/.test(c))FOUND.add(+c)})}catch(e){}
+// Optional theme parts: a theme may leave any of these out and the page still works.
+THEME.art=Object.assign({skill:()=>'',portal:()=>''},THEME.art);
+const play=(name,arg)=>{try{if(THEME.sfx)THEME.sfx(name,arg)}catch(e){}};
+// The hunt: which of the six hidden items the visitor has found this visit. Each theme keeps its own score.
+const FOUND=new Set(),FOUND_KEY='found:'+THEME.id;
+try{(sessionStorage.getItem(FOUND_KEY)||'').split('').forEach(c=>{if(/[0-5]/.test(c))FOUND.add(+c)})}catch(e){}
 const hsB=(j,pos)=>{const f=FOUND.has(j);return `<button class="hs hs-abs${f?' found':''}" type="button" data-hs="${j}" style="--k:${THEME.slots[j].color};${pos}" aria-label="${f?`${THEME.items.names[j]} ${THEME.items.noun} found`:`Hidden ${THEME.items.names[j]} ${THEME.items.noun}`}"${f?' disabled':''}></button>`};
 let AC=null,MG=null,NB=null,snd=false;
 try{snd=localStorage.getItem('snd')==='1'}catch(e){}
@@ -36,8 +39,8 @@ const whoosh=(d=1.6)=>{if(!snd)return;try{const a=ac(),t=a.currentTime+.02;
 const chime=(f0=660)=>{if(!snd)return;try{const a=ac(),t=a.currentTime+.01;[[1,'triangle',.28],[2,'sine',.12],[3.01,'sine',.06]].forEach(([m,ty,pk])=>{const o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=f0*m;env(a,g,t,pk,.008,1.4);o.connect(g);g.connect(MG);o.start(t);o.stop(t+1.5)})}catch(e){}};
 const boom=()=>{if(!snd)return;try{const a=ac(),t=a.currentTime+.02;const o=a.createOscillator(),og=a.createGain();o.type='sine';o.frequency.setValueAtTime(64,t);o.frequency.exponentialRampToValueAtTime(34,t+1.6);env(a,og,t,1,.02,1.8);o.connect(og);og.connect(MG);o.start(t);o.stop(t+1.9);
  const n=a.createBufferSource();n.buffer=noise(a);const f=a.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(120,t+1.2);const g=a.createGain();env(a,g,t,.8,.01,1.3);n.connect(f);f.connect(g);g.connect(MG);n.start(t);n.stop(t+1.4)}catch(e){}};
-const sb=document.getElementById('snd');const lab=()=>{sb.setAttribute('aria-pressed',snd);sb.title=snd?'Sound on':'Sound off'};lab();
-sb.addEventListener('click',()=>{snd=!snd;try{localStorage.setItem('snd',snd?'1':'0')}catch(e){}lab();if(snd){try{ac()}catch(e){}chime(784)}});
+const sb=document.getElementById('snd');if(sb){const lab=()=>{sb.setAttribute('aria-pressed',snd);sb.title=snd?'Sound on':'Sound off'};lab();
+sb.addEventListener('click',()=>{snd=!snd;try{localStorage.setItem('snd',snd?'1':'0')}catch(e){}lab();if(snd){try{ac()}catch(e){}chime(784)}});}
 const hue=h=>{const r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255,M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;if(!d)return 0;const H=M===r?((g-b)/d)%6:M===g?(b-r)/d+2:(r-g)/d+4;return Math.round(H*60+360)%360};
 const sparks=(cv,getR,hu,dur,done)=>{const x=cv.getContext('2d');if(!x){done&&done();return()=>{}}let P=[],raf=0;const t0=performance.now(),dp=devicePixelRatio||1,bx=cv.getBoundingClientRect();cv.width=bx.width*dp;cv.height=bx.height*dp;x.setTransform(dp,0,0,dp,0,0);
  const w=bx.width,h=bx.height,cx=w/2,cy=h/2;

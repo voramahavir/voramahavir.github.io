@@ -2,6 +2,16 @@
 
 Each theme is one folder here plus one page that loads it. The facts (`content/`) and the shared parts (`core/`) are the same for every theme; a theme decides how they look, sound and move.
 
+To start a new theme, copy `themes/starter/`. It is the smallest theme the core accepts: a manifest, one stylesheet and a page, with no art, sound, intro or 3D. Open `/themes/starter/` to see it.
+
+## What the core gives every theme
+
+- **Layout** (`core/core.css`): where everything sits: grids, columns, spacing, sizes, the nav, the timeline, the project stage, the brief dialog, the form. No colors or fonts.
+- **Sections** (`core/sections.js`, `core/saga.js`): skill cards, career span, timeline with every project, project briefs, featured projects, awards and certifications, nav highlighting, contact form.
+- **Shared text** (`core/page.js` with `content/site.js`): about paragraphs, motto, photo, facts, highlights, chess photos, posts, contact details, footer links and copyright, placed wherever the page puts `data-fill="<key>"`.
+- **The hunt** (`core/hunt.js`): six items hidden across the page. The core keeps score for the visit (per theme), marks items found, announces finds and wires up every `[data-hs]` button.
+- **Settings** (`core/core.js`): section slots and nav, old-link redirects, the Motion and Sound buttons when the page has them, `still()` and `snd`.
+
 ## What a theme provides
 
 **`theme.js`** defines `THEME`, loaded before `core/core.js`:
@@ -12,27 +22,36 @@ Each theme is one folder here plus one page that loads it. The facts (`content/`
 | `slots` | six entries, one per section in page order (about, skills, experience, projects, recognition, contact): `label` for the nav, `color` for the section accent, optional `was` for an old id that should still work |
 | `items` | the six hidden collectibles: `noun` (e.g. `stone`) and `names` |
 | `skills` | `order` (indices into `skills` in content/profile.js), and one `colors` and `roles` entry per skill |
-| `art` | filled in by the theme's scripts before `core/sections.js` runs: `skill(i)` returns the SVG for skill card i, `portal(color)` the SVG behind a featured project |
 
-**A global `sfx(name)`** that plays the theme's sound for an action. The core calls `sfx('portal')` when a featured project opens and `sfx('blip')` for project briefs and the early-career toggle. It may play nothing.
+**Its styles**: colors, fonts, borders, backgrounds, shadows and motion for the markup the core writes (`.panel`, `.door`, `.stage`, `.job`, `.phase`, `.mchip`, `.list`, `.post`, `#mfile`…) and for the hunt (`.hs`, `.whisper`). Each section carries `data-s="<slot>"`. Load the theme's CSS after `core/core.css`.
 
-**Its styles**: the core writes plain markup with class names (`.panel`, `.door`, `.stage`, `.job`, `.mchip`, `.list`…) and each section carries `data-s="<slot>"`. Everything visual comes from the theme's CSS.
+**Its page**: its own wording (headlines, hero, intro, footer note), the section ids, and the element ids the core fills: `links`, `skillgrid`, `span`, `jobs`, `stage`, `doors`, `awards`, `certs`, `f`. Optional: `credits`, `cdown`, `replay`, `mot`, `snd`, and hidden items 0, 4 and 5 as `<button class="hs" data-hs="N">` (the core places 1, 2 and 3 itself).
 
-**Everything else is optional**: intro, music, 3D hero, scroll backgrounds, section art, the hunt and its finale. The page works without them.
+## Optional parts
 
-## The page
+Leave any of these out and the page still works:
 
-The theme's page holds its own wording: headlines, hero text, intro, footer note. Keep the section ids and the element ids the core fills in (`links`, `skillgrid`, `span`, `jobs`, `stage`, `doors`, `awards`, `certs`, `f`, `credits`, `cdown`, `replay`). Load the scripts in this order:
+| Part | How the theme adds it |
+|---|---|
+| Skill card art, project portal art | `THEME.art.skill(i)` and `THEME.art.portal(color)` return SVG |
+| Sounds | `THEME.sfx(name, arg)`; the core asks for `portal` and `blip` |
+| Hunt dressing | `THEME.hunt`: `mark(j)`, `found(j, src, done)`, `progress(n)`, `all()`, `foundText(j, n)`, `word`, `wordReply` (see core/hunt.js) |
+| Intro, music, 3D hero, scroll worlds, section art, finale | the theme's own scripts |
+
+## Script order
 
 1. `content/*.js`
 2. `themes/<id>/theme.js`
-3. `core/core.js`
-4. the theme's sound, intro and art scripts (anything that sets `THEME.art` or defines `sfx`)
-5. `core/sections.js`, then `core/saga.js`
+3. `core/core.js`, then `core/page.js`
+4. the theme's scripts that set `THEME.art`, `THEME.sfx` or `THEME.hunt`
+5. `core/sections.js`, then `core/saga.js`, then `core/hunt.js`
 6. the rest of the theme's scripts
+
+`index.html` (Avengers) and `themes/starter/index.html` both follow it.
 
 ## Rules for every theme
 
 - Genre only: no film or book names, characters, logos, crests or lettering that copies a real brand.
 - Respect `still()` (reduced motion or the Motion button) and `snd` (sound off by default).
 - Load heavy 3D after the page has loaded, as `themes/avengers/js/vault.js` does, so the page stays fast.
+- A page other than the home page keeps `<link rel="canonical" href="https://voramahavir.github.io/">` so search engines treat it as the same site, and gets its own social card.
