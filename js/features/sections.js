@@ -1,7 +1,7 @@
 // Builds skills, the career span bar, project portals, recognition, nav highlights, credits and the contact form.
 // display order: AI and leadership, full-stack, DevOps, frontend, backend, databases (indices into skills)
 const SKO=[5,4,3,0,1,2];
-document.getElementById('skills').innerHTML=SKO.map(i=>[skills[i],i]).map(([[t,v,p],i])=>`<div class="panel" style="--c:${HC[i]}">${i===1?hsB(1,'top:10px;right:10px'):''}<div class="ph">${hero(i)}<div><h3>${t}</h3><span class="srole">${RN[i]}</span></div></div><div class="meter" role="img" aria-label="Proficiency ${v} of 100"><b style="width:${v}%"></b></div><p class="note" style="margin:-8px 0 14px">${p.length} tools and practices</p><div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+document.getElementById('skills').innerHTML=SKO.map(i=>[skills[i],i]).map(([[t,pr,p],i])=>`<div class="panel" style="--c:${HC[i]}">${i===1?hsB(1,'top:10px;right:10px'):''}<div class="ph">${hero(i)}<div><h3>${t}</h3><span class="srole">${RN[i]}</span></div></div><p class="proof">${pr}</p><p class="note" style="margin:0 0 12px">${p.length} tools and practices</p><div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
 // Months in each role, oldest first, from dates like "May 2026 – present" (both months counted).
 const MO={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};

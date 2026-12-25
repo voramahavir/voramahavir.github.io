@@ -1,12 +1,12 @@
 // Your skills, roles, career span and recognition. Edit the text here; the page builds itself from it.
-// skills: [area, level 0-100, tools]. jobs: [dates, role, company, highlights, current?] newest first.
+// skills: [area, one line of proof from real work, tools]. jobs: [dates, role, company, highlights, current?] newest first.
 const skills=[
- ["Frontend",96,["Next.js","React","Angular","TypeScript","JavaScript ES6+","RxJS","NgRx","HTML5","CSS3","WCAG 2.2"]],
- ["Backend",82,[".NET 8","ASP.NET Core","Node.js","Express.js","PHP CodeIgniter","REST APIs","WPF"]],
- ["Databases",72,["MySQL","MongoDB","SQL optimization","Database design","DotNetNuke"]],
- ["DevOps and tools",80,["Git","SVN","Azure","Azure DevOps","App Configuration","Application Insights","CI/CD pipelines","VS Code","Visual Studio"]],
- ["Full-stack and design",88,["Scalable web apps","Component design","Legacy modernization","Performance optimization","Application design"]],
- ["AI and leadership",90,["AI-assisted development","Claude Code","MCP","GenAI integration","LLM tooling","Agile/Scrum","Team mentoring","Code reviews","Risk management"]]];
+ ["Frontend","Own frontend architecture and standards for a Next.js, React and Azure booking website.",["Next.js","React","Angular","TypeScript","JavaScript ES6+","RxJS","NgRx","HTML5","CSS3","WCAG 2.2"]],
+ ["Backend","Drove a .NET 8 and WPF migration as Senior Technical Lead.",[".NET 8","ASP.NET Core","Node.js","Express.js","PHP CodeIgniter","REST APIs","WPF"]],
+ ["Databases","Delivered PHP CodeIgniter backends and DotNetNuke performance work.",["MySQL","MongoDB","SQL optimization","Database design","DotNetNuke"]],
+ ["DevOps and tools","Improved Application Insights telemetry and resolved critical dependency vulnerabilities flagged by CI audits.",["Git","SVN","Azure","Azure DevOps","App Configuration","Application Insights","CI/CD pipelines","VS Code","Visual Studio"]],
+ ["Full-stack and design","Led an Angular modernization to the latest LTS version.",["Scalable web apps","Component design","Legacy modernization","Performance optimization","Application design"]],
+ ["AI and leadership","Built an AI engineering system for 5–6 developers: shared standards, MCP links to Figma and Jira, and a Claude Code self-review hook.",["AI-assisted development","Claude Code","MCP","GenAI integration","LLM tooling","Agile/Scrum","Team mentoring","Code reviews","Risk management"]]];
 
 const jobs=[
  ["May 2026 – present","Solutions Architect","Coforge (formerly Encora Inc.), Ahmedabad",["Own frontend architecture and standards for a Next.js, React and Azure booking website.","Built an AI engineering system for 5–6 developers: shared standards, MCP links to Figma and Jira, and a self-review hook for Claude Code.","Removed 268 console calls across 145 files in one reviewed PR.","Led remediation of 70+ WCAG 2.2 AA issues and published an accessibility standard.","Improved Application Insights telemetry and resolved critical dependency vulnerabilities flagged by CI audits."],1],

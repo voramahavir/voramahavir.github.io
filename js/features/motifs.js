@@ -32,7 +32,7 @@ const seen=(el,cb,th=.25)=>{if(!el)return;if(!('IntersectionObserver' in window)
  const bolt=(x0,y0,x1,y1,dis,out)=>{if(dis<3){out.push([x0,y0,x1,y1]);return}const mx=(x0+x1)/2+(Math.random()-.5)*dis,my=(y0+y1)/2+(Math.random()-.5)*dis;bolt(x0,y0,mx,my,dis/2,out);bolt(mx,my,x1,y1,dis/2,out)};
  const strike=p=>{const cv=p.querySelector('.bolt');if(!cv||RM||cv._busy)return false;const x=cv.getContext&&cv.getContext('2d');if(!x)return false;
   const dp=Math.min(2,devicePixelRatio||1),w=p.clientWidth,h=p.clientHeight;if(!w||!h)return false;cv.width=w*dp;cv.height=h*dp;x.setTransform(dp,0,0,dp,0,0);cv._busy=1;p.classList.add('zap');
-  const meter=p.querySelector('.meter');const ty=meter?meter.offsetTop+3:h*.6;const segs=[];
+  const proof=p.querySelector('.proof');const ty=proof?proof.offsetTop+3:h*.6;const segs=[];
   for(let k=0;k<2;k++){const sx=w*(.15+Math.random()*.7),ex=w*(.1+Math.random()*.8);bolt(sx,0,ex,ty,Math.max(40,ty*.45),segs);
    for(let b=0;b<3;b++){const s=segs[Math.floor(Math.random()*segs.length)];bolt(s[2],s[3],s[2]+(Math.random()-.5)*90,s[3]+20+Math.random()*50,26,segs)}}
   const t0=performance.now(),D=520;
