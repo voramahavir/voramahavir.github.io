@@ -28,7 +28,7 @@ doors.addEventListener('click',e=>{const b=e.target.closest('.door');if(b)show(+
 doors.addEventListener('keydown',e=>{const c=+document.activeElement.id.slice(4);if(isNaN(c))return;let n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(c+1)%7;if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(c+6)%7;if(e.key==='Home')n=0;if(e.key==='End')n=6;if(n!==null){e.preventDefault();show(n);document.getElementById('door'+n).focus()}});
 show(0,true);
 
-const li=a=>a.map(([t,s])=>`<li><i></i><div>${t.replace(/&/g,'&amp;')}${s?`<small>${s}</small>`:''}</div></li>`).join('');
+const li=a=>a.map(([t,s,u])=>{const n=t.replace(/&/g,'&amp;');return `<li><i></i><div>${n}${s?`<small>${s}</small>`:''}</div>${u?`<a class="vfy" href="${u}" target="_blank" rel="noopener" aria-label="Verify ${n} (opens in a new tab)">Verify <span aria-hidden="true">↗</span></a>`:''}</li>`}).join('');
 document.getElementById('awards').innerHTML=li(awards);
 document.getElementById('certs').innerHTML=li(certs);
 
