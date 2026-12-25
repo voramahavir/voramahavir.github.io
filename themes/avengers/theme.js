@@ -11,7 +11,7 @@ const THEME={
   {label:'Projects',color:'#5cb8ff',was:'space'},
   {label:'Recognition',color:'#ff5a64',was:'reality'},
   {label:'Contact',color:'#ff9a3c',was:'soul'}],
- // The six things visitors collect, one hidden in each section.
+ // The six stones visitors collect, one hidden in each section (js/hunt.js); the core doesn't use them.
  items:{noun:'stone',names:['Mind','Power','Time','Space','Reality','Soul']},
  // Skill cards: display order (indices into skills in content/profile.js), and each skill's accent and role line.
  skills:{order:[5,4,3,0,1,2],

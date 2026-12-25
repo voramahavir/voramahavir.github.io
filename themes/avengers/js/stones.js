@@ -49,7 +49,7 @@ const restore=()=>{if(!snapping||restoring)return;restoring=true;clearTimeout(fa
 document.getElementById('trestore').addEventListener('click',restore);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&snapping)restore()});
 const SL=['About','Skills','Experience','Projects','Recognition','Contact'],SPOT=['beside the motto in About','on one of the Skills panels','at the present moment of the Experience timeline','inside the first project portal','in the heart of the accessibility shield','at the very end of the page'];
-const say=t=>HUNT.say(t); // the core's announcer (core/hunt.js)
+const say=t=>HUNT.say(t); // the hunt's announcer (hunt.js)
 const gaunt=document.createElement('button');gaunt.type='button';gaunt.className='gaunt';gaunt.hidden=true;gaunt.innerHTML=SC.map(c=>`<i style="background:${c}"></i>`).join('')+'<span>Snap</span>';gaunt.setAttribute('aria-label','Snap with all six stones');document.body.appendChild(gaunt);
 const navA=[...nav.querySelectorAll('a')];
 const mark=j=>{const gm=g.querySelectorAll('.gem')[j];if(gm)gm.classList.add('got');const ar=document.getElementById('arc'+j);if(ar)ar.setAttribute('opacity','1')};
@@ -57,7 +57,7 @@ const upd=()=>{const n=FOUND.size;hint.textContent=n===6?'All six stones found. 
 const fly=(src,j)=>{const t=navA[j]&&navA[j].querySelector('i');if(RM||!src||!t||!src.animate)return;const a=src.getBoundingClientRect(),b=t.getBoundingClientRect(),dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
  const d=document.createElement('i');d.className='flyst';d.style.cssText=`left:${a.left+a.width/2-7}px;top:${a.top+a.height/2-7}px;background:${SC[j]};box-shadow:0 0 18px ${SC[j]},0 0 4px #fff`;document.body.appendChild(d);
  d.animate([{transform:'rotate(45deg) scale(1.8)'},{transform:`translate(${dx*.45}px,${dy*.45-90}px) rotate(225deg) scale(1.3)`,offset:.5},{transform:`translate(${dx}px,${dy}px) rotate(405deg) scale(.6)`,opacity:.9}],{duration:950,easing:'cubic-bezier(.45,0,.2,1)'}).onfinish=()=>d.remove()};
-// The core runs the hunt (core/hunt.js); these hooks give it this theme's stones, flight, chime, hint and fanfare.
+// hunt.js runs the hunt; these hooks give it the stones' flight, chime, hint and fanfare.
 THEME.hunt={
  mark,
  found:(j,src,done)=>{fly(src,j);sfx('crystal',[523,587,659,784,880,988][j]*2);setTimeout(done,src&&!RM?900:0)},

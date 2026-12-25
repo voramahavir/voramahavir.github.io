@@ -39,14 +39,13 @@ core/core.js                  section slots and nav, old-link redirects, motion 
 core/page.js                  places the shared page text wherever a page asks for it (data-fill)
 core/sections.js              skills, career span, featured projects, recognition, nav highlights, contact form
 core/saga.js                  the career timeline, project briefs, the hero numbers
-core/hunt.js                  the six-item hunt: score, finds, announcements
 themes/README.md              what a theme must provide, and what it may add
 themes/starter/               the smallest working theme, to copy for a new one (/themes/starter/, not indexed)
 themes/avengers/index.html    the Avengers page (/themes/avengers/): markup, head tags, analytics
 themes/avengers/theme.js      the manifest: section labels and colors, stone names, skill order, accents and roles
 themes/avengers/css/*.css     how the page looks: base (colors, type, sections), effects, art (section motifs, comic panels)
-themes/avengers/js/*.js       sfx, music (title theme), intro, vault (3D hero room), art (skill figures, portals and their sparks),
-                              stones (ring, hunt dressing, snap), credits (stats readout, closing credits), light, motifs, sketches,
+themes/avengers/js/*.js       hunt (stone score, finds, announcements), sfx, music (title theme), intro, vault (3D hero room),
+                              art (skill figures, portals and their sparks, pinned stones), stones (ring, hunt dressing, snap), credits (stats readout, closing credits), light, motifs, sketches,
                               realm (3D scroll worlds), hyper (4D), finale
 ```
 The sections have neutral ids shared by every theme: `#about`, `#skills`, `#experience`, `#projects`, `#recognition`, `#contact`. Old links such as `#soul` still land on the right section.

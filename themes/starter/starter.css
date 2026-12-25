@@ -18,7 +18,7 @@ nav b{font-family:Georgia,serif;font-size:18px}
 .links{scrollbar-width:none}
 .links a{text-decoration:none;color:var(--mute);font-size:14px;border-radius:var(--r1)}
 .links a i{border-radius:50%;background:var(--k);opacity:.5}
-.links a.on{color:var(--ink)}.links a.on i,.links a.got i{opacity:1}
+.links a.on{color:var(--ink)}.links a.on i{opacity:1}
 /* one column: this hero has no art beside the text */
 .hero .in{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}
 .hero h1{font-size:clamp(44px,7vw,84px)}
@@ -57,10 +57,3 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}.fl a{t
 #mfile::backdrop{background:rgba(20,22,30,.45)}
 .mf .hd,.mf dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
 .mf .meta{color:var(--mute)}.mf .mnav button,.mf .mx{background:transparent;color:var(--ink);border:1px solid var(--line)}
-/* the hunt: hidden gems and the core's announcements */
-.hs{all:unset;display:inline-grid;place-items:center;width:28px;height:28px;cursor:pointer;vertical-align:middle;margin-left:6px}
-.hs::before{content:"";width:10px;height:10px;transform:rotate(45deg);background:var(--k)}
-.hs.found{cursor:default}.hs.found::before{opacity:.3}
-.hs-abs{position:absolute;z-index:3;margin:0}
-.whisper{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;padding:10px 16px;border-radius:var(--r2);background:var(--ink);color:var(--bg);font-size:14px}
-.whisper[hidden]{display:none}

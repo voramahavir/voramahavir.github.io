@@ -30,5 +30,7 @@ const sparks=(cv,getR,hu,dur,done)=>{const x=cv.getContext('2d');if(!x){done&&do
   if(k<1)raf=requestAnimationFrame(step);else{x.clearRect(0,0,w,h);done&&done()}};
  raf=requestAnimationFrame(step);return()=>{cancelAnimationFrame(raf);x.clearRect(0,0,w,h)}};
 
+// Three of the hidden stones sit on shared sections: the second skill card, the current role and the first project's portal.
+THEME.art.pin=(p,i)=>p==='skill'&&i===1?hsB(1,'top:10px;right:10px'):p==='now'?hsB(2,'left:-38px;top:-2px'):p==='project'&&i===0?hsB(3,'left:calc(50% - 14px);top:calc(50% - 14px)'):'';
 THEME.art.skill=hero;THEME.art.portal=w=>gate(w)+'<canvas class="gsp" aria-hidden="true"></canvas>';
 THEME.fx=Object.assign(THEME.fx||{},{project:(stage,w)=>{if(RM)return;sparks(stage.querySelector('.gsp'),(q,cw)=>(q<.55?ease(q/.55):1)*cw*.21,hue(w),900);play('portal')}});

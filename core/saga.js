@@ -1,5 +1,5 @@
 // The career timeline with every project, project briefs and the hero profile summary.
-const jobH=([w,r,o,b,now])=>`<div class="job${now?' now':''}">${now?hsB(2,'left:-38px;top:-2px'):''}<div class="when">${w}</div><h3>${r}</h3><div class="org">${o}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+const jobH=([w,r,o,b,now])=>`<div class="job${now?' now':''}">${now?THEME.art.pin('now',0):''}<div class="when">${w}</div><h3>${r}</h3><div class="org">${o}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fd=v=>{if(!v)return 'present';const [y,mo]=v.split('-');return mo?`${MN[+mo-1]} ${y}`:y};
 const dur=(a,b)=>{if(!a.includes('-')||(b&&!b.includes('-')))return '';const [y1,m1]=a.split('-').map(Number),e=b?b.split('-').map(Number):[new Date().getFullYear(),new Date().getMonth()+1];const n=(e[0]-y1)*12+(e[1]-m1)||1;const y=Math.floor(n/12),m=n%12;return [y?`${y} year${y>1?'s':''}`:'',m?`${m} month${m>1?'s':''}`:''].filter(Boolean).join(' ')};

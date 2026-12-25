@@ -1,4 +1,4 @@
-// Shared by every theme: the section slots and nav, motion and sound settings, found items and a small sound kit (ac, env, noise, chime).
+// Shared by every theme: the section slots and nav, motion and sound settings and a small sound kit (ac, env, noise, chime).
 // Load the theme's theme.js (THEME) before this file.
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease=t=>1-(1-t)**3;
@@ -19,14 +19,11 @@ nav.innerHTML=SLOTS.map((id,i)=>`<a href="#${id}" style="--k:${THEME.slots[i].co
  const fix=()=>{const id=was[location.hash.slice(1)];if(!id)return;history.replaceState(null,'','#'+id);const el=document.getElementById(id);if(el)el.scrollIntoView()};
  fix();addEventListener('hashchange',fix)}
 // Optional theme parts: a theme may leave any of these out and the page still works.
-THEME.art=Object.assign({skill:()=>'',portal:()=>''},THEME.art);
+// THEME.art.pin(place,i) may pin a small extra on a skill card ('skill', i), the current role ('now') or a featured project ('project', i).
+THEME.art=Object.assign({skill:()=>'',portal:()=>'',pin:()=>''},THEME.art);
 const play=(name,arg)=>{try{if(THEME.sfx)THEME.sfx(name,arg)}catch(e){}};
 // Theme moments: core calls fx(name,...) at a few points (fx('project',stage,accent) when a project opens); THEME.fx may answer any of them.
 const fx=(name,...a)=>{try{const f=THEME.fx&&THEME.fx[name];if(f)f(...a)}catch(e){}};
-// The hunt: which of the six hidden items the visitor has found this visit. Each theme keeps its own score.
-const FOUND=new Set(),FOUND_KEY='found:'+THEME.id;
-try{(sessionStorage.getItem(FOUND_KEY)||'').split('').forEach(c=>{if(/[0-5]/.test(c))FOUND.add(+c)})}catch(e){}
-const hsB=(j,pos)=>{const f=FOUND.has(j);return `<button class="hs hs-abs${f?' found':''}" type="button" data-hs="${j}" style="--k:${THEME.slots[j].color};${pos}" aria-label="${f?`${THEME.items.names[j]} ${THEME.items.noun} found`:`Hidden ${THEME.items.names[j]} ${THEME.items.noun}`}"${f?' disabled':''}></button>`};
 let AC=null,MG=null,NB=null,snd=false;
 try{snd=localStorage.getItem('snd')==='1'}catch(e){}
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
