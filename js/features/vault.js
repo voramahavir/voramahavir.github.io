@@ -88,12 +88,12 @@ void main(){
     float r=length(pos.xz); // a glowing inlay on the plinth top, in the room's current colour
     if(pos.y>.97)e=smoothstep(.03,.008,abs(r-.52))*(.8+.2*sin(T*2.));}
    float o=ao(pos,n);
-   vec3 acc=vec3(.004,.005,.012)*alb*(.5+.5*n.y)*o;
+   vec3 acc=vec3(.03,.032,.05)*(.5+.5*n.y)*o;
    for(int i=0;i<7;i++){
     vec3 P,c;float I;light(i,P,c,I);if(I<.002)continue;
     vec3 L=P-pos;float d2=dot(L,L);vec3 l=L*inversesqrt(d2);
     float ndl=max(dot(n,l),0.);if(ndl<=0.)continue;
-    float att=I*1.1/(d2+.08);if(att*ndl<.015)continue;
+    float att=I*1.6/(d2+.08);if(att*ndl<.015)continue;
     float sh=i<6?shadow(pos+n*.01,l,sqrt(d2)-.16):1.;
     acc+=c*att*ndl*sh*(alb+pow(max(dot(n,normalize(l+v)),0.),gl)*sp);}
    // the spotlight from above
@@ -126,7 +126,7 @@ void main(){
  col=1.-exp(-col*1.1);
  col=pow(col,vec3(.4545));
  // film grade: crushed blacks, teal shadows, warm highlights
- {float l=dot(col,vec3(.299,.587,.114));col=max(col-.018,0.)*1.04;col*=mix(vec3(.88,1.,1.07),vec3(1.07,1.,.9),smoothstep(.08,.7,l));}
+ {float l=dot(col,vec3(.299,.587,.114));col=max(col-.008,0.)*1.02;col*=mix(vec3(.88,1.,1.07),vec3(1.07,1.,.9),smoothstep(.08,.7,l));}
  vec2 u=gl_FragCoord.xy/R;col*=.55+.45*pow(16.*u.x*u.y*(1.-u.x)*(1.-u.y),.2);
  col+=(h21(gl_FragCoord.xy+fract(T))-.5)/255.;
  gl_FragColor=vec4(col,1.);}`;
@@ -206,7 +206,7 @@ void main(){
   for(let i=0;i<6;i++){LI[i]=ease(LI[i],(snap?.04:hover<0?1:(i===hover?2.6:.22))*lit(i+1));PLv[i]*=Math.pow(.02,dt);if(PLv[i]>.01)moving=true;FDv[i]=ease(FDv[i],FOUND.has(i)?1:0)}
   CI=ease(CI,(snap?.03:hover<0?1:.35)*lit(7));SIv=ease(SIv,(snap?.06:hover<0?1:.75)*lit(0));snapV=ease(snapV,snap?1:0);
   let sw=0;TNv.fill(0);for(let i=0;i<6;i++){for(let j=0;j<3;j++)TNv[j]+=LC[i*3+j]*LI[i];sw+=LI[i]}for(let j=0;j<3;j++)TNv[j]=sw>.01?TNv[j]/sw:.3;
-  const c=hover>=0?SC[hover]:'';if(c!==shownC){top.style.setProperty('--c',c||null);shownC=c}
+  const c=hover>=0?SC[hover]:'';if(c!==shownC){top.style.setProperty('--c',c||null);top.style.setProperty('--hc',c||null);top.classList.toggle('tint',!!c);shownC=c}
   fit();
   gl.uniform2f(U.R,W,H);gl.uniform1f(U.T,T);gl.uniform1f(U.SNAP,snapV);gl.uniform1f(U.CI,CI);gl.uniform1f(U.Z,zoom);gl.uniform1f(U.SI,SIv);
   let hc=0;try{hc=HYPER?1:0}catch(e){}gl.uniform1f(U.HC,hc);gl.uniform2f(U.M,mx,my);gl.uniform2f(U.OFF,off[0],off[1]);

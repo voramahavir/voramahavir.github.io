@@ -149,7 +149,7 @@ html.hyper .hint4{display:none}
 #intro.rm .ibox{bottom:auto;top:50%;transform:translateY(-50%)}
 
 /* the vault: the hero's 3D room (js/features/vault.js). It replaces the sky, beam and flat ring art. */
-#vault{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;--vf:78%;-webkit-mask-image:linear-gradient(#000 var(--vf),transparent calc(var(--vf) + 22%));mask-image:linear-gradient(#000 var(--vf),transparent calc(var(--vf) + 22%))}
+#vault{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;--vf:88%;-webkit-mask-image:linear-gradient(#000 var(--vf),transparent 100%);mask-image:linear-gradient(#000 var(--vf),transparent 100%)}
 /* phones: the room shows only as a band around the ring, below the name and buttons */
 @media(max-width:860px){#vault{--vt:0px;-webkit-mask-image:linear-gradient(transparent calc(var(--vt) - 90px),#000 var(--vt),#000 var(--vf),transparent calc(var(--vf) + 120px));mask-image:linear-gradient(transparent calc(var(--vt) - 90px),#000 var(--vt),#000 var(--vf),transparent calc(var(--vf) + 120px))}}
 html.vault .sky,html.vault .beam,html.vault #ring .dash,html.vault #gems{display:none}

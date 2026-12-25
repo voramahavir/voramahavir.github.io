@@ -200,3 +200,11 @@ input:focus,textarea:focus{outline:0;border-color:var(--soul);box-shadow:0 0 0 3
 .tl .more small{font-size:14px;font-weight:500;color:var(--mute)}
 .tl .more:hover{border-style:solid;background:color-mix(in srgb,var(--time) 8%,transparent)}
 .tl .more:focus-visible{outline:2px solid var(--time);outline-offset:3px}
+
+/* hero: the room shows down to the lit pedestal, and the page takes the colour of the stone being pointed at */
+@media(min-width:861px){.ring{max-width:440px;align-self:start;margin-top:10px}.ring .hint{margin-inline:-90px}}
+.hero .btn.p,.hero .dossier,.hero .dh span:first-child{transition:background-color .4s,border-color .4s,color .4s,box-shadow .4s}
+.hero.tint .btn.p{background:var(--hc);border-color:var(--hc);box-shadow:0 0 24px color-mix(in srgb,var(--hc) 45%,transparent)}
+.hero.tint .dossier{border-color:color-mix(in srgb,var(--hc) 55%,var(--line))}
+.hero.tint .dh span:first-child{color:var(--hc)}
+@media(prefers-reduced-motion:reduce){.hero .btn.p,.hero .dossier,.hero .dh span:first-child{transition:none}}
