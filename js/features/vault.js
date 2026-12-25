@@ -93,7 +93,7 @@ void main(){
     vec3 P,c;float I;light(i,P,c,I);if(I<.002)continue;
     vec3 L=P-pos;float d2=dot(L,L);vec3 l=L*inversesqrt(d2);
     float ndl=max(dot(n,l),0.);if(ndl<=0.)continue;
-    float att=I*1.5/(d2+.08);if(att*ndl<.015)continue;
+    float att=I*1.1/(d2+.08);if(att*ndl<.015)continue;
     float sh=i<6?shadow(pos+n*.01,l,sqrt(d2)-.16):1.;
     acc+=c*att*ndl*sh*(alb+pow(max(dot(n,normalize(l+v)),0.),gl)*sp);}
    // the spotlight from above
@@ -109,9 +109,9 @@ void main(){
  }
  // smooth stone edges: blend in a stone's glow where the ray only grazed it
  if(sid>=0.&&!(hit&&m>=10.)&&st<tm){float pix=1.3*Z/(R.y*${FL});float cov=1.-smoothstep(0.,pix,sm);
-  if(cov>0.){vec3 P,c;float I;light(int(sid+.5),P,c,I);vec3 ec=sid>5.5?mix(TN,vec3(1.),.5)*CI:c*min(I,1.25)*2.4;col=mix(col,ec,cov*.8);}}
+  if(cov>0.){vec3 P,c;float I;light(int(sid+.5),P,c,I);vec3 ec=sid>5.5?mix(TN,vec3(1.),.5)*CI:c*min(I,1.25)*1.6;col=mix(col,ec,cov*.8);}}
  // light in the air: haze and halos around each stone
- for(int i=0;i<7;i++){vec3 P,c;float I;light(i,P,c,I);col+=c*I*(scatter(ro,rd,P,tm)*.0012+halo(ro,rd,P,tm)*.4);}
+ for(int i=0;i<7;i++){vec3 P,c;float I;light(i,P,c,I);col+=c*I*(scatter(ro,rd,P,tm)*.0007+halo(ro,rd,P,tm)*.22);}
  // the spotlight's beam and the dust drifting through it
  float vol=0.,tv=min(tm,12.),j=h21(gl_FragCoord.xy+fract(T*7.));
  for(int i=0;i<12;i++){vec3 q=ro+rd*((float(i)+j)/12.*tv);vol+=cone(q)*smoothstep(0.,1.2,q.y);}
@@ -121,7 +121,7 @@ void main(){
  col+=SCOL*SI*(vol*.028+mote*min(vol,1.)*.4);
  // film lens: a thin horizontal anamorphic streak through each lit stone, cooled toward blue
  for(int i=0;i<7;i++){vec3 P,c;float I;light(i,P,c,I);vec3 d=P-ro;float z=dot(d,cw);if(z<.1||I<.02)continue;
-  vec2 dp=p-vec2(dot(d,cu),dot(d,cv))/z*${FL};col+=mix(c,vec3(.35,.6,1.),.45)*min(I,1.25)*exp(-abs(dp.y)*140.)*exp(-abs(dp.x)*2.6)*.11;}
+  vec2 dp=p-vec2(dot(d,cu),dot(d,cv))/z*${FL};col+=mix(c,vec3(.35,.6,1.),.45)*min(I,1.25)*exp(-abs(dp.y)*140.)*exp(-abs(dp.x)*2.6)*.055;}
  float g=dot(col,vec3(.299,.587,.114));col=mix(col,vec3(g)*.6,SNAP*.9);
  col=1.-exp(-col*1.1);
  col=pow(col,vec3(.4545));
