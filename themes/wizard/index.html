@@ -16,14 +16,28 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="/themes/wizard/wizard.css">
+<script>try{if(sessionStorage.getItem('intro')==='1')document.documentElement.classList.add('seen')}catch(e){}</script>
+<noscript><style>#intro{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div id="intro" role="dialog" aria-modal="true" aria-label="Intro">
+  <canvas id="ic" aria-hidden="true"></canvas>
+  <div class="ibox">
+    <div class="tome" aria-hidden="true">
+      <div class="leaf"></div><div class="leaf l2"></div>
+      <div class="lid"><div class="cover"><i class="orn"></i><b>Mahavir Vora</b><small>Solutions Architect</small><i class="orn"></i></div><div class="endp"></div></div>
+    </div>
+    <p class="isub">Solutions Architect · Frontend · AI-assisted engineering</p>
+    <div class="ibtns" id="ibtns"><button id="ienter" type="button">Open with sound</button><button id="iquiet" type="button">Open quietly</button></div>
+    <button id="skip" type="button">Skip intro</button>
+  </div>
+</div>
 <nav aria-label="Sections">
   <div class="in">
     <b>Mahavir Vora</b>
     <div class="links" id="links"></div>
-    <button class="mot" id="mot" type="button" aria-pressed="true" aria-label="Motion" title="Motion on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c2.5-5 5.5-5 8 0s5.5 5 8 0"/><path d="M4 17c2.5-5 5.5-5 8 0s5.5 5 8 0" opacity=".45"/><path class="x" d="M3 21 21 3"/></svg></button>
+    <span class="tgl"><button id="mot" type="button" aria-pressed="true" aria-label="Motion" title="Motion on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c2.5-5 5.5-5 8 0s5.5 5 8 0"/><path d="M4 17c2.5-5 5.5-5 8 0s5.5 5 8 0" opacity=".45"/><path class="x" d="M3 21 21 3"/></svg></button><button id="snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M3 21 21 3"/></svg></button></span>
   </div>
 </nav>
 
@@ -146,8 +160,10 @@
 <script defer src="/themes/wizard/theme.js"></script>
 <script defer src="/core/core.js"></script>
 <script defer src="/core/page.js"></script>
+<script defer src="/themes/wizard/js/sfx.js"></script>
 <script defer src="/core/sections.js"></script>
 <script defer src="/core/saga.js"></script>
+<script defer src="/themes/wizard/js/intro.js"></script>
 <script defer src="/themes/wizard/js/library.js"></script>
 </body>
 </html>

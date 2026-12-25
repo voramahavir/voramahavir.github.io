@@ -183,5 +183,8 @@ void main(){
   addEventListener('calmchange',kick);
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();on=false;document.documentElement.classList.remove('lib')});
   kick()};
- if(document.readyState==='complete')setTimeout(begin,0);else addEventListener('load',()=>setTimeout(begin,0),{once:true});
+ // Creating the context can take a moment on a slow phone, so it waits for the page to load and, on a first
+ // visit, for the intro (which covers the hero) to start fading.
+ const ready=()=>{const ii=document.getElementById('intro');if(ii&&!ii.classList.contains('out')){setTimeout(ready,150);return}begin()};
+ if(document.readyState==='complete')setTimeout(ready,0);else addEventListener('load',()=>setTimeout(ready,0),{once:true});
 })();

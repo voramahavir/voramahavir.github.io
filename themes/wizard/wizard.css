@@ -36,12 +36,14 @@ nav b{font:700 17px var(--cap);letter-spacing:.06em;color:var(--gold)}
 .links a{text-decoration:none;color:var(--mute);font:500 17px var(--serif);border-radius:var(--r1)}
 .links a i{width:7px!important;height:7px!important;border-radius:1px;transform:rotate(45deg);background:var(--k);opacity:.45}
 .links a:hover,.links a.on{color:var(--ink)}.links a.on i{opacity:1;box-shadow:0 0 8px var(--k)}
-/* the Motion button: pauses the hero scene and other ambient motion */
-nav .mot{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:var(--r1)}
-nav .mot:hover{color:var(--ink);border-color:var(--gold)}
-nav .mot[aria-pressed=true]{color:var(--gold)}
-nav .mot svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-nav .mot .x{display:none}nav .mot[aria-pressed=false] .x{display:inline}
+/* the Motion and Sound buttons: Motion pauses the hero scene; Sound is off until turned on */
+nav .tgl{flex:none;display:flex;border:1px solid var(--line);border-radius:var(--r1);overflow:hidden}
+nav .tgl button{display:grid;place-items:center;width:44px;height:44px;padding:0;background:transparent;color:var(--mute);border:0;border-radius:0}
+nav .tgl button+button{border-left:1px solid var(--line)}
+nav .tgl button:hover{color:var(--ink);background:var(--s2)}
+nav .tgl button[aria-pressed=true]{color:var(--gold)}
+nav .tgl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav .tgl .x{display:none}nav .tgl [aria-pressed=false] .x{display:inline}nav .tgl [aria-pressed=false] .w{display:none}
 /* Hero: text on the left, the library scene (js/library.js) fills the band behind it, its open book
    sitting in .scene on the right. A dark wash keeps the text readable over the candles. */
 .hero{position:relative;overflow:hidden;isolation:isolate}
@@ -105,3 +107,37 @@ footer>span:last-child{flex:1 0 100%;font-size:15px;font-style:italic}
 .mf .hd,.mf dt{font:700 12px var(--cap);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
 .mf .meta{color:var(--mute);font-style:italic}.mf .mnav button,.mf .mx{background:transparent;color:var(--ink);border:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* The intro (js/intro.js): a closed book with the name on its cover, opening into the page */
+#intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:radial-gradient(60% 50% at 50% 42%,#1f1a38,#07080f 75%);transition:opacity .75s ease}
+html.seen #intro{display:none}
+#intro.out{opacity:0;pointer-events:none}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#intro [hidden]{display:none!important}
+body.intro{overflow:hidden}
+.ibox{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px;text-align:center}
+.tome{position:relative;width:min(58vw,250px);aspect-ratio:3/4;perspective:1400px}
+.tome .leaf{position:absolute;inset:5px 5px 5px 12px;border-radius:2px 6px 6px 2px;background:linear-gradient(90deg,#cbb98f,#f3e7c8 14%,#ecdcb5);box-shadow:inset -3px 0 0 #cdb98c,inset 0 -3px 0 #d9c69c}
+.tome .l2{inset:9px 9px 9px 16px}
+.tome::after{content:"";position:absolute;inset:-35%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,220,150,.7),rgba(255,200,120,.18) 55%,transparent);opacity:0;transform:scale(.6);transition:opacity 1.1s ease,transform 1.4s cubic-bezier(.5,0,.2,1)}
+/* the lid turns on its spine: the cover on the outside, a marbled endpaper inside */
+.tome .lid{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;transform-origin:left center;transition:transform 1.5s cubic-bezier(.62,.04,.24,1)}
+.tome .endp{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;border-radius:8px 3px 3px 8px;background:radial-gradient(80% 60% at 40% 40%,#3b2a4e,#1d1530 70%);box-shadow:inset 0 0 0 10px #2a0d0b,inset 0 0 0 11px #8a6a2e}
+.tome .cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 18px;backface-visibility:hidden;
+ border-radius:3px 8px 8px 3px;background:radial-gradient(120% 90% at 30% 18%,#5b201b,#2a0d0b 72%);border:1px solid #6b3a1f;
+ box-shadow:0 30px 70px rgba(0,0,0,.65),inset 0 0 0 10px #2a0d0b,inset 0 0 0 11px #c9a24e,inset 0 0 0 14px #2a0d0b,inset 0 0 0 15px #8a6a2e}
+.cover b{font:700 clamp(24px,6.6vw,32px)/1.1 var(--cap);letter-spacing:.04em;color:#ecca78;text-shadow:0 1px 0 #000}
+.cover small{font:600 11px var(--cap);letter-spacing:.2em;text-transform:uppercase;color:#d2ae5c}
+.cover .orn{display:block;width:62%;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 12'%3E%3Cpath d='M0 6h56M76 6h56' stroke='%23c9a24e' stroke-width='1'/%3E%3Cpath d='M66 1l5 5-5 5-5-5z' fill='%23c9a24e'/%3E%3C/svg%3E") center/contain no-repeat}
+#intro.open .lid{transform:rotateY(-168deg)}
+#intro.open .tome::after{opacity:1;transform:scale(1)}
+#intro.glow .tome::after{transform:scale(7)}
+.isub{margin:0;font-size:18px;font-style:italic;color:var(--mute)}
+.ibtns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.ibtns button,#skip{min-height:44px;padding:0 20px}
+#iquiet{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+#iquiet:hover{border-color:var(--gold)}
+#skip{background:transparent;color:var(--mute);font:500 16px var(--serif);letter-spacing:0;text-decoration:underline;text-underline-offset:3px}
+#skip:hover{color:var(--ink)}
+#intro.open .isub,#intro.open #skip{opacity:0;transition:opacity .4s}
+@media(prefers-reduced-motion:reduce){.tome .lid,.tome::after{transition:none}}
