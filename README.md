@@ -45,7 +45,7 @@ To add a project brief, edit `js/data/missions.js` and add an entry to `BRIEF`, 
 
 ```js
 const BRIEF={
-  "KOA": {challenge:"...", team:"...", approach:"...", outcome:"...", stack:"Angular, .NET 8"},
+  "Project name": {challenge:"...", team:"...", approach:"...", outcome:"...", stack:"Angular, .NET 8"},
 };
 ```
 
