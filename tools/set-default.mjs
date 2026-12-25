@@ -21,13 +21,16 @@ const current=()=>{if(!existsSync(home))return null;const m=readFileSync(home,'u
 
 const fail=m=>{console.error(m);process.exit(1)};
 // The home page is the theme's page with one note after the doctype saying where it came from.
+const SITE='https://voramahavir.github.io/';
 const build=t=>{const src=readFileSync(page(t),'utf8');const i=src.indexOf('\n')+1;
  if(!/^<!DOCTYPE html>/i.test(src))fail(`themes/${t}/index.html must start with <!DOCTYPE html>`);
  if(/<meta name="robots" content="[^"]*noindex/i.test(src))fail(`themes/${t}/index.html tells search engines to skip it (noindex). Remove that before making it the home page`);
  if(/(?:href|src)="(?!https?:|mailto:|#|\/|data:)/.test(src))fail(`themes/${t}/index.html has a relative link; use paths from the site root (/core/…) so it works at / too`);
  return src.slice(0,i)+`<!-- Home page: the "${t}" theme. Made from themes/${t}/index.html by tools/set-default.mjs. Edit that file, then run: node tools/set-default.mjs --sync -->\n`+
   // a visitor who picked another theme in the footer switcher goes back to it
-  `<script>try{var t=localStorage.getItem('theme');if(t&&t!=='${t}'&&/^[a-z-]+$/.test(t))location.replace('/themes/'+t+'/'+location.hash)}catch(e){}</script>\n`+src.slice(i)};
+  `<script>try{var t=localStorage.getItem('theme');if(t&&t!=='${t}'&&/^[a-z-]+$/.test(t))location.replace('/themes/'+t+'/'+location.hash)}catch(e){}</script>\n`+
+  // the home copy names the site root as its address, whichever theme it shows
+  src.slice(i).replace(/(<link rel="canonical" href=")[^"]*/,'$1'+SITE).replace(/(<meta property="og:url" content=")[^"]*/,'$1'+SITE)};
 
 const arg=process.argv[2];
 if(!arg){console.log(`Default theme: ${current()||'(none)'}\nThemes: ${themes.join(', ')}`);process.exit(0)}
