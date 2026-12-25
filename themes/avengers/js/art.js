@@ -18,4 +18,17 @@ const gate=w=>`<svg viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradie
 <circle cx="150" cy="150" r="84" fill="none" stroke="${w}" stroke-width="3"/>
 <circle cx="150" cy="150" r="80" fill="#06070c"/>
 <circle cx="150" cy="150" r="80" fill="${w}" opacity=".08"/></svg>`;
-THEME.art.skill=hero;THEME.art.portal=gate;
+// Opening a project: a ring of sparks spins up around the portal, with the portal sound.
+const hue=h=>{const r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255,M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;if(!d)return 0;const H=M===r?((g-b)/d)%6:M===g?(b-r)/d+2:(r-g)/d+4;return Math.round(H*60+360)%360};
+const sparks=(cv,getR,hu,dur,done)=>{const x=cv.getContext('2d');if(!x){done&&done();return()=>{}}let P=[],raf=0;const t0=performance.now(),dp=devicePixelRatio||1,bx=cv.getBoundingClientRect();cv.width=bx.width*dp;cv.height=bx.height*dp;x.setTransform(dp,0,0,dp,0,0);
+ const w=bx.width,h=bx.height,cx=w/2,cy=h/2;
+ const step=now=>{const k=Math.min(1,(now-t0)/dur),R=getR(k,w,h);x.clearRect(0,0,w,h);x.globalCompositeOperation='lighter';
+  if(R>2)for(let j=0;j<36;j++){const a=Math.random()*6.283,sp=2+Math.random()*3;P.push({x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),vx:-Math.sin(a)*sp+Math.cos(a)*(Math.random()-.5),vy:Math.cos(a)*sp+Math.sin(a)*(Math.random()-.5),l:1})}
+  P=P.filter(p=>(p.l-=.04)>0);x.lineWidth=1.6;
+  for(const p of P){x.strokeStyle=`hsla(${hu},100%,${50+p.l*35}%,${p.l})`;x.beginPath();x.moveTo(p.x,p.y);p.x+=p.vx;p.y+=p.vy;p.vy+=.06;x.lineTo(p.x,p.y);x.stroke()}
+  if(R>2){x.strokeStyle=`hsla(${hu},100%,62%,.85)`;x.lineWidth=3;x.beginPath();x.arc(cx,cy,R,0,6.283);x.stroke()}
+  if(k<1)raf=requestAnimationFrame(step);else{x.clearRect(0,0,w,h);done&&done()}};
+ raf=requestAnimationFrame(step);return()=>{cancelAnimationFrame(raf);x.clearRect(0,0,w,h)}};
+
+THEME.art.skill=hero;THEME.art.portal=w=>gate(w)+'<canvas class="gsp" aria-hidden="true"></canvas>';
+THEME.fx=Object.assign(THEME.fx||{},{project:(stage,w)=>{if(RM)return;sparks(stage.querySelector('.gsp'),(q,cw)=>(q<.55?ease(q/.55):1)*cw*.21,hue(w),900);play('portal')}});

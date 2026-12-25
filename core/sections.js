@@ -1,4 +1,4 @@
-// Builds skills, the career span bar, project portals, recognition, nav highlights, credits and the contact form.
+// Builds skills, the career span bar, featured projects, recognition, nav highlights and the contact form.
 // Theme parts come from THEME: skill order, accents and role lines, and the artwork in THEME.art.
 const SK=THEME.skills;
 document.getElementById('skillgrid').innerHTML=SK.order.map(i=>[skills[i],i]).map(([[t,pr,p],i])=>`<div class="panel" style="--c:${SK.colors[i]}">${i===1?hsB(1,'top:10px;right:10px'):''}<div class="ph">${THEME.art.skill(i)}<div><h3>${t}</h3><span class="srole">${SK.roles[i]}</span></div></div><p class="proof">${pr}</p><p class="note" style="margin:0 0 12px">${p.length} tools and practices</p><div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
@@ -12,11 +12,12 @@ const tot=months.reduce((a,b)=>a+b,0);
 
 const stage=document.getElementById('stage'),doors=document.getElementById('doors');
 doors.innerHTML=files.map(([k,t,d,p,w],i)=>`<button class="door" role="tab" id="door${i}" style="--w:${w}" aria-selected="${i?'false':'true'}" aria-controls="stage"><i></i><span>${t}<small>${k}</small></span></button>`).join('');
-const show=(i,quiet)=>{const [k,t,d,p,w,big]=files[i];
+const show=(i,quiet)=>{const [k,t,d,p,w,big]=files[i],art=THEME.art.portal(w),hs=pos=>i===0?hsB(3,pos):'';
  stage.style.setProperty('--w',w);
- stage.innerHTML=`<div><div class="hd">Project ${i+1} of ${files.length} · ${k}</div><h3>${t}</h3><p>${d}</p>${big?`<div class="big">${big.map(([n,l])=>`<div>${n}<small>${l}</small></div>`).join('')}</div>`:''}<div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="gate">${THEME.art.portal(w)}<canvas class="gsp" aria-hidden="true"></canvas>${i===0?hsB(3,'left:calc(50% - 14px);top:calc(50% - 14px)'):''}</div>`;
+ stage.innerHTML=`<div><div class="hd">Project ${i+1} of ${files.length} · ${k}</div><h3>${t}</h3><p>${d}</p>${big?`<div class="big">${big.map(([n,l])=>`<div>${n}<small>${l}</small></div>`).join('')}</div>`:''}<div class="pills">${p.map(x=>`<span>${x}</span>`).join('')}</div></div>${art?`<div class="gate">${art}${hs('left:calc(50% - 14px);top:calc(50% - 14px)')}</div>`:hs('right:18px;top:18px')}`;
+ stage.classList.toggle('noart',!art);
  doors.querySelectorAll('.door').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
- if(!quiet&&!RM){sparks(stage.querySelector('.gsp'),(q,cw)=>(q<.55?ease(q/.55):1)*cw*.21,hue(w),900);play('portal')}};
+ if(!quiet)fx('project',stage,w)};
 doors.addEventListener('click',e=>{const b=e.target.closest('.door');if(b)show(+b.id.slice(4))});
 doors.addEventListener('keydown',e=>{const c=+document.activeElement.id.slice(4);if(isNaN(c))return;let n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(c+1)%files.length;if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(c+files.length-1)%files.length;if(e.key==='Home')n=0;if(e.key==='End')n=files.length-1;if(n!==null){e.preventDefault();show(n);document.getElementById('door'+n).focus()}});
 show(0,true);
@@ -35,10 +36,6 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){li
 SLOTS.forEach(id=>io.observe(document.getElementById(id)));
 const lio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('lit');lio.unobserve(e.target)}},{threshold:.25});
 SLOTS.forEach(id=>lio.observe(document.getElementById(id)));
-{const cr=document.getElementById('credits'),cd=document.getElementById('cdown');if(cr&&cd){
- cd.textContent='Designed, written and built by Mahavir Vora.';
- let ct=0;const cio=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){ct=setTimeout(()=>{cr.classList.add('roll');cio.disconnect()},RM?0:1100)}else clearTimeout(ct)}},{threshold:.4});cio.observe(cr);
- const rp=document.getElementById('replay');if(rp)rp.addEventListener('click',()=>{try{sessionStorage.removeItem('intro')}catch(e){}scrollTo(0,0);location.reload()})}}
 
 document.getElementById('f').addEventListener('submit',async e=>{
  e.preventDefault();

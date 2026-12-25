@@ -73,4 +73,9 @@ const sfx=(name,arg)=>{if(!snd)return;let a;try{a=ac()}catch(e){return}
  // Before the first click or key press the browser keeps audio paused; skip rather than let sounds pile up and play at once later.
  if(a.state==='suspended'&&!(navigator.userActivation&&navigator.userActivation.isActive))return;const now=a.currentTime;if(SFXLAST[name]&&now-SFXLAST[name]<(SFXGAP[name]||.3))return;SFXLAST[name]=now;
  try{const t=now+.02,buf=SFXBUF[name];if(buf){const s=a.createBufferSource();s.buffer=buf;s.connect(sfxOut(a,{rv:.15,vol:1}));s.start(t)}else if(SYNTH[name])SYNTH[name](a,t,arg)}catch(e){}};
+// The intro's pull-through whoosh.
+const whoosh=(d=1.6)=>{if(!snd)return;try{const a=ac(),t=a.currentTime+.02;
+ const n=a.createBufferSource();n.buffer=noise(a);const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(250,t);f.frequency.exponentialRampToValueAtTime(3200,t+d*.75);const g=a.createGain();env(a,g,t,.9,d*.35,d);n.connect(f);f.connect(g);g.connect(MG);n.start(t);n.stop(t+d+.05);
+ const o=a.createOscillator(),og=a.createGain();o.type='sine';o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(140,t+d);env(a,og,t,.55,d*.4,d);o.connect(og);og.connect(MG);o.start(t);o.stop(t+d+.05);
+ const s2=a.createOscillator(),sg=a.createGain();s2.type='triangle';s2.frequency.setValueAtTime(660,t);s2.frequency.exponentialRampToValueAtTime(1320,t+d);env(a,sg,t,.06,d*.5,d);s2.connect(sg);sg.connect(MG);s2.start(t);s2.stop(t+d+.05)}catch(e){}};
 THEME.sfx=sfx;

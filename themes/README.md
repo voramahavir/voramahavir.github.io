@@ -25,7 +25,7 @@ To start a new theme, copy `themes/starter/`. It is the smallest theme the core 
 
 **Its styles**: colors, fonts, borders, backgrounds, shadows and motion for the markup the core writes (`.panel`, `.door`, `.stage`, `.job`, `.phase`, `.mchip`, `.list`, `.post`, `#mfile`…) and for the hunt (`.hs`, `.whisper`). Each section carries `data-s="<slot>"`. Load the theme's CSS after `core/core.css`.
 
-**Its page**: its own wording (headlines, hero, intro, footer note), the section ids, and the element ids the core fills: `links`, `skillgrid`, `span`, `jobs`, `stage`, `doors`, `awards`, `certs`, `f`. Optional: `credits`, `cdown`, `replay`, `mot`, `snd`, and hidden items 0, 4 and 5 as `<button class="hs" data-hs="N">` (the core places 1, 2 and 3 itself).
+**Its page**: its own wording (headlines, hero, intro, footer note), the section ids, and the element ids the core fills: `links`, `skillgrid`, `span`, `jobs`, `stage`, `doors`, `awards`, `certs`, `f`. Optional: `mot`, `snd`, and hidden items 0, 4 and 5 as `<button class="hs" data-hs="N">` (the core places 1, 2 and 3 itself).
 
 ## Optional parts
 
@@ -33,17 +33,18 @@ Leave any of these out and the page still works:
 
 | Part | How the theme adds it |
 |---|---|
-| Skill card art, project portal art | `THEME.art.skill(i)` and `THEME.art.portal(color)` return SVG |
-| Sounds | `THEME.sfx(name, arg)`; the core asks for `portal` and `blip` |
+| Skill card art, project art | `THEME.art.skill(i)` and `THEME.art.portal(color)` return markup. Without project art the project text takes the full width (`.stage.noart`) |
+| Sounds | `THEME.sfx(name, arg)`; the core asks for `blip` |
+| Moments | `THEME.fx.project(stage, color)` runs when a visitor opens a project (Avengers: the spark ring and portal sound) |
 | Hunt dressing | `THEME.hunt`: `mark(j)`, `found(j, src, done)`, `progress(n)`, `all()`, `foundText(j, n)`, `word`, `wordReply` (see core/hunt.js) |
-| Intro, music, 3D hero, scroll worlds, section art, finale | the theme's own scripts |
+| Intro, music, 3D hero, scroll worlds, section art, closing credits, finale | the theme's own scripts |
 
 ## Script order
 
 1. `content/*.js`
 2. `themes/<id>/theme.js`
 3. `core/core.js`, then `core/page.js`
-4. the theme's scripts that set `THEME.art`, `THEME.sfx` or `THEME.hunt`
+4. the theme's scripts that set `THEME.art`, `THEME.fx`, `THEME.sfx` or `THEME.hunt`
 5. `core/sections.js`, then `core/saga.js`, then `core/hunt.js`
 6. the rest of the theme's scripts
 

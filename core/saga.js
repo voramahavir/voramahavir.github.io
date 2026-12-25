@@ -26,7 +26,3 @@ const phH=p=>{const [k,t,w,d,js]=PH[p];return `<div class="phase"><div class="pk
  document.getElementById('mprev').addEventListener('click',()=>fill(cur-1));document.getElementById('mnext').addEventListener('click',()=>fill(cur+1));
  document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){e.preventDefault();open(+b.dataset.m,b)}});
  window.__mission=open}
-{
- const decode=el=>{const tn=el.firstChild;if(!tn||tn.nodeType!==3||RM)return;const fin=tn.nodeValue,G='0123456789#%&';let k=0;
-  const id=setInterval(()=>{k++;tn.nodeValue=fin.split('').map((c,i)=>k>6+i*3?c:G[Math.floor(Math.random()*G.length)]).join('');if(k>7+fin.length*3){clearInterval(id);tn.nodeValue=fin}},55)};
- const go=()=>{if(document.getElementById('intro'))return setTimeout(go,300);document.querySelectorAll('.dossier .stats>div').forEach((el,i)=>setTimeout(()=>decode(el),i*180))};setTimeout(go,300)}

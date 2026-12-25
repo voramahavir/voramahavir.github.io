@@ -72,6 +72,7 @@ nav b{flex:none;margin-right:auto;white-space:nowrap}
 .stage p{margin-top:14px;max-width:52ch}
 .stage .pills{margin-top:18px}
 .gate{position:relative;aspect-ratio:1;width:100%;max-width:340px;justify-self:center}
+.stage.noart{grid-template-columns:minmax(0,1fr);min-height:0}
 .gate svg{width:100%;height:100%;overflow:visible}
 .doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:16px}
 .door{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:12px;min-height:68px}
