@@ -7,7 +7,7 @@ To start a new theme, copy `themes/starter/`. It is the smallest theme the core 
 | Theme | Page | State |
 |---|---|---|
 | `avengers` | `/themes/avengers/` | Full: intro, 3D vault hero, art, sound, stone hunt. The default |
-| `wizard` | `/themes/wizard/` | Lite: candlelit library colors, type and wording, no art, sound or 3D yet. Kept from search engines (noindex) until it is finished |
+| `wizard` | `/themes/wizard/` | In progress: candlelit library colors, type and wording, and a 3D hero (`js/library.js`: a floating book among candles). No intro, sound or section art yet. Kept from search engines (noindex) until it is finished |
 | `starter` | `/themes/starter/` | The template to copy |
 
 ## What the core gives every theme
