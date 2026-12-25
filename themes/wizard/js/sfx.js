@@ -24,9 +24,10 @@
   const s=t+j*.09;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(vol,s+.5);g.gain.exponentialRampToValueAtTime(.0001,s+dur);
   o.connect(g);g.connect(out(a,1,.9,(j/6-.5)*.8));o.start(s);lf.start(s);o.stop(s+dur+.1);lf.stop(s+dur+.1)}};
  const SCALE=[587,659,740,880,988,1175,1319]; // D major pentatonic, rising
- const sfx=name=>{if(!snd)return;let a;try{a=ac()}catch(e){return}const t=a.currentTime+.02;
+ const sfx=(name,arg)=>{if(!snd)return;let a;try{a=ac()}catch(e){return}const t=a.currentTime+.02;
   if(name==='blip')pluck(a,t,SCALE[2+Math.floor(Math.random()*3)],.14);
   else if(name==='page'){page(a,t);pluck(a,t+.12,SCALE[3],.09);pluck(a,t+.22,SCALE[5],.08)}
+  else if(name==='rune'){const n=Math.max(1,Math.min(6,+arg||1));pluck(a,t,SCALE[n-1],.2);pluck(a,t+.09,SCALE[n]*1.0,.12);shimmer(a,t+.05,1.1,.035)}
   else if(name==='open'){page(a,t,.6);SCALE.forEach((f,i)=>pluck(a,t+.25+i*.13,f,.18,(i/6-.5)*.6));shimmer(a,t+1.1);pluck(a,t+1.35,SCALE[0]/2,.2)}};
  THEME.sfx=sfx; // js/art.js plays 'page' when a project opens
 }

@@ -8,7 +8,7 @@
  const top=document.getElementById('top'),scene=top&&top.querySelector('.scene');if(!scene)return;
 
  const FS=`precision highp float;
-uniform vec2 R,M;uniform vec3 B;uniform float T,L,S;
+uniform vec2 R,M;uniform vec3 B;uniform float T,L,S,G;
 #define GOLD vec3(1.,.78,.42)
 float h1(float n){return fract(sin(n*127.1+.7)*43758.5453);}
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -44,6 +44,8 @@ void main(){
  col+=vec3(.2,.24,.4)*.3*exp(-5.*length(p-vec2(ar*.45,.6)));
  // slow light shafts through the haze
  col+=vec3(.55,.5,.7)*.035*pow(max(0.,sin((p.x*.7+p.y)*7.+n2(p*2.+T*.04)*1.5)),6.)*smoothstep(-.3,.5,p.y);
+ // when all six runes are found, gold light ripples across the sky
+ col+=vec3(1.,.8,.4)*G*.16*smoothstep(.0,.45,p.y)*pow(.5+.5*sin(p.x*5.+sin(p.y*7.+T*.4)*1.2+T*.3),3.)*(.6+.4*n2(p*3.+T*.1));
  // stars, twinkling
  vec2 g=p*55.,id=floor(g);float st=h21(id);
  if(st>.982)col+=vec3(1.,.95,.85)*smoothstep(.14,0.,length(fract(g)-.5))*(.45+.55*sin(T*1.7+st*60.))*.7*smoothstep(-.1,.45,p.y);
@@ -64,12 +66,12 @@ void main(){
  col+=vec3(.35,.22,.14)*.12*exp(-abs(u.y+.02)*5.)*smoothstep(1.6,.6,abs(u.x));
  vec3 stone=mix(vec3(.018,.02,.035),vec3(.04,.04,.07),smoothstep(-.3,1.,u.y));
  vec2 wc=floor(vec2(u.x*46.,u.y*26.)),wf=fract(vec2(u.x*46.,u.y*26.));
- float win=step(.8,h21(wc+5.))*step(.3,wf.x)*step(wf.x,.7)*step(.15,wf.y)*step(wf.y,.8)*step(castle(u),-.012)*step(.05,u.y);
- vec3 lit=vec3(1.,.7,.32)*(.75+.25*sin(T*.6+h21(wc)*30.))*L;
+ float win=step(.8-.5*G,h21(wc+5.))*step(.3,wf.x)*step(wf.x,.7)*step(.15,wf.y)*step(wf.y,.8)*step(castle(u),-.012)*step(.05,u.y);
+ vec3 lit=vec3(1.,.7,.32)*(.75+.25*sin(T*.6+h21(wc)*30.))*L*(1.+.35*G);
  col=mix(col,stone+lit*win,sol);
  if(u.y<-.3){float wy=-.6-u.y;vec2 rp=vec2(u.x+.012*sin(u.y*80.+T*1.8)*(1.+(-.3-u.y)*3.),wy);
   float rs=solid(rp,up*3.),fade=exp((u.y+.3)*3.5);
-  vec2 rc=floor(vec2(rp.x*46.,rp.y*26.));float rw=step(.8,h21(rc+5.))*step(castle(rp),-.012)*step(.05,rp.y);
+  vec2 rc=floor(vec2(rp.x*46.,rp.y*26.));float rw=step(.8-.5*G,h21(rc+5.))*step(castle(rp),-.012)*step(.05,rp.y);
   col=mix(col,vec3(.02,.025,.045)+vec3(1.,.68,.3)*rw*.35*L,rs*.85*fade);
   col+=vec3(.6,.65,.85)*.05*exp(-abs(u.x-(mo.x-B.x)/kc)*6.)*smoothstep(.5,1.,n2(vec2(u.x*30.,u.y*90.+T*.6)));}
  // mist along the foot of the cliff
@@ -137,7 +139,7 @@ void main(){
  col+=(h21(gl_FragCoord.xy+fract(T)*91.)-.5)*.014;
  gl_FragColor=vec4(col,1.);}`;
 
- let gl,U={},cv,W=0,H=0,cw=0,ch=0,scale=1,raf=0,on=true,last=0,t0=0,T=0,acc=0,cnt=0,mx=0,my=0,tx=0,ty=0,drawn=false;
+ let G=0,GT=0,gl,U={},cv,W=0,H=0,cw=0,ch=0,scale=1,raf=0,on=true,last=0,t0=0,T=0,acc=0,cnt=0,mx=0,my=0,tx=0,ty=0,drawn=false;
  const size=()=>{const r=top.getBoundingClientRect();cw=r.width;ch=r.height;W=Math.max(2,Math.round(cw*scale));H=Math.max(2,Math.round(ch*scale));cv.width=W;cv.height=H;gl.viewport(0,0,W,H)};
  // the book sits in the middle of .scene, as wide as the box allows
  const book=()=>{const r=scene.getBoundingClientRect(),b=top.getBoundingClientRect();if(ch<2)return[0,0,.5];
@@ -150,10 +152,10 @@ void main(){
   last=now;if(!still())T+=dt;else tx=ty=0;
   mx+=(tx-mx)*.05;my+=(ty-my)*.05;
   const lit=still()?1:Math.min(1,(now-t0)/1600),b=book(),sm=matchMedia('(max-width:860px)').matches;
-  gl.uniform2f(U.R,W,H);gl.uniform2f(U.M,mx,my);gl.uniform3f(U.B,b[0],b[1],b[2]);gl.uniform1f(U.T,T+40.);gl.uniform1f(U.L,ease(lit));gl.uniform1f(U.S,sm?.8:1);
+  gl.uniform2f(U.R,W,H);gl.uniform2f(U.M,mx,my);gl.uniform3f(U.B,b[0],b[1],b[2]);gl.uniform1f(U.T,T+40.);gl.uniform1f(U.L,ease(lit));gl.uniform1f(U.S,sm?.8:1);G+=(GT-G)*(still()?1:Math.min(1,dt*.8));gl.uniform1f(U.G,G);
   gl.drawArrays(gl.TRIANGLES,0,3);
   if(!drawn){drawn=true;document.documentElement.classList.add('lib')}
-  if(!still()||lit<1||Math.abs(tx-mx)+Math.abs(ty-my)>.002)raf=requestAnimationFrame(frame)};
+  if(!still()||lit<1||Math.abs(GT-G)>.01||Math.abs(tx-mx)+Math.abs(ty-my)>.002)raf=requestAnimationFrame(frame)};
  const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 
  const begin=()=>{
@@ -173,7 +175,7 @@ void main(){
   gl.useProgram(pr);
   const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-  ['R','M','B','T','L','S'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+  ['R','M','B','T','L','S','G'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
   const small=matchMedia('(max-width:860px),(pointer:coarse)').matches;scale=small?.55:(devicePixelRatio>1.5?.85:.75);
   top.prepend(cv);size();
   addEventListener('pointermove',e=>{if(e.pointerType==='touch'||still())return;tx=e.clientX/innerWidth*2-1;ty=-(e.clientY/innerHeight*2-1);kick()},{passive:true});
@@ -181,6 +183,7 @@ void main(){
   if('IntersectionObserver' in window)new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)kick()}).observe(top);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
   addEventListener('calmchange',kick);
+  addEventListener('runeswake',()=>{GT=1;kick()});if(document.documentElement.classList.contains('awake'))GT=1;
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();on=false;document.documentElement.classList.remove('lib')});
   kick()};
  // Creating the context can take a moment on a slow phone, so it waits for the page to load and, on a first
